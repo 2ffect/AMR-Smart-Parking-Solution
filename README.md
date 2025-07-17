@@ -2,10 +2,11 @@
 
 
 <!-- no toc -->
-# <img src="#" alt="logo" width="100" style="vertical-align: middle;" /> <span style="font-size: 2.5rem; vertical-align: middle;">AGV 기반 스마트 주차장</span>
+# <img src="./readmeimg/logo.png" alt="logo" width="100" style="vertical-align: middle;" /> <span style="font-size: 2.5rem; vertical-align: middle;">AGV 기반 스마트 주차장</span>
 
-AGV 기반 스마트 주차장 프로젝트는 무인운반 로봇을 활용해 차량을 자동으로 주차·이송함으로써 공간 활용도를 극대화하고 주차 효율과 안전성을 동시에 향상시키는 시스템입니다.
-사람 개입 없이 정밀하게 차량을 배치하며, 주차 시간 단축과 사용자 편의성을 높입니다.
+
+본 프로젝트는 무인운반 로봇을 활용해 차량을 자동으로 주차·이송함으로써 공간 활용도를 극대화하고 주차 효율과 안전성을 동시에 향상시키는 시스템입니다. <br>
+사람 개입 없이 정밀하게 차량을 배치하며, 주차 시간 단축과 사용자 편의성을 높입니다. <br>
 이를 통해 도심 주차난 해결과 스마트시티 인프라 확장을 동시에 실현하고자 합니다.
 
 ---
