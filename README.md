@@ -1,2 +1,2 @@
-# SSAFY 13th AIoT Project
+### SSAFY 13th AIoT Project
 
