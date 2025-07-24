@@ -1,0 +1,43 @@
+.car-card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.car-card {
+  background-color: #ffffff;
+  color: #333333;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  width: 240px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.car-card:hover {
+  transform: scale(1.02);
+}
+
+.car-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.exit-button {
+  margin-top: 10px;
+  background-color: #e74c3c;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.exit-button:hover {
+  background-color: #c0392b;
+}
