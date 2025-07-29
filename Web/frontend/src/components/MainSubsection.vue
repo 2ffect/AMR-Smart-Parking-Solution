@@ -41,6 +41,11 @@
         <button class="btn exit">🚗 출차 요청</button>
       </div>
     </div>
+
+    <div v-else class="no-car-selected">
+      🚘 차량을 선택해주세요
+    </div>
+    
   </div>
 </template>
 
@@ -179,4 +184,16 @@ function handleSelect(spot) {
 .btn.exit {
   background: #fa5252;
 }
+
+.no-car-selected {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #dee2e6;
+  margin-top: 24px;
+  font-style: italic;
+  color: #868e96;
+  font-size: 14px;
+}
+
 </style>
