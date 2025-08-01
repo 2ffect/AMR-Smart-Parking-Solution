@@ -28,29 +28,14 @@
     </div>
 
     <!-- 선택된 차량 정보 -->
-    <div v-if="store.selectedCar" class="selected-car-box">
-      <div class="box-title">선택된 차량 정보</div>
-      <div class="car-detail">
-        <div><strong>차량번호:</strong> {{ store.selectedCar.car_number }}</div>
-        <div><strong>차종:</strong> {{ store.selectedCar.car_type }}</div>
-        <div><strong>입차시간:</strong> {{ store.selectedCar.entry_time }}</div>
-        <div><strong>주차위치:</strong> {{ store.selectedCar.spot }}</div>
-      </div>
-      <div class="button-group">
-        <button class="btn move">⚙️ 주차면 이동</button>
-        <button class="btn exit">🚗 출차 요청</button>
-      </div>
-    </div>
-
-    <div v-else class="no-car-selected">
-      🚘 차량을 선택해주세요
-    </div>
-    
+    <SelectedCarBox />
   </div>
 </template>
 
 <script setup>
 import { useParkingStore } from '@/stores/parkingStore'
+import SelectedCarBox from './SelectedCarBox.vue'
+
 const store = useParkingStore()
 
 function handleSelect(spot) {
