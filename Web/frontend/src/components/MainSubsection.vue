@@ -16,19 +16,19 @@
           v-for="spot in store.spots"
           :key="spot.id"
           :class="['parking-cell', spot.occupied ? 'occupied' : 'empty']"
-          @click="handleSelect(spot)"
+          @click="spot.occupied && spot.car ? store.selectCar(spot.car) : store.selectCar(null)"
         >
           <template v-if="spot.occupied && spot.car">
             <div class="car-number">{{ spot.car.car_number }}</div>
-            <div class="car-type">{{ spot.car.car_type }}</div>
-            <div class="entry-time">{{ spot.car.entry_time }}</div>
+            <div class="entry-time">입차시간 :{{ spot.car.entry_time }}</div>
           </template>
           <template v-else>
-            <div class="spot-id">{{ spot.id }}</div>
+            <div class="spot-id">{{ spot.spot_code }}</div>
           </template>
         </div>
       </div>
     </div>
+
 
     <!-- 선택된 차량 정보 -->
     <SelectedCarBox />
@@ -40,67 +40,32 @@ import { onMounted, ref } from 'vue'
 import { useParkingStore } from '@/stores/parkingStore'
 import SelectedCarBox from './SelectedCarBox.vue'
 import { io } from 'socket.io-client'
-import axios from 'axios'
 
 const store = useParkingStore()
 const alertMessage = ref('')
 const showAlert = ref(false)
+
 const socket = io('http://i13a207.p.ssafy.io:8000', {
-  transports: ['websocket'],
+  transports: ['websocket']
 })
 
-const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+onMounted(async () => {
+  socket.on('connect', () => console.log('[SocketIO] 연결됨'))
 
-async function handleSelect(spot) {
-  if (spot.occupied && spot.car) {
-    // 이미 주차된 차량 선택
-    store.selectCar(spot.car)
-  } else if (!spot.occupied && store.selectedCar) {
-    // 빈 자리이고 선택된 차량이 있을 때 → 서버에 주차 요청
-    try {
-      const res = await axios.post(`${API_BASE_URL}/parking/assign`, {
-        car_number: store.selectedCar.car_number,
-        spot_code: spot.id,
-      })
-      console.log('[주차 요청 성공]', res.data)
-
-      store.appendLog(`🚗 ${store.selectedCar.car_number} → ${spot.id} 주차됨`)
-      store.selectCar(null)
-      await store.fetchCars()
-      await store.fetchSpots()
-    } catch (err) {
-      console.error('[주차 요청 실패]', err)
-      store.appendLog('🚫 주차 실패')
-    }
-  } else {
-    // 빈자리지만 선택된 차량이 없거나, 기타 경우
-    store.selectCar(null)
-  }
-}
-
-onMounted(() => {
-  socket.on('connect', () => {
-    console.log('[SocketIO] 연결됨')
-  })
-
-  socket.on('new_car_detected', (car) => {
-    console.log('[SocketIO] 신규 차량 감지:', car)
-
+  socket.on('new_car_detected', async (car) => {
     store.selectCar(car)
-    alertMessage.value = `📢 신규 차량 감지: ${car.car_number} - 주차 구역을 선택하세요`
+    alertMessage.value = `📢 차량 ${car.car_number} 자동 입차 완료 (${car.spot || '미지정'})`
     showAlert.value = true
-    store.fetchCars()
-    store.fetchSpots()
 
-    setTimeout(() => {
-      showAlert.value = false
-    }, 10000)
+    await store.fetchCars()
+    await store.fetchSpots()
+
+    setTimeout(() => (showAlert.value = false), 10000)
   })
 
-  socket.on('connect_error', (err) => {
-    console.error('[SocketIO] 연결 오류]', err)
-  })
+  socket.on('connect_error', (err) => console.error('[SocketIO] 연결 오류', err))
 })
+
 </script>
 
 
@@ -180,17 +145,18 @@ onMounted(() => {
   align-items: center;
   text-align: center;
   font-weight: 600;
-  cursor: pointer;
 }
 
 .occupied {
   background: #fa5252;
   color: white;
+  cursor: pointer;
 }
 
 .empty {
   background: #40c057;
   color: white;
+  cursor: default;
 }
 
 .car-number {

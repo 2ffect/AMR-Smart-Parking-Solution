@@ -1,19 +1,18 @@
+<!-- SelectedCarBox.vue -->
 <template>
   <div v-if="store.selectedCar" class="selected-car-box">
     <div class="box-title">선택된 차량 정보</div>
     <div class="car-detail">
       <div><strong>차량번호:</strong> {{ store.selectedCar.car_number }}</div>
-      <div><strong>차종:</strong> {{ store.selectedCar.car_type }}</div>
       <div><strong>입차시간:</strong> {{ store.selectedCar.entry_time }}</div>
-      <div><strong>주차위치:</strong> {{ store.selectedCar.spot }}</div>
+      <div><strong>주차위치:</strong> {{ store.selectedCar.spot_code }}</div>
     </div>
-
     <div class="button-group">
       <button class="btn move" @click="showMoveTargets = !showMoveTargets">⚙️ 주차면 이동</button>
       <button class="btn exit" @click="exitCar">🚗 출차 요청</button>
     </div>
 
-    <!-- 🔽 주차면 이동 선택 영역 -->
+    <!-- 주차면 이동 선택 영역 -->
     <div v-if="showMoveTargets" class="move-target-container">
       <div class="move-title">이동할 주차면을 선택하세요:</div>
       <div class="move-target-grid">
@@ -28,7 +27,7 @@
           ]"
           @click="handleMoveClick(spot)"
         >
-          {{ spot.id }}
+          {{ spot.spot_code }}
         </div>
       </div>
     </div>
@@ -39,6 +38,7 @@
   </div>
 </template>
 
+
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
@@ -46,8 +46,7 @@ import { useParkingStore } from '@/stores/parkingStore'
 
 const store = useParkingStore()
 const showMoveTargets = ref(false)
-
-const API_BASE_URL = 'http://i13a207.p.ssafy.io'
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 
 // 출차 요청
 const exitCar = async () => {
@@ -56,16 +55,20 @@ const exitCar = async () => {
       car_number: store.selectedCar.car_number,
       spot: store.selectedCar.spot
     })
-    console.log('[출차 응답]', res.data)
-    alert('출차 요청이 전송되었습니다.')
+    if (res.data.success) {
+      alert('출차 요청 성공')
+      store.fetchCars()
+      store.fetchSpots()
+      store.selectCar(null)
+    } else alert(`출차 실패: ${res.data.error || '알 수 없음'}`)
   } catch (err) {
     console.error('[출차 요청 실패]', err)
-    alert('출차 요청 실패')
+    alert('출차 요청 실패: 서버에 연결할 수 없습니다.')
   }
 }
 
 // 이동 클릭 핸들러
-function handleMoveClick(spot) {
+const handleMoveClick = (spot) => {
   if (spot.id === store.selectedCar.spot || spot.occupied) return
   moveCar(spot.id)
 }
@@ -78,9 +81,10 @@ const moveCar = async (targetSpot) => {
       current_spot: store.selectedCar.spot,
       target_spot: targetSpot
     })
-    console.log('[이동 응답]', res.data)
     alert(`이동 요청 전송 완료 → ${targetSpot}`)
     showMoveTargets.value = false
+    store.fetchCars()
+    store.fetchSpots()
   } catch (err) {
     console.error('[이동 요청 실패]', err)
     alert('이동 요청 실패')
@@ -144,7 +148,6 @@ const moveCar = async (targetSpot) => {
   font-size: 14px;
 }
 
-/* 🔽 이동 대상 선택 영역 스타일 */
 .move-target-container {
   margin-top: 20px;
   background: #f1f3f5;

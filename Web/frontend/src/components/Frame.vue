@@ -1,4 +1,4 @@
-// Frame
+<!-- Frame -->
 <template>
   <div class="frame">
     <div class="body">
@@ -21,6 +21,7 @@ export default {
     MainSubsection
   }
 };
+
 </script>
 
 <style scoped>
