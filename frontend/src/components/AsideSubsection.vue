@@ -1,8 +1,9 @@
-// AsideSubsection.vue - 좌측 메뉴바 
+<!-- AsideSubsection.vue - 좌측 메뉴바  -->
 <template>
+
   <div class="aside-subsection">
     <div class="section-title">
-      <span class="icon">🅿️</span> 주차장 관리
+      <span class="icon">🄹️</span> 주차장 관리
     </div>
 
     <div class="stats">
@@ -123,3 +124,5 @@ const occupancyRate = computed(() =>
   margin-bottom: 4px;
 }
 </style>
+
+

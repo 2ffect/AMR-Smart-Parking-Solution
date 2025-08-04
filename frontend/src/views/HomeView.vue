@@ -1,3 +1,4 @@
+<!-- HomeView.vue -->
 <template>
   <Frame />
 </template>
@@ -24,7 +25,7 @@ onMounted(() => {
     console.log('[SocketIO] 서버에 연결됨')
     store.appendLog('서버에 WebSocket 연결됨')
 
-    // 연결되자마자 서버에 업데이트 요청
+    // 연결되자마자 서버에 데이터 요청
     socket.emit('request_update')
   })
 
@@ -36,6 +37,11 @@ onMounted(() => {
   socket.on('update_spots', (data) => {
     console.log('[update_spots] 수신:', data)
     store.fetchSpots()
+  })
+
+  socket.on('update_logs', (logs) => {
+    console.log('[update_logs] 수신:', logs)
+    store.logs = logs  // 최근 입출차 로그 갱신
   })
 
   socket.on('disconnect', () => {

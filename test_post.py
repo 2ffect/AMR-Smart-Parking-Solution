@@ -1,7 +1,7 @@
 import requests
 
 url = "http://i13a207.p.ssafy.io:8000/parking/detect"
-data = {"car_number": "789가1234"}
+data = {"car_number": "557가4587"}
 
 res = requests.post(url, json=data)
 
