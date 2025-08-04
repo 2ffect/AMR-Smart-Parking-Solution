@@ -1,10 +1,17 @@
-from flask import Flask, jsonify, request
+from flask import Flask
 from flask_cors import CORS
-from datetime import datetime
+from flask_socketio import SocketIO
+from models import db
+from resources import init_routes
 
+# Flask 앱 생성
 app = Flask(__name__)
 CORS(app)
 
+# 데이터베이스 설정
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:1234@localhost/smart_parking'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+db.init_app(app)
 
 parking_spots = [
     {"id": "A1", "status": "occupied", "license_plate": "12가3456", "time": "09:30"},
@@ -81,6 +88,13 @@ def exit_request():
     #     "message": f"{spot_id} 주차면 출차 요청이 완료되었습니다",
     #     "data": spot
     # })
+# SocketIO 인스턴스 생성
+socketio = SocketIO(app, cors_allowed_origins="*")
 
+# 라우트 및 소켓 이벤트 등록
+init_routes(app, socketio)
+
+# 서버 실행
 if __name__ == '__main__':
-    app.run()
+    print('[Flask] 서버 시작됨 http://localhost:8000')
+    socketio.run(app, host='0.0.0.0', port=8000, debug=True)
