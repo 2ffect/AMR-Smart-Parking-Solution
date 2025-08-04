@@ -44,34 +44,43 @@ def get_all_spots():
 def exit_request():
     data = request.get_json()
 
-    if not data or 'spot_id' not in data:
+    license_plate = data.get('license_plate')
+    if not license_plate:
         return jsonify({
             "success": False,
-            "error": "spot_id가 필요합니다."
+            "error": "차량이 존재하지 않습니다다."
         }), 400
-    
-    spot_id = data['spot_id']
-    spot = next((s for s in parking_spots if s["id"] == spot_id), None)
-
-    if not spot:
-        return jsonify({
-            "success": False,
-            "error": "주차면을 찾을 수 없습니다."
-        }), 404
-    if spot["status"] != "occupied":
-        return jsonify({
-            "success": False,
-            "error": "현재 주차중이 아닙니다"
-        }), 400
-    
-    spot["exit_requested"] = True
-    spot["exit_requested_time"] = datetime.now().isoformat()
-
+        
     return jsonify({
         "success": True,
-        "message": f"{spot_id} 주차면 출차 요청이 완료되었습니다",
-        "data": spot
+        "message": f"{license_plate} 차량이 출차되었습니다."
     })
+    # spot = next((s for s in parking_spots if s["license_plate"] == license_plate), None)
+    # if not spot:
+    #     return jsonify({
+    #         "success": False,
+    #         "error": "차량이 존재하지 않습니다."
+    #     }), 400
+    
+    # if not spot:
+    #     return jsonify({
+    #         "success": False,
+    #         "error": "주차면을 찾을 수 없습니다."
+    #     }), 404
+    # if spot["status"] != "occupied":
+    #     return jsonify({
+    #         "success": False,
+    #         "error": "현재 주차중이 아닙니다"
+    #     }), 400
+    
+    # spot["exit_requested"] = True
+    # spot["exit_requested_time"] = datetime.now().isoformat()
+
+    # return jsonify({
+    #     "success": True,
+    #     "message": f"{spot_id} 주차면 출차 요청이 완료되었습니다",
+    #     "data": spot
+    # })
 
 if __name__ == '__main__':
     app.run()
