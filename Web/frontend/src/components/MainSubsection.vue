@@ -1,6 +1,9 @@
-// MainSubsection.vue - 중앙 주차장 평면도 및 선택 차량 정보
+<!-- MainSubsection.vue -->
 <template>
   <div class="main-subsection">
+    <!-- 신규 차량 감지 알림 -->
+    <div v-if="showAlert" class="alert-box">{{ alertMessage }}</div>
+
     <!-- 주차장 평면도 -->
     <div class="parking-section">
       <div class="parking-title">주차장 평면도</div>
@@ -15,7 +18,7 @@
           :class="['parking-cell', spot.occupied ? 'occupied' : 'empty']"
           @click="handleSelect(spot)"
         >
-          <template v-if="spot.occupied">
+          <template v-if="spot.occupied && spot.car">
             <div class="car-number">{{ spot.car.car_number }}</div>
             <div class="car-type">{{ spot.car.car_type }}</div>
             <div class="entry-time">{{ spot.car.entry_time }}</div>
@@ -33,15 +36,73 @@
 </template>
 
 <script setup>
+import { onMounted, ref } from 'vue'
 import { useParkingStore } from '@/stores/parkingStore'
 import SelectedCarBox from './SelectedCarBox.vue'
+import { io } from 'socket.io-client'
+import axios from 'axios'
 
 const store = useParkingStore()
+const alertMessage = ref('')
+const showAlert = ref(false)
+const socket = io('http://i13a207.p.ssafy.io:8000', {
+  transports: ['websocket'],
+})
 
-function handleSelect(spot) {
-  store.selectCar(spot.car ?? null)
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+
+async function handleSelect(spot) {
+  if (spot.occupied && spot.car) {
+    // 이미 주차된 차량 선택
+    store.selectCar(spot.car)
+  } else if (!spot.occupied && store.selectedCar) {
+    // 빈 자리이고 선택된 차량이 있을 때 → 서버에 주차 요청
+    try {
+      const res = await axios.post(`${API_BASE_URL}/parking/assign`, {
+        car_number: store.selectedCar.car_number,
+        spot_code: spot.id,
+      })
+      console.log('[주차 요청 성공]', res.data)
+
+      store.appendLog(`🚗 ${store.selectedCar.car_number} → ${spot.id} 주차됨`)
+      store.selectCar(null)
+      await store.fetchCars()
+      await store.fetchSpots()
+    } catch (err) {
+      console.error('[주차 요청 실패]', err)
+      store.appendLog('🚫 주차 실패')
+    }
+  } else {
+    // 빈자리지만 선택된 차량이 없거나, 기타 경우
+    store.selectCar(null)
+  }
 }
+
+onMounted(() => {
+  socket.on('connect', () => {
+    console.log('[SocketIO] 연결됨')
+  })
+
+  socket.on('new_car_detected', (car) => {
+    console.log('[SocketIO] 신규 차량 감지:', car)
+
+    store.selectCar(car)
+    alertMessage.value = `📢 신규 차량 감지: ${car.car_number} - 주차 구역을 선택하세요`
+    showAlert.value = true
+    store.fetchCars()
+    store.fetchSpots()
+
+    setTimeout(() => {
+      showAlert.value = false
+    }, 10000)
+  })
+
+  socket.on('connect_error', (err) => {
+    console.error('[SocketIO] 연결 오류]', err)
+  })
+})
 </script>
+
 
 <style scoped>
 .main-subsection {
@@ -50,6 +111,25 @@ function handleSelect(spot) {
   display: flex;
   flex-direction: column;
   gap: 32px;
+}
+
+.alert-box {
+  background: #fff3bf;
+  color: #795548;
+  padding: 10px 16px;
+  border: 1px solid #ffe066;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 16px;
+  animation: fadeInOut 4s ease;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px); }
 }
 
 .parking-section {
@@ -125,60 +205,4 @@ function handleSelect(spot) {
 .spot-id {
   font-size: 16px;
 }
-
-.selected-car-box {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  border: 1px solid #dee2e6;
-}
-
-.box-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 12px;
-}
-
-.car-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 15px;
-  margin-bottom: 20px;
-}
-
-.button-group {
-  display: flex;
-  gap: 12px;
-}
-
-.btn {
-  padding: 10px 16px;
-  border-radius: 6px;
-  border: none;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.btn.move {
-  background: #228be6;
-}
-
-.btn.exit {
-  background: #fa5252;
-}
-
-.no-car-selected {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  border: 1px solid #dee2e6;
-  margin-top: 24px;
-  font-style: italic;
-  color: #868e96;
-  font-size: 14px;
-}
-
 </style>
