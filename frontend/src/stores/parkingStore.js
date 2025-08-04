@@ -1,19 +1,8 @@
-// import { ref, computed } from 'vue'
-// import { defineStore } from 'pinia'
-
-// export const useCounterStore = defineStore('counter', () => {
-//   const count = ref(0)
-//   const doubleCount = computed(() => count.value * 2)
-//   function increment() {
-//     count.value++
-//   }
-
-//   return { count, doubleCount, increment }
-// })
-
-
-// 테스트 더미코드
+// src/stores/parkingStore.js
 import { defineStore } from 'pinia'
+import axios from 'axios'
+
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000' // EC2 서버 주소
 
 export const useParkingStore = defineStore('parking', {
   state: () => ({
@@ -24,38 +13,18 @@ export const useParkingStore = defineStore('parking', {
   }),
 
   actions: {
-    fetchCars() {
-      // 🚗 더미 차량 데이터 (입차된 차량)
-      this.cars = [
-        { car_number: '12가3456', car_type: 'SUV', status: '입차', spot: 'A3', entry_time: '09:30' },
-        { car_number: '78나9012', car_type: '세단', status: '입차', spot: 'B2', entry_time: '10:32' },
-        { car_number: '34다5678', car_type: 'SUV', status: '입차', spot: 'C1', entry_time: '09:45' },
-        { car_number: '90라1234', car_type: '세단', status: '입차', spot: 'A1', entry_time: '07:45' },
-        { car_number: '23바4567', car_type: '세단', status: '입차', spot: 'A5', entry_time: '10:00' },
-        { car_number: '89사0123', car_type: 'SUV', status: '입차', spot: 'C3', entry_time: '08:30' },
-        { car_number: '45아6789', car_type: '세단', status: '입차', spot: 'C4', entry_time: '09:15' },
-        { car_number: '67차8901', car_type: 'SUV', status: '입차', spot: 'D2', entry_time: '07:20' },
-        { car_number: '01카2345', car_type: '세단', status: '입차', spot: 'D3', entry_time: '08:45' },
-        { car_number: '83마4567', car_type: 'SUV', status: '입차', spot: 'D4', entry_time: '09:30' },
-        { car_number: '56가7890', car_type: 'SUV', status: '입차', spot: 'B4', entry_time: '09:00' },
-      ]
+    async fetchCars() {
+      const res = await axios.get(`${API_BASE_URL}/parking/api/cars`)
+      this.cars = res.data
     },
 
-    fetchSpots() {
-      // 🅿️ 16개 주차면 생성 (A1~A4, B1~B4, C1~C4, D1~D4)
-      const rows = ['A', 'B', 'C', 'D']
-      this.spots = []
-      for (let row of rows) {
-        for (let i = 1; i <= 4; i++) {
-          const spotId = `${row}${i}`
-          const foundCar = this.cars.find(car => car.spot === spotId)
-          this.spots.push({
-            id: spotId,
-            occupied: !!foundCar,
-            car: foundCar || null,
-          })
-        }
-      }
+    async fetchSpots() {
+      const res = await axios.get(`${API_BASE_URL}/parking/api/spots`)
+      this.spots = res.data.map(s => ({
+        id: s.id,
+        occupied: s.occupied,
+        car: this.cars.find(c => c.spot === s.id) || null,
+      }))
     },
 
     appendLog(message) {

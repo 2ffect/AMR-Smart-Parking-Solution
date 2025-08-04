@@ -18,10 +18,15 @@
       <div class="move-title">이동할 주차면을 선택하세요:</div>
       <div class="move-target-grid">
         <div
-          v-for="spot in emptySpots"
+          v-for="spot in store.spots"
           :key="spot.id"
-          class="move-target-item"
-          @click="moveCar(spot.id)"
+          :class="[
+            'move-target-item',
+            spot.id === store.selectedCar.spot ? 'current-spot'
+              : spot.occupied ? 'occupied-spot'
+              : 'available-spot'
+          ]"
+          @click="handleMoveClick(spot)"
         >
           {{ spot.id }}
         </div>
@@ -35,20 +40,16 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import axios from 'axios'
 import { useParkingStore } from '@/stores/parkingStore'
 
 const store = useParkingStore()
 const showMoveTargets = ref(false)
 
-const emptySpots = computed(() =>
-  store.spots.filter(s => !s.occupied && s.id !== store.selectedCar.spot)
-)
+const API_BASE_URL = 'http://i13a207.p.ssafy.io'
 
-const API_BASE_URL = 'http://localhost:8000'
-
-// 🚗 출차 요청
+// 출차 요청
 const exitCar = async () => {
   try {
     const res = await axios.post(`${API_BASE_URL}/parking/exit`, {
@@ -63,7 +64,13 @@ const exitCar = async () => {
   }
 }
 
-// ⚙️ 주차면 이동
+// 이동 클릭 핸들러
+function handleMoveClick(spot) {
+  if (spot.id === store.selectedCar.spot || spot.occupied) return
+  moveCar(spot.id)
+}
+
+// 주차면 이동
 const moveCar = async (targetSpot) => {
   try {
     const res = await axios.post(`${API_BASE_URL}/parking/move`, {
@@ -152,24 +159,36 @@ const moveCar = async (targetSpot) => {
 }
 
 .move-target-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
 .move-target-item {
-  background: #40c057;
-  color: white;
-  padding: 6px 12px;
+  padding: 10px 0;
   border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  min-width: 50px;
   text-align: center;
+  font-weight: bold;
+  min-height: 40px;
   transition: background 0.2s ease;
+  color: white;
+  cursor: pointer;
 }
 
-.move-target-item:hover {
-  background: #2f9e44;
+.available-spot {
+  background-color: #40c057;
+}
+.available-spot:hover {
+  background-color: #2f9e44;
+}
+
+.occupied-spot {
+  background-color: #868e96;
+  cursor: not-allowed;
+}
+
+.current-spot {
+  background-color: #fa5252;
+  cursor: default;
 }
 </style>
