@@ -27,11 +27,11 @@
         
     <div class="logs-section">
       <div class="logs-title">최근 입/출차</div>
-      <ul class="logs-list">
-        <li v-for="(log, idx) in store.logs" :key="idx">
-          {{ log.type === 'entry' ? '🟢 입차' : '🔴 출차' }} - {{ log.car_number }} @{{ log.spot }} ({{ log.time }})
-        </li>
-      </ul>
+        <ul class="logs-list">
+          <li v-for="(log, idx) in store.logs" :key="idx">
+            {{ log.label }} - {{ log.car_number }} @{{ log.spot }} ({{ log.time }})
+          </li>
+        </ul>
     </div>
   </div>
 </template>

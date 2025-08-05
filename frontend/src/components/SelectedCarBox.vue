@@ -51,11 +51,6 @@ const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 // 출차 요청
 const exitCar = async () => {
   try {
-    // const res = await axios.post(`${API_BASE_URL}/parking/exit`, {
-    //   car_number: store.selectedCar.car_number,
-    //   spot: store.selectedCar.spot_id
-    // })
-    
     const spotId =
       store.selectedCar?.spot_id ??
       store.spots.find(

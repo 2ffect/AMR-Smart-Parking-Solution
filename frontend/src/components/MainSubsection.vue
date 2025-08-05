@@ -49,23 +49,6 @@ const socket = io('http://i13a207.p.ssafy.io:8000', {
   transports: ['websocket']
 })
 
-// onMounted(async () => {
-//   socket.on('connect', () => console.log('[SocketIO] 연결됨'))
-
-//   socket.on('new_car_detected', async (car) => {
-//     store.selectCar(car)
-//     alertMessage.value = `📢 차량 ${car.car_number} 자동 입차 완료 (${car.spot || '미지정'})`
-//     showAlert.value = true
-
-//     await store.fetchCars()
-//     await store.fetchSpots()
-
-//     setTimeout(() => (showAlert.value = false), 10000)
-//   })
-
-//   socket.on('connect_error', (err) => console.error('[SocketIO] 연결 오류', err))
-// })
-
 onMounted(async () => {
   socket.on('connect', () => console.log('[SocketIO] 연결됨'))
 
