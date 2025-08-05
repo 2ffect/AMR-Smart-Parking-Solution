@@ -51,26 +51,18 @@ const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 // 출차 요청
 const exitCar = async () => {
   try {
-    const spotId =
-      store.selectedCar?.spot_id ??
-      store.spots.find(
-        s =>
-          s.id === store.selectedCar?.spot_id ||
-          s.spot_code === (store.selectedCar?.spot_code || store.selectedCar?.spot)
-      )?.id
-
     const res = await axios.post(`${API_BASE_URL}/parking/exit`, {
-      car_number: store.selectedCar.car_number,
-      spot_id: spotId,
+      car_number: store.selectedCar.car_number,   // ✅ spot 관련 필드 제거
     })
-
     if (res.data.success) {
       alert('출차 요청 성공')
       store.fetchCars()
       store.fetchSpots()
       store.fetchLogs()
       store.selectCar(null)
-    } else alert(`출차 실패: ${res.data.error || '알 수 없음'}`)
+    } else {
+      alert(`출차 실패: ${res.data.error || '알 수 없음'}`)
+    }
   } catch (err) {
     console.error('[출차 요청 실패]', err)
     alert('출차 요청 실패: 서버에 연결할 수 없습니다.')
@@ -84,18 +76,16 @@ const handleMoveClick = (spot) => {
 }
 
 // 주차면 이동
-const moveCar = async (targetSpot) => {
+const moveCar = async (targetSpotId) => {
   try {
     const res = await axios.post(`${API_BASE_URL}/parking/move`, {
       car_number: store.selectedCar.car_number,
-      current_spot: store.selectedCar.spot,
-      target_spot: targetSpot
+      current_spot: store.selectedCar.spot_id, 
+      target_spot: targetSpotId                  
     })
-    alert(`이동 요청 전송 완료 → ${targetSpot}`)
+    alert(`이동 요청 전송 완료`)
     showMoveTargets.value = false
-    store.fetchCars()
-    store.fetchSpots()
-    store.fetchLogs()
+    await Promise.all([store.fetchCars(), store.fetchSpots(), store.fetchLogs()])
   } catch (err) {
     console.error('[이동 요청 실패]', err)
     alert('이동 요청 실패')
