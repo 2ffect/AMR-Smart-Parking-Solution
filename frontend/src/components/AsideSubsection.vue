@@ -29,7 +29,12 @@
       <div class="logs-title">최근 입/출차</div>
         <ul class="logs-list">
           <li v-for="(log, idx) in store.logs" :key="idx">
-            {{ log.label }} - {{ log.car_number }} @{{ log.spot }} ({{ log.time }})
+            <template v-if="(log.action_type ?? log.type) === 'move'">
+              {{ log.label }} - {{ log.car_number }} ({{ log.time }})
+            </template>
+            <template v-else>
+              {{ log.label }} - {{ log.car_number }} @{{ log.spot }} ({{ log.time }})
+            </template>
           </li>
         </ul>
     </div>
