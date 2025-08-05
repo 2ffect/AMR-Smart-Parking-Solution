@@ -1,39 +1,43 @@
-<!-- MainSubsection.vue -->
+<!-- src/components/MainSubsection.vue -->
 <template>
-  <div class="main-subsection">
-    <!-- 신규 차량 감지 알림 -->
+  <section class="main">
+    <!-- 신규 차량 알림 -->
     <div v-if="showAlert" class="alert-box">{{ alertMessage }}</div>
 
-    <!-- 주차장 평면도 -->
-    <div class="parking-section">
-      <div class="parking-title">주차장 평면도</div>
-      <div class="legend">
-        <div><span class="legend-box red"></span> 주차중</div>
-        <div><span class="legend-box green"></span> 빈자리</div>
+    <div class="card">
+      <div class="card-head">
+        <div class="title">주차장 평면도</div>
+        <div class="legend">
+          <span class="dot red"></span>주차중
+          <span class="dot green"></span>빈자리
+        </div>
       </div>
+
+      <!-- 주차장 평면도 -->
       <div class="parking-grid">
         <div
           v-for="spot in store.spots"
           :key="spot.id"
-          :class="['parking-cell', spot.occupied ? 'occupied' : 'empty']"
+          class="cell"
+          :class="spot.occupied ? 'occupied' : 'empty'"
           @click="spot.occupied && spot.car ? store.selectCar(spot.car) : store.selectCar(null)"
         >
           <template v-if="spot.occupied && spot.car">
-            <div class="car-number">{{ spot.car.car_number }}</div>
-            <div class="entry-time">입차시간 :{{ spot.car.entry_time }}</div>
+            <div class="car">{{ spot.car.car_number }}</div>
+            <div class="time">입차 {{ spot.car.entry_time }}</div>
           </template>
           <template v-else>
-            <div class="spot-id">{{ spot.spot_code }}</div>
+            <div class="code">{{ spot.spot_code }}</div>
           </template>
         </div>
       </div>
     </div>
 
-
-    <!-- 선택된 차량 정보 -->
+    <!-- 선택 차량 영역 -->
     <SelectedCarBox />
-  </div>
+  </section>
 </template>
+
 
 <script setup>
 import { onMounted, ref } from 'vue'
@@ -78,66 +82,23 @@ onMounted(async () => {
 
 </script>
 
-
 <style scoped>
-.main-subsection {
-  flex: 1;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+.main { display: flex; flex-direction: column; gap: 14px; }
+
+.card {
+  background: #fff; border: 1px solid #e9ecef;
+  border-radius: 12px; padding: 14px;
 }
 
-.alert-box {
-  background: #fff3bf;
-  color: #795548;
-  padding: 10px 16px;
-  border: 1px solid #ffe066;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 15px;
-  margin-bottom: 16px;
-  animation: fadeInOut 4s ease;
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
 }
-
-@keyframes fadeInOut {
-  0% { opacity: 0; transform: translateY(-10px); }
-  10% { opacity: 1; transform: translateY(0); }
-  90% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-10px); }
-}
-
-.parking-section {
-  background: white;
-  border-radius: 12px;
-  padding: 24px;
-  border: 1px solid #dee2e6;
-}
-
-.parking-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 16px;
-}
-
-.legend {
-  display: flex;
-  justify-content: flex-end;
-  gap: 16px;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-.legend-box {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 4px;
-  border-radius: 2px;
-}
-
-.legend-box.red { background: #fa5252; }
-.legend-box.green { background: #40c057; }
+.title { font-weight: 700; font-size: 15px; }
+.legend { display: flex; align-items: center; gap: 12px; color:#868e96; font-size: 12px; }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:4px; }
+.dot.red { background:#fa5252; }
+.dot.green { background:#40c057; }
 
 .parking-grid {
   display: grid;
@@ -145,40 +106,32 @@ onMounted(async () => {
   gap: 12px;
 }
 
-.parking-cell {
-  height: 100px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  font-weight: 600;
+.cell {
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  padding: 10px;
+  aspect-ratio: 2.8 / 1; 
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  user-select: none; transition: transform .05s ease;
+}
+.cell:hover { transform: translateY(-1px); }
+
+.cell.empty { background: #38d9a9; color:#fff; }
+.cell.occupied { background: #fa5252; color:#fff; }
+
+.code { font-weight: 700; font-size: 18px; letter-spacing: .3px; }
+.car { font-weight: 700; font-size: 16px; }
+.time { font-size: 12px; opacity: .9; margin-top: 2px; }
+
+.alert-box {
+  background: #e7f5ff; border: 1px solid #d0ebff; color:#1864ab;
+  padding: 10px 12px; border-radius: 10px; font-size: 13px;
 }
 
-.occupied {
-  background: #fa5252;
-  color: white;
-  cursor: pointer;
+@media (max-width: 1120px) {
+  .parking-grid { grid-template-columns: repeat(2, 1fr); }
 }
-
-.empty {
-  background: #40c057;
-  color: white;
-  cursor: default;
-}
-
-.car-number {
-  font-size: 15px;
-}
-.car-type {
-  font-size: 12px;
-}
-.entry-time {
-  font-size: 11px;
-}
-.spot-id {
-  font-size: 16px;
+@media (max-width: 640px) {
+  .parking-grid { grid-template-columns: 1fr; }
 }
 </style>

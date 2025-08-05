@@ -1,39 +1,44 @@
-<!-- SelectedCarBox.vue -->
+<!-- src/components/SelectedCarBox.vue -->
 <template>
-  <div v-if="store.selectedCar" class="selected-car-box">
-    <div class="box-title">선택된 차량 정보</div>
-    <div class="car-detail">
-      <div><strong>차량번호:</strong> {{ store.selectedCar.car_number }}</div>
-      <div><strong>입차시간:</strong> {{ store.selectedCar.entry_time }}</div>
-      <div><strong>주차위치:</strong> {{ store.selectedCar.spot_code }}</div>
-    </div>
-    <div class="button-group">
-      <button class="btn move" @click="showMoveTargets = !showMoveTargets">⚙️ 주차면 이동</button>
-      <button class="btn exit" @click="exitCar">🚗 출차 요청</button>
+  <div class="card" v-if="store.selectedCar">
+    <div class="card-head">
+      <div class="title">선택된 차량 정보</div>
+      <button class="ghost" @click="store.selectCar(null)">해제 ✕</button>
     </div>
 
-    <!-- 주차면 이동 선택 영역 -->
-    <div v-if="showMoveTargets" class="move-target-container">
-      <div class="move-title">이동할 주차면을 선택하세요:</div>
-      <div class="move-target-grid">
-        <div
-          v-for="spot in store.spots"
-          :key="spot.id"
-          :class="[
-            'move-target-item',
-            spot.id === store.selectedCar.spot ? 'current-spot'
-              : spot.occupied ? 'occupied-spot'
-              : 'available-spot'
-          ]"
-          @click="handleMoveClick(spot)"
-        >
-          {{ spot.spot_code }}
+    <div class="info">
+      <div><strong>차량번호</strong><span>{{ store.selectedCar.car_number }}</span></div>
+      <div><strong>입차시간</strong><span>{{ store.selectedCar.entry_time }}</span></div>
+      <div><strong>주차위치</strong><span>{{ store.selectedCar.spot_code }}</span></div>
+    </div>
+
+    <div class="btns">
+      <button class="btn btn--move" @click="showMoveTargets = !showMoveTargets">⚙️ 주차면 이동</button>
+      <button class="btn btn--exit" @click="exitCar">🚗 출차 요청</button>
+    </div>
+
+    <div v-if="showMoveTargets" class="move">
+      <div class="title">이동할 주차면 선택</div>
+        <div class="move-grid">
+          <button
+            v-for="spot in store.spots"
+            :key="spot.id"
+            class="tile"
+            :class="[
+              spot.id === (store.selectedCar.spot_id ?? store.selectedCar.spot) ? 'is-current'
+              : spot.occupied ? 'is-occupied'
+              : 'is-available'
+            ]"
+            :disabled="spot.occupied && spot.id !== (store.selectedCar.spot_id ?? store.selectedCar.spot)"
+            @click="handleMoveClick(spot)"
+          >
+            {{ spot.spot_code }}
+          </button>
         </div>
-      </div>
     </div>
   </div>
 
-  <div v-else class="no-car-selected">
+  <div v-else class="placeholder">
     🚘 차량을 선택해주세요
   </div>
 </template>
@@ -85,7 +90,15 @@ const moveCar = async (targetSpotId) => {
     })
     alert(`이동 요청 전송 완료`)
     showMoveTargets.value = false
-    await Promise.all([store.fetchCars(), store.fetchSpots(), store.fetchLogs()])
+
+    await Promise.all([
+      store.fetchCars(), 
+      store.fetchSpots(), 
+      store.fetchLogs()
+    ])
+
+    store.selectCar(null)
+    
   } catch (err) {
     console.error('[이동 요청 실패]', err)
     alert('이동 요청 실패')
@@ -94,105 +107,81 @@ const moveCar = async (targetSpotId) => {
 </script>
 
 <style scoped>
-.selected-car-box {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  border: 1px solid #dee2e6;
+/* ─────────────────────────────────────────
+   전역 색상 토큰: scoped에서도 적용되게 전역화
+   ───────────────────────────────────────── */
+:global(:root){
+  --green:#38d9a9;   /* 이동 가능 */
+  --red:#fa5252;     /* 내 자리 */
+  --gray:#909090;    /* 타인 점유(불 꺼진 느낌) */
+  --ink:#212529;
 }
 
-.box-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 12px;
+/* 카드 기본 */
+.card{background:#fff;border:1px solid #e9ecef;border-radius:12px;padding:16px;}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.title{font-weight:700;font-size:15px;}
+.ghost{background:transparent;border:none;color:#868e96;cursor:pointer}
+
+/* 정보 3등분 */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;}
+.info>div{background:#f8f9fa;border:1px solid #f1f3f5;border-radius:10px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.info strong{color:#495057;font-weight:600}
+
+/* 동일 크기 버튼 */
+.btns{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;min-width:0;border:none;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.btn--move{background:#e7f5ff;border:1px solid #d0ebff;color:#1c7ed6}
+.btn--exit{background:#fff5f5;border:1px solid #ffc9c9;color:#e03131}
+
+/* ===== 이동용 그리드 ===== */
+.move{margin-top:12px}
+.move-title{font-size:13px;margin-bottom:8px;color:#495057}
+
+/* 가운데 정렬 + 3×3 */
+.move-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(140px, 1fr));
+  gap:12px;
+  max-width:780px;
+  margin:8px auto 0; /* 가운데 정렬 */
 }
 
-.car-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 15px;
-  margin-bottom: 20px;
+/* 타일 공통 */
+.tile{
+  border-radius:12px;
+  border:1px solid #e9ecef;
+  padding:10px;
+  aspect-ratio:2.8/1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;
+  transition:transform .05s ease, opacity .2s ease, box-shadow .2s ease;
+  outline:none;
+  background:#fff; /* 안전한 기본값 */
+  color:#111;
 }
 
-.button-group {
-  display: flex;
-  gap: 12px;
+/* 접근성 포커스 */
+.tile:focus-visible{box-shadow:0 0 0 3px rgba(52,152,219,.25)}
+
+/* 상태별 색상 (둘 다 지원: .available / .is-available 등) */
+.tile.available,.tile.is-available{background:var(--green);color:#fff}
+.tile.current,.tile.is-current{background:var(--red);color:#fff}
+.tile.occupied,.tile.is-occupied{background:var(--gray);color:#f1f3f5}
+
+/* disabled도 회색 처리(타인이 점유한 칸) */
+.tile:disabled{background:var(--gray);color:#f1f3f5;cursor:not-allowed;opacity:.9}
+
+.tile:not(:disabled):hover{transform:translateY(-1px)}
+
+/* 선택 안 된 상태 placeholder */
+.placeholder{
+  border:1px dashed #d1d5db;border-radius:12px;padding:24px;margin-top:16px;
+  text-align:center;color:#9ca3af;font-size:15px;background-color:#f9fafb
 }
 
-.btn {
-  padding: 10px 16px;
-  border-radius: 6px;
-  border: none;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.btn.move {
-  background: #228be6;
-}
-
-.btn.exit {
-  background: #fa5252;
-}
-
-.no-car-selected {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  border: 1px solid #dee2e6;
-  margin-top: 24px;
-  font-style: italic;
-  color: #868e96;
-  font-size: 14px;
-}
-
-.move-target-container {
-  margin-top: 20px;
-  background: #f1f3f5;
-  border-radius: 8px;
-  padding: 12px;
-}
-
-.move-title {
-  font-weight: bold;
-  margin-bottom: 8px;
-  font-size: 14px;
-}
-
-.move-target-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.move-target-item {
-  padding: 10px 0;
-  border-radius: 6px;
-  text-align: center;
-  font-weight: bold;
-  min-height: 40px;
-  transition: background 0.2s ease;
-  color: white;
-  cursor: pointer;
-}
-
-.available-spot {
-  background-color: #40c057;
-}
-.available-spot:hover {
-  background-color: #2f9e44;
-}
-
-.occupied-spot {
-  background-color: #868e96;
-  cursor: not-allowed;
-}
-
-.current-spot {
-  background-color: #fa5252;
-  cursor: default;
-}
+/* 반응형 */
+@media (max-width:1120px){ .info{grid-template-columns:1fr} }
+@media (max-width:820px){ .move-grid{grid-template-columns:repeat(2, minmax(140px,1fr));max-width:520px} }
+@media (max-width:560px){ .move-grid{grid-template-columns:1fr;max-width:360px} }
 </style>
