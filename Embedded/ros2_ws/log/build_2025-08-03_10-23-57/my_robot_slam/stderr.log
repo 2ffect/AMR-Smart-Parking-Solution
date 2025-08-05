@@ -1,0 +1,5 @@
+  File "/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam/simple_laser_filter.py", line 61
+    rclpy.spin(simple_filter_node) simple_filter_node.destroy_node() rclpy.shutdown()
+                                   ^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax
+

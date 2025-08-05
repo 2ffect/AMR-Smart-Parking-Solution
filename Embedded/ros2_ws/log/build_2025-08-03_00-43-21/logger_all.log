@@ -1,0 +1,514 @@
+[0.289s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.289s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=6, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0xffff90313400>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffff90312d40>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffff90312d40>>, mixin_verb=('build',))
+[0.767s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.768s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.768s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.768s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.768s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.768s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.768s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/jetson-a207/ros2_ws'
+[0.769s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.769s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.769s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.769s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.769s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.849s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.850s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.850s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.850s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.850s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.851s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.851s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.851s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.851s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.852s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.852s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.852s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.852s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.853s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.853s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.853s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.853s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.853s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.853s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.853s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.854s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.854s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.854s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.854s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.854s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.854s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.854s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.854s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.855s] Level 1:colcon.colcon_core.package_identification:_identify(src/imu_sensor) by extensions ['ignore', 'ignore_ament_install']
+[0.855s] Level 1:colcon.colcon_core.package_identification:_identify(src/imu_sensor) by extension 'ignore'
+[0.855s] Level 1:colcon.colcon_core.package_identification:_identify(src/imu_sensor) by extension 'ignore_ament_install'
+[0.855s] Level 1:colcon.colcon_core.package_identification:_identify(src/imu_sensor) by extensions ['colcon_pkg']
+[0.855s] Level 1:colcon.colcon_core.package_identification:_identify(src/imu_sensor) by extension 'colcon_pkg'
+[0.855s] Level 1:colcon.colcon_core.package_identification:_identify(src/imu_sensor) by extensions ['colcon_meta']
+[0.855s] Level 1:colcon.colcon_core.package_identification:_identify(src/imu_sensor) by extension 'colcon_meta'
+[0.855s] Level 1:colcon.colcon_core.package_identification:_identify(src/imu_sensor) by extensions ['ros']
+[0.855s] Level 1:colcon.colcon_core.package_identification:_identify(src/imu_sensor) by extension 'ros'
+[0.864s] DEBUG:colcon.colcon_core.package_identification:Package 'src/imu_sensor' with type 'ros.ament_python' and name 'imu_sensor'
+[0.864s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_slam) by extensions ['ignore', 'ignore_ament_install']
+[0.864s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_slam) by extension 'ignore'
+[0.865s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_slam) by extension 'ignore_ament_install'
+[0.865s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_slam) by extensions ['colcon_pkg']
+[0.865s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_slam) by extension 'colcon_pkg'
+[0.865s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_slam) by extensions ['colcon_meta']
+[0.865s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_slam) by extension 'colcon_meta'
+[0.865s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_slam) by extensions ['ros']
+[0.865s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_slam) by extension 'ros'
+[0.867s] DEBUG:colcon.colcon_core.package_identification:Package 'src/my_robot_slam' with type 'ros.ament_python' and name 'my_robot_slam'
+[0.867s] Level 1:colcon.colcon_core.package_identification:_identify(src/rc_car_controller) by extensions ['ignore', 'ignore_ament_install']
+[0.867s] Level 1:colcon.colcon_core.package_identification:_identify(src/rc_car_controller) by extension 'ignore'
+[0.867s] Level 1:colcon.colcon_core.package_identification:_identify(src/rc_car_controller) by extension 'ignore_ament_install'
+[0.868s] Level 1:colcon.colcon_core.package_identification:_identify(src/rc_car_controller) by extensions ['colcon_pkg']
+[0.868s] Level 1:colcon.colcon_core.package_identification:_identify(src/rc_car_controller) by extension 'colcon_pkg'
+[0.868s] Level 1:colcon.colcon_core.package_identification:_identify(src/rc_car_controller) by extensions ['colcon_meta']
+[0.868s] Level 1:colcon.colcon_core.package_identification:_identify(src/rc_car_controller) by extension 'colcon_meta'
+[0.868s] Level 1:colcon.colcon_core.package_identification:_identify(src/rc_car_controller) by extensions ['ros']
+[0.868s] Level 1:colcon.colcon_core.package_identification:_identify(src/rc_car_controller) by extension 'ros'
+[0.870s] DEBUG:colcon.colcon_core.package_identification:Package 'src/rc_car_controller' with type 'ros.ament_python' and name 'rc_car_controller'
+[0.870s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extensions ['ignore', 'ignore_ament_install']
+[0.870s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'ignore'
+[0.870s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'ignore_ament_install'
+[0.870s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extensions ['colcon_pkg']
+[0.871s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'colcon_pkg'
+[0.871s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extensions ['colcon_meta']
+[0.871s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'colcon_meta'
+[0.871s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extensions ['ros']
+[0.871s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'ros'
+[0.873s] DEBUG:colcon.colcon_core.package_identification:Package 'src/rf2o_laser_odometry' with type 'ros.ament_cmake' and name 'rf2o_laser_odometry'
+[0.874s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_mpu9250_driver) by extensions ['ignore', 'ignore_ament_install']
+[0.874s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_mpu9250_driver) by extension 'ignore'
+[0.874s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_mpu9250_driver) by extension 'ignore_ament_install'
+[0.874s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_mpu9250_driver) by extensions ['colcon_pkg']
+[0.874s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_mpu9250_driver) by extension 'colcon_pkg'
+[0.874s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_mpu9250_driver) by extensions ['colcon_meta']
+[0.874s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_mpu9250_driver) by extension 'colcon_meta'
+[0.875s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_mpu9250_driver) by extensions ['ros']
+[0.875s] Level 1:colcon.colcon_core.package_identification:_identify(src/ros2_mpu9250_driver) by extension 'ros'
+[0.876s] DEBUG:colcon.colcon_core.package_identification:Package 'src/ros2_mpu9250_driver' with type 'ros.ament_cmake' and name 'mpu9250driver'
+[0.876s] Level 1:colcon.colcon_core.package_identification:_identify(src/web_video_server) by extensions ['ignore', 'ignore_ament_install']
+[0.876s] Level 1:colcon.colcon_core.package_identification:_identify(src/web_video_server) by extension 'ignore'
+[0.876s] Level 1:colcon.colcon_core.package_identification:_identify(src/web_video_server) by extension 'ignore_ament_install'
+[0.877s] Level 1:colcon.colcon_core.package_identification:_identify(src/web_video_server) by extensions ['colcon_pkg']
+[0.877s] Level 1:colcon.colcon_core.package_identification:_identify(src/web_video_server) by extension 'colcon_pkg'
+[0.877s] Level 1:colcon.colcon_core.package_identification:_identify(src/web_video_server) by extensions ['colcon_meta']
+[0.877s] Level 1:colcon.colcon_core.package_identification:_identify(src/web_video_server) by extension 'colcon_meta'
+[0.877s] Level 1:colcon.colcon_core.package_identification:_identify(src/web_video_server) by extensions ['ros']
+[0.877s] Level 1:colcon.colcon_core.package_identification:_identify(src/web_video_server) by extension 'ros'
+[0.879s] DEBUG:colcon.colcon_core.package_identification:Package 'src/web_video_server' with type 'ros.ament_cmake' and name 'web_video_server'
+[0.879s] Level 1:colcon.colcon_core.package_identification:_identify(src/ydlidar_ros2_driver) by extensions ['ignore', 'ignore_ament_install']
+[0.880s] Level 1:colcon.colcon_core.package_identification:_identify(src/ydlidar_ros2_driver) by extension 'ignore'
+[0.880s] Level 1:colcon.colcon_core.package_identification:_identify(src/ydlidar_ros2_driver) by extension 'ignore_ament_install'
+[0.880s] Level 1:colcon.colcon_core.package_identification:_identify(src/ydlidar_ros2_driver) by extensions ['colcon_pkg']
+[0.880s] Level 1:colcon.colcon_core.package_identification:_identify(src/ydlidar_ros2_driver) by extension 'colcon_pkg'
+[0.881s] Level 1:colcon.colcon_core.package_identification:_identify(src/ydlidar_ros2_driver) by extensions ['colcon_meta']
+[0.881s] Level 1:colcon.colcon_core.package_identification:_identify(src/ydlidar_ros2_driver) by extension 'colcon_meta'
+[0.881s] Level 1:colcon.colcon_core.package_identification:_identify(src/ydlidar_ros2_driver) by extensions ['ros']
+[0.881s] Level 1:colcon.colcon_core.package_identification:_identify(src/ydlidar_ros2_driver) by extension 'ros'
+[0.882s] DEBUG:colcon.colcon_core.package_identification:Package 'src/ydlidar_ros2_driver' with type 'ros.ament_cmake' and name 'ydlidar_ros2_driver'
+[0.882s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.882s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.883s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.883s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.883s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.936s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.936s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.938s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.939s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/jetson-a207/ros2_ws/install/web_video_server' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.939s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.939s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/jetson-a207/ros2_ws/install/mpu9250driver' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.939s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.940s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/jetson-a207/ros2_ws/install/web_video_server' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.940s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.940s] WARNING:colcon.colcon_ros.prefix_path.catkin:The path '/home/jetson-a207/ros2_ws/install/mpu9250driver' in the environment variable CMAKE_PREFIX_PATH doesn't exist
+[0.942s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 0 installed packages in /home/jetson-a207/ros2_ws/install
+[0.945s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 357 installed packages in /opt/ros/humble
+[0.952s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[1.063s] Level 5:colcon.colcon_core.verb:set package 'imu_sensor' build argument 'cmake_args' from command line to 'None'
+[1.063s] Level 5:colcon.colcon_core.verb:set package 'imu_sensor' build argument 'cmake_target' from command line to 'None'
+[1.063s] Level 5:colcon.colcon_core.verb:set package 'imu_sensor' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[1.063s] Level 5:colcon.colcon_core.verb:set package 'imu_sensor' build argument 'cmake_clean_cache' from command line to 'False'
+[1.063s] Level 5:colcon.colcon_core.verb:set package 'imu_sensor' build argument 'cmake_clean_first' from command line to 'False'
+[1.063s] Level 5:colcon.colcon_core.verb:set package 'imu_sensor' build argument 'cmake_force_configure' from command line to 'False'
+[1.063s] Level 5:colcon.colcon_core.verb:set package 'imu_sensor' build argument 'ament_cmake_args' from command line to 'None'
+[1.063s] Level 5:colcon.colcon_core.verb:set package 'imu_sensor' build argument 'catkin_cmake_args' from command line to 'None'
+[1.063s] Level 5:colcon.colcon_core.verb:set package 'imu_sensor' build argument 'catkin_skip_building_tests' from command line to 'False'
+[1.063s] DEBUG:colcon.colcon_core.verb:Building package 'imu_sensor' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson-a207/ros2_ws/build/imu_sensor', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson-a207/ros2_ws/install/imu_sensor', 'merge_install': False, 'path': '/home/jetson-a207/ros2_ws/src/imu_sensor', 'symlink_install': False, 'test_result_base': None}
+[1.064s] Level 5:colcon.colcon_core.verb:set package 'mpu9250driver' build argument 'cmake_args' from command line to 'None'
+[1.064s] Level 5:colcon.colcon_core.verb:set package 'mpu9250driver' build argument 'cmake_target' from command line to 'None'
+[1.064s] Level 5:colcon.colcon_core.verb:set package 'mpu9250driver' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[1.065s] Level 5:colcon.colcon_core.verb:set package 'mpu9250driver' build argument 'cmake_clean_cache' from command line to 'False'
+[1.065s] Level 5:colcon.colcon_core.verb:set package 'mpu9250driver' build argument 'cmake_clean_first' from command line to 'False'
+[1.065s] Level 5:colcon.colcon_core.verb:set package 'mpu9250driver' build argument 'cmake_force_configure' from command line to 'False'
+[1.065s] Level 5:colcon.colcon_core.verb:set package 'mpu9250driver' build argument 'ament_cmake_args' from command line to 'None'
+[1.065s] Level 5:colcon.colcon_core.verb:set package 'mpu9250driver' build argument 'catkin_cmake_args' from command line to 'None'
+[1.065s] Level 5:colcon.colcon_core.verb:set package 'mpu9250driver' build argument 'catkin_skip_building_tests' from command line to 'False'
+[1.065s] DEBUG:colcon.colcon_core.verb:Building package 'mpu9250driver' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson-a207/ros2_ws/build/mpu9250driver', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson-a207/ros2_ws/install/mpu9250driver', 'merge_install': False, 'path': '/home/jetson-a207/ros2_ws/src/ros2_mpu9250_driver', 'symlink_install': False, 'test_result_base': None}
+[1.066s] Level 5:colcon.colcon_core.verb:set package 'my_robot_slam' build argument 'cmake_args' from command line to 'None'
+[1.066s] Level 5:colcon.colcon_core.verb:set package 'my_robot_slam' build argument 'cmake_target' from command line to 'None'
+[1.066s] Level 5:colcon.colcon_core.verb:set package 'my_robot_slam' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[1.066s] Level 5:colcon.colcon_core.verb:set package 'my_robot_slam' build argument 'cmake_clean_cache' from command line to 'False'
+[1.066s] Level 5:colcon.colcon_core.verb:set package 'my_robot_slam' build argument 'cmake_clean_first' from command line to 'False'
+[1.066s] Level 5:colcon.colcon_core.verb:set package 'my_robot_slam' build argument 'cmake_force_configure' from command line to 'False'
+[1.066s] Level 5:colcon.colcon_core.verb:set package 'my_robot_slam' build argument 'ament_cmake_args' from command line to 'None'
+[1.066s] Level 5:colcon.colcon_core.verb:set package 'my_robot_slam' build argument 'catkin_cmake_args' from command line to 'None'
+[1.066s] Level 5:colcon.colcon_core.verb:set package 'my_robot_slam' build argument 'catkin_skip_building_tests' from command line to 'False'
+[1.066s] DEBUG:colcon.colcon_core.verb:Building package 'my_robot_slam' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson-a207/ros2_ws/build/my_robot_slam', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson-a207/ros2_ws/install/my_robot_slam', 'merge_install': False, 'path': '/home/jetson-a207/ros2_ws/src/my_robot_slam', 'symlink_install': False, 'test_result_base': None}
+[1.067s] Level 5:colcon.colcon_core.verb:set package 'rc_car_controller' build argument 'cmake_args' from command line to 'None'
+[1.067s] Level 5:colcon.colcon_core.verb:set package 'rc_car_controller' build argument 'cmake_target' from command line to 'None'
+[1.067s] Level 5:colcon.colcon_core.verb:set package 'rc_car_controller' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[1.067s] Level 5:colcon.colcon_core.verb:set package 'rc_car_controller' build argument 'cmake_clean_cache' from command line to 'False'
+[1.067s] Level 5:colcon.colcon_core.verb:set package 'rc_car_controller' build argument 'cmake_clean_first' from command line to 'False'
+[1.067s] Level 5:colcon.colcon_core.verb:set package 'rc_car_controller' build argument 'cmake_force_configure' from command line to 'False'
+[1.067s] Level 5:colcon.colcon_core.verb:set package 'rc_car_controller' build argument 'ament_cmake_args' from command line to 'None'
+[1.067s] Level 5:colcon.colcon_core.verb:set package 'rc_car_controller' build argument 'catkin_cmake_args' from command line to 'None'
+[1.067s] Level 5:colcon.colcon_core.verb:set package 'rc_car_controller' build argument 'catkin_skip_building_tests' from command line to 'False'
+[1.067s] DEBUG:colcon.colcon_core.verb:Building package 'rc_car_controller' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson-a207/ros2_ws/build/rc_car_controller', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson-a207/ros2_ws/install/rc_car_controller', 'merge_install': False, 'path': '/home/jetson-a207/ros2_ws/src/rc_car_controller', 'symlink_install': False, 'test_result_base': None}
+[1.068s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_args' from command line to 'None'
+[1.068s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_target' from command line to 'None'
+[1.068s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[1.068s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_clean_cache' from command line to 'False'
+[1.068s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_clean_first' from command line to 'False'
+[1.068s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'cmake_force_configure' from command line to 'False'
+[1.068s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'ament_cmake_args' from command line to 'None'
+[1.068s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'catkin_cmake_args' from command line to 'None'
+[1.068s] Level 5:colcon.colcon_core.verb:set package 'rf2o_laser_odometry' build argument 'catkin_skip_building_tests' from command line to 'False'
+[1.069s] DEBUG:colcon.colcon_core.verb:Building package 'rf2o_laser_odometry' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry', 'merge_install': False, 'path': '/home/jetson-a207/ros2_ws/src/rf2o_laser_odometry', 'symlink_install': False, 'test_result_base': None}
+[1.069s] Level 5:colcon.colcon_core.verb:set package 'web_video_server' build argument 'cmake_args' from command line to 'None'
+[1.069s] Level 5:colcon.colcon_core.verb:set package 'web_video_server' build argument 'cmake_target' from command line to 'None'
+[1.069s] Level 5:colcon.colcon_core.verb:set package 'web_video_server' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[1.069s] Level 5:colcon.colcon_core.verb:set package 'web_video_server' build argument 'cmake_clean_cache' from command line to 'False'
+[1.069s] Level 5:colcon.colcon_core.verb:set package 'web_video_server' build argument 'cmake_clean_first' from command line to 'False'
+[1.070s] Level 5:colcon.colcon_core.verb:set package 'web_video_server' build argument 'cmake_force_configure' from command line to 'False'
+[1.070s] Level 5:colcon.colcon_core.verb:set package 'web_video_server' build argument 'ament_cmake_args' from command line to 'None'
+[1.070s] Level 5:colcon.colcon_core.verb:set package 'web_video_server' build argument 'catkin_cmake_args' from command line to 'None'
+[1.070s] Level 5:colcon.colcon_core.verb:set package 'web_video_server' build argument 'catkin_skip_building_tests' from command line to 'False'
+[1.070s] DEBUG:colcon.colcon_core.verb:Building package 'web_video_server' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson-a207/ros2_ws/build/web_video_server', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson-a207/ros2_ws/install/web_video_server', 'merge_install': False, 'path': '/home/jetson-a207/ros2_ws/src/web_video_server', 'symlink_install': False, 'test_result_base': None}
+[1.070s] Level 5:colcon.colcon_core.verb:set package 'ydlidar_ros2_driver' build argument 'cmake_args' from command line to 'None'
+[1.070s] Level 5:colcon.colcon_core.verb:set package 'ydlidar_ros2_driver' build argument 'cmake_target' from command line to 'None'
+[1.071s] Level 5:colcon.colcon_core.verb:set package 'ydlidar_ros2_driver' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[1.071s] Level 5:colcon.colcon_core.verb:set package 'ydlidar_ros2_driver' build argument 'cmake_clean_cache' from command line to 'False'
+[1.071s] Level 5:colcon.colcon_core.verb:set package 'ydlidar_ros2_driver' build argument 'cmake_clean_first' from command line to 'False'
+[1.071s] Level 5:colcon.colcon_core.verb:set package 'ydlidar_ros2_driver' build argument 'cmake_force_configure' from command line to 'False'
+[1.071s] Level 5:colcon.colcon_core.verb:set package 'ydlidar_ros2_driver' build argument 'ament_cmake_args' from command line to 'None'
+[1.071s] Level 5:colcon.colcon_core.verb:set package 'ydlidar_ros2_driver' build argument 'catkin_cmake_args' from command line to 'None'
+[1.071s] Level 5:colcon.colcon_core.verb:set package 'ydlidar_ros2_driver' build argument 'catkin_skip_building_tests' from command line to 'False'
+[1.071s] DEBUG:colcon.colcon_core.verb:Building package 'ydlidar_ros2_driver' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver', 'merge_install': False, 'path': '/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver', 'symlink_install': False, 'test_result_base': None}
+[1.071s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[1.076s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[1.077s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/jetson-a207/ros2_ws/src/imu_sensor' with build type 'ament_python'
+[1.077s] Level 1:colcon.colcon_core.shell:create_environment_hook('imu_sensor', 'ament_prefix_path')
+[1.084s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[1.084s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/hook/ament_prefix_path.ps1'
+[1.087s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/hook/ament_prefix_path.dsv'
+[1.088s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/hook/ament_prefix_path.sh'
+[1.090s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.090s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.101s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/jetson-a207/ros2_ws/src/ros2_mpu9250_driver' with build type 'ament_cmake'
+[1.102s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/jetson-a207/ros2_ws/src/ros2_mpu9250_driver'
+[1.102s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.103s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.111s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/jetson-a207/ros2_ws/src/my_robot_slam' with build type 'ament_python'
+[1.112s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_slam', 'ament_prefix_path')
+[1.114s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/ament_prefix_path.ps1'
+[1.116s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/ament_prefix_path.dsv'
+[1.117s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/ament_prefix_path.sh'
+[1.120s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.120s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.129s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/jetson-a207/ros2_ws/src/rc_car_controller' with build type 'ament_python'
+[1.130s] Level 1:colcon.colcon_core.shell:create_environment_hook('rc_car_controller', 'ament_prefix_path')
+[1.131s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/hook/ament_prefix_path.ps1'
+[1.133s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/hook/ament_prefix_path.dsv'
+[1.134s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/hook/ament_prefix_path.sh'
+[1.136s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.136s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.146s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/jetson-a207/ros2_ws/src/rf2o_laser_odometry' with build type 'ament_cmake'
+[1.146s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/jetson-a207/ros2_ws/src/rf2o_laser_odometry'
+[1.147s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.147s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.155s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/jetson-a207/ros2_ws/src/web_video_server' with build type 'ament_cmake'
+[1.156s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/jetson-a207/ros2_ws/src/web_video_server'
+[1.157s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.157s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.930s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/jetson-a207/ros2_ws/src/imu_sensor'
+[1.932s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.932s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.953s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/mpu9250driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/mpu9250driver -- -j6 -l6
+[2.739s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/jetson-a207/ros2_ws/src/my_robot_slam'
+[2.740s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.740s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[3.582s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/jetson-a207/ros2_ws/src/rc_car_controller'
+[3.583s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[3.583s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[3.607s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake /home/jetson-a207/ros2_ws/src/rf2o_laser_odometry -DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry
+[3.618s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/web_video_server': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake /home/jetson-a207/ros2_ws/src/web_video_server -DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/web_video_server
+[4.887s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/src/imu_sensor': PYTHONPATH=/home/jetson-a207/ros2_ws/build/imu_sensor/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/imu_sensor build --build-base /home/jetson-a207/ros2_ws/build/imu_sensor/build install --record /home/jetson-a207/ros2_ws/build/imu_sensor/install.log --single-version-externally-managed install_data
+[4.929s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/src/my_robot_slam': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_slam build --build-base /home/jetson-a207/ros2_ws/build/my_robot_slam/build install --record /home/jetson-a207/ros2_ws/build/my_robot_slam/install.log --single-version-externally-managed install_data
+[5.248s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/src/rc_car_controller': PYTHONPATH=/home/jetson-a207/ros2_ws/build/rc_car_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/rc_car_controller build --build-base /home/jetson-a207/ros2_ws/build/rc_car_controller/build install --record /home/jetson-a207/ros2_ws/build/rc_car_controller/install.log --single-version-externally-managed install_data
+[6.074s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/src/my_robot_slam' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_slam build --build-base /home/jetson-a207/ros2_ws/build/my_robot_slam/build install --record /home/jetson-a207/ros2_ws/build/my_robot_slam/install.log --single-version-externally-managed install_data
+[6.080s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/my_robot_slam' for CMake module files
+[6.084s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/my_robot_slam' for CMake config files
+[6.091s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/my_robot_slam/lib'
+[6.091s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/my_robot_slam/bin'
+[6.091s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_slam', 'path')
+[6.099s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/path.ps1'
+[6.102s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/path.dsv'
+[6.103s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/path.sh'
+[6.104s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/pkgconfig/my_robot_slam.pc'
+[6.105s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages'
+[6.105s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_slam', 'pythonpath')
+[6.111s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/pythonpath.ps1'
+[6.114s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/pythonpath.dsv'
+[6.116s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/pythonpath.sh'
+[6.122s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/my_robot_slam/bin'
+[6.126s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_slam', 'pythonscriptspath')
+[6.129s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/pythonscriptspath.ps1'
+[6.137s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/pythonscriptspath.dsv'
+[6.142s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/hook/pythonscriptspath.sh'
+[6.146s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_slam)
+[6.153s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/package.ps1'
+[6.167s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/package.dsv'
+[6.175s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/package.sh'
+[6.197s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/package.bash'
+[6.216s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/package.zsh'
+[6.226s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/my_robot_slam/share/colcon-core/packages/my_robot_slam)
+[6.236s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver' with build type 'ament_cmake'
+[6.238s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver'
+[6.243s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[6.243s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[6.297s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/imu_sensor' for CMake module files
+[6.298s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/src/imu_sensor' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/imu_sensor/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/imu_sensor build --build-base /home/jetson-a207/ros2_ws/build/imu_sensor/build install --record /home/jetson-a207/ros2_ws/build/imu_sensor/install.log --single-version-externally-managed install_data
+[6.300s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/imu_sensor' for CMake config files
+[6.302s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/imu_sensor/lib'
+[6.303s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/imu_sensor/bin'
+[6.303s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/imu_sensor/lib/pkgconfig/imu_sensor.pc'
+[6.304s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages'
+[6.304s] Level 1:colcon.colcon_core.shell:create_environment_hook('imu_sensor', 'pythonpath')
+[6.305s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/hook/pythonpath.ps1'
+[6.311s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/hook/pythonpath.dsv'
+[6.313s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/hook/pythonpath.sh'
+[6.318s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/imu_sensor/bin'
+[6.318s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(imu_sensor)
+[6.320s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/package.ps1'
+[6.324s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/package.dsv'
+[6.327s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/package.sh'
+[6.330s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/package.bash'
+[6.332s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/package.zsh'
+[6.333s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/imu_sensor/share/colcon-core/packages/imu_sensor)
+[6.351s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake /home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver -DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver
+[6.472s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rc_car_controller' for CMake module files
+[6.474s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/src/rc_car_controller' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/rc_car_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/rc_car_controller build --build-base /home/jetson-a207/ros2_ws/build/rc_car_controller/build install --record /home/jetson-a207/ros2_ws/build/rc_car_controller/install.log --single-version-externally-managed install_data
+[6.475s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rc_car_controller' for CMake config files
+[6.477s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rc_car_controller/lib'
+[6.477s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rc_car_controller/bin'
+[6.478s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rc_car_controller/lib/pkgconfig/rc_car_controller.pc'
+[6.481s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages'
+[6.481s] Level 1:colcon.colcon_core.shell:create_environment_hook('rc_car_controller', 'pythonpath')
+[6.486s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/hook/pythonpath.ps1'
+[6.491s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/hook/pythonpath.dsv'
+[6.494s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/hook/pythonpath.sh'
+[6.502s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rc_car_controller/bin'
+[6.503s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rc_car_controller)
+[6.507s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/package.ps1'
+[6.513s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/package.dsv'
+[6.515s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/package.sh'
+[6.518s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/package.bash'
+[6.525s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller/package.zsh'
+[6.529s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/rc_car_controller/share/colcon-core/packages/rc_car_controller)
+[9.220s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake /home/jetson-a207/ros2_ws/src/rf2o_laser_odometry -DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry
+[9.227s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/rf2o_laser_odometry -- -j6 -l6
+[9.793s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/web_video_server' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake /home/jetson-a207/ros2_ws/src/web_video_server -DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/web_video_server
+[9.803s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/web_video_server': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/web_video_server -- -j6 -l6
+[10.459s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake /home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver -DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver
+[10.465s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver -- -j6 -l6
+[22.023s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/mpu9250driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/mpu9250driver -- -j6 -l6
+[22.066s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/mpu9250driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/mpu9250driver
+[22.121s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(mpu9250driver)
+[22.123s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver' for CMake module files
+[22.125s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/mpu9250driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/mpu9250driver
+[22.126s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver' for CMake config files
+[22.127s] Level 1:colcon.colcon_core.shell:create_environment_hook('mpu9250driver', 'cmake_prefix_path')
+[22.128s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/hook/cmake_prefix_path.ps1'
+[22.131s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/hook/cmake_prefix_path.dsv'
+[22.133s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/hook/cmake_prefix_path.sh'
+[22.137s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/lib'
+[22.137s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/bin'
+[22.138s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/lib/pkgconfig/mpu9250driver.pc'
+[22.138s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/lib/python3.10/site-packages'
+[22.139s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/bin'
+[22.140s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.ps1'
+[22.142s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.dsv'
+[22.143s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.sh'
+[22.144s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.bash'
+[22.145s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.zsh'
+[22.146s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/mpu9250driver/share/colcon-core/packages/mpu9250driver)
+[22.149s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(mpu9250driver)
+[22.149s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver' for CMake module files
+[22.150s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver' for CMake config files
+[22.151s] Level 1:colcon.colcon_core.shell:create_environment_hook('mpu9250driver', 'cmake_prefix_path')
+[22.152s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/hook/cmake_prefix_path.ps1'
+[22.154s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/hook/cmake_prefix_path.dsv'
+[22.156s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/hook/cmake_prefix_path.sh'
+[22.158s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/lib'
+[22.158s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/bin'
+[22.159s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/lib/pkgconfig/mpu9250driver.pc'
+[22.159s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/lib/python3.10/site-packages'
+[22.160s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/mpu9250driver/bin'
+[22.161s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.ps1'
+[22.163s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.dsv'
+[22.164s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.sh'
+[22.166s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.bash'
+[22.167s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.zsh'
+[22.168s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/mpu9250driver/share/colcon-core/packages/mpu9250driver)
+[60.262s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver -- -j6 -l6
+[60.264s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver
+[60.334s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(ydlidar_ros2_driver)
+[60.335s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver' for CMake module files
+[60.337s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver
+[60.339s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver' for CMake config files
+[60.340s] Level 1:colcon.colcon_core.shell:create_environment_hook('ydlidar_ros2_driver', 'cmake_prefix_path')
+[60.341s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/hook/cmake_prefix_path.ps1'
+[60.344s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/hook/cmake_prefix_path.dsv'
+[60.346s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/hook/cmake_prefix_path.sh'
+[60.349s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/lib'
+[60.349s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/bin'
+[60.349s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/lib/pkgconfig/ydlidar_ros2_driver.pc'
+[60.351s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/lib/python3.10/site-packages'
+[60.351s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/bin'
+[60.353s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.ps1'
+[60.356s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.dsv'
+[60.358s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.sh'
+[60.360s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.bash'
+[60.361s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.zsh'
+[60.363s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/colcon-core/packages/ydlidar_ros2_driver)
+[60.365s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(ydlidar_ros2_driver)
+[60.367s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver' for CMake module files
+[60.368s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver' for CMake config files
+[60.370s] Level 1:colcon.colcon_core.shell:create_environment_hook('ydlidar_ros2_driver', 'cmake_prefix_path')
+[60.370s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/hook/cmake_prefix_path.ps1'
+[60.372s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/hook/cmake_prefix_path.dsv'
+[60.374s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/hook/cmake_prefix_path.sh'
+[60.376s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/lib'
+[60.377s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/bin'
+[60.377s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/lib/pkgconfig/ydlidar_ros2_driver.pc'
+[60.378s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/lib/python3.10/site-packages'
+[60.379s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/bin'
+[60.380s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.ps1'
+[60.382s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.dsv'
+[60.384s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.sh'
+[60.386s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.bash'
+[60.387s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.zsh'
+[60.389s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/colcon-core/packages/ydlidar_ros2_driver)
+[208.039s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/rf2o_laser_odometry -- -j6 -l6
+[208.047s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/rf2o_laser_odometry
+[208.128s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rf2o_laser_odometry)
+[208.130s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry' for CMake module files
+[208.131s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/rf2o_laser_odometry
+[208.133s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry' for CMake config files
+[208.134s] Level 1:colcon.colcon_core.shell:create_environment_hook('rf2o_laser_odometry', 'cmake_prefix_path')
+[208.134s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.ps1'
+[208.137s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.dsv'
+[208.138s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.sh'
+[208.139s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/lib'
+[208.140s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/bin'
+[208.140s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/lib/pkgconfig/rf2o_laser_odometry.pc'
+[208.141s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/lib/python3.10/site-packages'
+[208.142s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/bin'
+[208.143s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.ps1'
+[208.144s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.dsv'
+[208.146s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.sh'
+[208.147s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.bash'
+[208.148s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.zsh'
+[208.149s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/colcon-core/packages/rf2o_laser_odometry)
+[208.151s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rf2o_laser_odometry)
+[208.152s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry' for CMake module files
+[208.153s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry' for CMake config files
+[208.154s] Level 1:colcon.colcon_core.shell:create_environment_hook('rf2o_laser_odometry', 'cmake_prefix_path')
+[208.154s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.ps1'
+[208.156s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.dsv'
+[208.158s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/hook/cmake_prefix_path.sh'
+[208.160s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/lib'
+[208.160s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/bin'
+[208.160s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/lib/pkgconfig/rf2o_laser_odometry.pc'
+[208.161s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/lib/python3.10/site-packages'
+[208.162s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/bin'
+[208.163s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.ps1'
+[208.165s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.dsv'
+[208.166s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.sh'
+[208.167s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.bash'
+[208.168s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.zsh'
+[208.169s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry/share/colcon-core/packages/rf2o_laser_odometry)
+[271.395s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/web_video_server' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/web_video_server -- -j6 -l6
+[271.401s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/jetson-a207/ros2_ws/build/web_video_server': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/web_video_server
+[271.465s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(web_video_server)
+[271.467s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server' for CMake module files
+[271.468s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/jetson-a207/ros2_ws/build/web_video_server' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/web_video_server
+[271.471s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server' for CMake config files
+[271.472s] Level 1:colcon.colcon_core.shell:create_environment_hook('web_video_server', 'cmake_prefix_path')
+[271.474s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/cmake_prefix_path.ps1'
+[271.479s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/cmake_prefix_path.dsv'
+[271.481s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/cmake_prefix_path.sh'
+[271.483s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/lib'
+[271.484s] Level 1:colcon.colcon_core.shell:create_environment_hook('web_video_server', 'ld_library_path_lib')
+[271.485s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/ld_library_path_lib.ps1'
+[271.487s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/ld_library_path_lib.dsv'
+[271.488s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/ld_library_path_lib.sh'
+[271.490s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/bin'
+[271.491s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/lib/pkgconfig/web_video_server.pc'
+[271.492s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/lib/python3.10/site-packages'
+[271.493s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/bin'
+[271.495s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.ps1'
+[271.498s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.dsv'
+[271.501s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.sh'
+[271.503s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.bash'
+[271.504s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.zsh'
+[271.505s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/web_video_server/share/colcon-core/packages/web_video_server)
+[271.508s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(web_video_server)
+[271.509s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server' for CMake module files
+[271.511s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server' for CMake config files
+[271.513s] Level 1:colcon.colcon_core.shell:create_environment_hook('web_video_server', 'cmake_prefix_path')
+[271.513s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/cmake_prefix_path.ps1'
+[271.516s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/cmake_prefix_path.dsv'
+[271.518s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/cmake_prefix_path.sh'
+[271.521s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/lib'
+[271.522s] Level 1:colcon.colcon_core.shell:create_environment_hook('web_video_server', 'ld_library_path_lib')
+[271.523s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/ld_library_path_lib.ps1'
+[271.524s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/ld_library_path_lib.dsv'
+[271.526s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/hook/ld_library_path_lib.sh'
+[271.527s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/bin'
+[271.528s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/lib/pkgconfig/web_video_server.pc'
+[271.528s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/lib/python3.10/site-packages'
+[271.529s] Level 1:colcon.colcon_core.environment:checking '/home/jetson-a207/ros2_ws/install/web_video_server/bin'
+[271.531s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.ps1'
+[271.533s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.dsv'
+[271.535s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.sh'
+[271.539s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.bash'
+[271.540s] INFO:colcon.colcon_core.shell:Creating package script '/home/jetson-a207/ros2_ws/install/web_video_server/share/web_video_server/package.zsh'
+[271.542s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/jetson-a207/ros2_ws/install/web_video_server/share/colcon-core/packages/web_video_server)
+[271.543s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[271.545s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[271.545s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[271.546s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[271.565s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[271.566s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[271.566s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[271.610s] DEBUG:colcon.colcon_notification.desktop_notification.notify2:Failed to initialize notify2: org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.Notifications exited with status 1
+[271.611s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[271.613s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/jetson-a207/ros2_ws/install/local_setup.ps1'
+[271.619s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/jetson-a207/ros2_ws/install/_local_setup_util_ps1.py'
+[271.625s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/jetson-a207/ros2_ws/install/setup.ps1'
+[271.630s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/jetson-a207/ros2_ws/install/local_setup.sh'
+[271.631s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/jetson-a207/ros2_ws/install/_local_setup_util_sh.py'
+[271.633s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/jetson-a207/ros2_ws/install/setup.sh'
+[271.639s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/jetson-a207/ros2_ws/install/local_setup.bash'
+[271.641s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/jetson-a207/ros2_ws/install/setup.bash'
+[271.645s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/jetson-a207/ros2_ws/install/local_setup.zsh'
+[271.648s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/jetson-a207/ros2_ws/install/setup.zsh'

@@ -1,0 +1,47 @@
+[3.816s] Invoking command in '/home/jetson-a207/ros2_ws/src/my_robot_slam': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_slam build --build-base /home/jetson-a207/ros2_ws/build/my_robot_slam/build install --record /home/jetson-a207/ros2_ws/build/my_robot_slam/install.log --single-version-externally-managed install_data
+[4.667s] running egg_info
+[4.669s] creating ../../build/my_robot_slam/my_robot_slam.egg-info
+[4.669s] writing ../../build/my_robot_slam/my_robot_slam.egg-info/PKG-INFO
+[4.670s] writing dependency_links to ../../build/my_robot_slam/my_robot_slam.egg-info/dependency_links.txt
+[4.671s] writing entry points to ../../build/my_robot_slam/my_robot_slam.egg-info/entry_points.txt
+[4.672s] writing requirements to ../../build/my_robot_slam/my_robot_slam.egg-info/requires.txt
+[4.672s] writing top-level names to ../../build/my_robot_slam/my_robot_slam.egg-info/top_level.txt
+[4.673s] writing manifest file '../../build/my_robot_slam/my_robot_slam.egg-info/SOURCES.txt'
+[4.680s] reading manifest file '../../build/my_robot_slam/my_robot_slam.egg-info/SOURCES.txt'
+[4.683s] writing manifest file '../../build/my_robot_slam/my_robot_slam.egg-info/SOURCES.txt'
+[4.683s] running build
+[4.683s] running build_py
+[4.684s] creating /home/jetson-a207/ros2_ws/build/my_robot_slam/build
+[4.684s] creating /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib
+[4.684s] creating /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+[4.684s] copying my_robot_slam/simple_laser_filter.py -> /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+[4.685s] copying my_robot_slam/__init__.py -> /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+[4.686s] running install
+[4.687s] running install_lib
+[4.690s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+[4.690s] copying /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam/simple_laser_filter.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+[4.690s] copying /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam/__init__.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+[4.692s] byte-compiling /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam/simple_laser_filter.py to simple_laser_filter.cpython-310.pyc
+[4.694s] byte-compiling /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam/__init__.py to __init__.cpython-310.pyc
+[4.695s] running install_data
+[4.695s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index
+[4.695s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index
+[4.695s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index/packages
+[4.695s] copying resource/my_robot_slam -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index/packages
+[4.696s] copying package.xml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam
+[4.696s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[4.697s] copying launch/2slam_with_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[4.697s] copying launch/slam_with_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[4.697s] copying launch/imu_rf2o_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[4.698s] copying launch/imu_test.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[4.698s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[4.698s] copying config/laser_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[4.698s] copying config/ekf.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[4.699s] copying config/imu_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[4.699s] copying config/robot_slam.lua -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[4.699s] running install_egg_info
+[4.707s] Copying ../../build/my_robot_slam/my_robot_slam.egg-info to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam-0.0.0-py3.10.egg-info
+[4.710s] running install_scripts
+[4.783s] Installing simple_laser_filter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/bin
+[4.784s] writing list of installed files to '/home/jetson-a207/ros2_ws/build/my_robot_slam/install.log'
+[4.961s] Invoked command in '/home/jetson-a207/ros2_ws/src/my_robot_slam' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_slam build --build-base /home/jetson-a207/ros2_ws/build/my_robot_slam/build install --record /home/jetson-a207/ros2_ws/build/my_robot_slam/install.log --single-version-externally-managed install_data

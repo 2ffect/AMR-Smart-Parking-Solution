@@ -1,0 +1,109 @@
+[0.000000] (-) TimerEvent: {}
+[0.000643] (imu_sensor) JobQueued: {'identifier': 'imu_sensor', 'dependencies': OrderedDict()}
+[0.000996] (mpu9250driver) JobQueued: {'identifier': 'mpu9250driver', 'dependencies': OrderedDict()}
+[0.003052] (my_robot_slam) JobQueued: {'identifier': 'my_robot_slam', 'dependencies': OrderedDict()}
+[0.003203] (rc_car_controller) JobQueued: {'identifier': 'rc_car_controller', 'dependencies': OrderedDict()}
+[0.003560] (rf2o_laser_odometry) JobQueued: {'identifier': 'rf2o_laser_odometry', 'dependencies': OrderedDict()}
+[0.003659] (web_video_server) JobQueued: {'identifier': 'web_video_server', 'dependencies': OrderedDict()}
+[0.003763] (ydlidar_ros2_driver) JobQueued: {'identifier': 'ydlidar_ros2_driver', 'dependencies': OrderedDict()}
+[0.003851] (imu_sensor) JobStarted: {'identifier': 'imu_sensor'}
+[0.024330] (mpu9250driver) JobStarted: {'identifier': 'mpu9250driver'}
+[0.034617] (my_robot_slam) JobStarted: {'identifier': 'my_robot_slam'}
+[0.048381] (rc_car_controller) JobStarted: {'identifier': 'rc_car_controller'}
+[0.064343] (rf2o_laser_odometry) JobStarted: {'identifier': 'rf2o_laser_odometry'}
+[0.073283] (web_video_server) JobStarted: {'identifier': 'web_video_server'}
+[0.099142] (-) TimerEvent: {}
+[0.201017] (-) TimerEvent: {}
+[0.302160] (-) TimerEvent: {}
+[0.403306] (-) TimerEvent: {}
+[0.504504] (-) TimerEvent: {}
+[0.605638] (-) TimerEvent: {}
+[0.706792] (-) TimerEvent: {}
+[0.807810] (-) TimerEvent: {}
+[0.937386] (-) TimerEvent: {}
+[1.038635] (-) TimerEvent: {}
+[1.048709] (mpu9250driver) JobProgress: {'identifier': 'mpu9250driver', 'progress': 'cmake'}
+[1.051970] (mpu9250driver) Command: {'cmd': ['/usr/bin/cmake', '/home/jetson-a207/ros2_ws/src/ros2_mpu9250_driver', '-DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/mpu9250driver'], 'cwd': '/home/jetson-a207/ros2_ws/build/mpu9250driver', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'jetson-a207'), ('SSH_CLIENT', '192.168.0.17 53590 22'), ('XDG_SESSION_TYPE', 'tty'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/jetson-a207/ros2_ws/install/web_video_server/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/jetson-a207'), ('OLDPWD', '/home/jetson-a207/ros2_ws/log'), ('NVM_BIN', '/home/jetson-a207/.nvm/versions/node/v22.17.1/bin'), ('SSH_TTY', '/dev/pts/0'), ('NVM_INC', '/home/jetson-a207/.nvm/versions/node/v22.17.1/include/node'), ('JETSON_L4T', '36.4.4'), ('ROS_PYTHON_VERSION', '3'), ('JETSON_MODEL', 'NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('TERMINATOR_DBUS_NAME', 'net.tenshu.Terminator2ca99f9887f2e75578a20e2d2ebb4e9f7'), ('NVM_DIR', '/home/jetson-a207/.nvm'), ('COLCON_PREFIX_PATH', '/home/jetson-a207/ros2_ws/install'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'jetson-a207'), ('JETSON_MODULE', 'NVIDIA Jetson Orin Nano (Developer kit)'), ('JETSON_SERIAL_NUMBER', '1420524217222'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '2'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/jetson-a207/ros2_ws/install/my_robot_slam/bin:/home/jetson-a207/.local/bin:/home/jetson-a207/.nvm/versions/node/v22.17.1/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:10.0'), ('TERMINATOR_DBUS_PATH', '/net/tenshu/Terminator2'), ('LANG', 'en_US.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('JETSON_SOC', 'tegra234'), ('ROS_DOMAIN_ID', '27'), ('AMENT_PREFIX_PATH', '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver:/home/jetson-a207/ros2_ws/install/web_video_server:/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/mpu9250driver:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('TERMINATOR_UUID', 'urn:uuid:a5749ee8-333d-4d26-bdfa-363a902d76d8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('JETSON_CUDA_ARCH_BIN', '8.7'), ('PWD', '/home/jetson-a207/ros2_ws/build/mpu9250driver'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.0.17 53590 192.168.0.24 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:/home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages:/home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('JETSON_JETPACK', ''), ('CMAKE_PREFIX_PATH', '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver:/home/jetson-a207/ros2_ws/install/web_video_server:/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/mpu9250driver:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble'), ('JETSON_P_NUMBER', 'p3767-0005')]), 'shell': False}
+[1.138867] (-) TimerEvent: {}
+[1.239884] (-) TimerEvent: {}
+[1.340895] (-) TimerEvent: {}
+[1.442019] (-) TimerEvent: {}
+[1.543103] (-) TimerEvent: {}
+[1.644144] (-) TimerEvent: {}
+[1.745483] (-) TimerEvent: {}
+[1.846607] (-) TimerEvent: {}
+[1.947168] (my_robot_slam) StderrLine: {'line': b'Traceback (most recent call last):\n  File "/usr/lib/python3/dist-packages/colcon_core/executor/__init__.py", line 91, in __call__\n    rc = await self.task(*args, **kwargs)\n  File "/usr/lib/python3/dist-packages/colcon_core/task/__init__.py", line 93, in __call__\n    return await task_method(*args, **kwargs)\n  File "/usr/lib/python3/dist-packages/colcon_ros/task/ament_python/build.py", line 51, in build\n    setup_py_data = get_setup_data(self.context.pkg, env)\n  File "/usr/lib/python3/dist-packages/colcon_core/task/python/__init__.py", line 20, in get_setup_data\n    return dict(pkg.metadata[key](env))\n  File "/usr/lib/python3/dist-packages/colcon_ros/package_augmentation/ros_ament_python.py", line 57, in getter\n    return get_setup_information(\n  File "/usr/lib/python3/dist-packages/colcon_python_setup_py/package_identification/python_setup_py.py", line 249, in get_setup_information\n    _setup_information_cache[hashable_env] = _get_setup_information(\n  File "/usr/lib/python3/dist-packages/colcon_python_setup_py/package_identification/python_setup_py.py", line 296, in _get_setup_information\n    result = subprocess.run(\n  File "/usr/lib/python3.10/subprocess.py", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command \'[\'/usr/bin/python3\', \'-c\', \'import sys;from contextlib import suppress;exec("with suppress(ImportError):    from setuptools.extern.packaging.specifiers    import SpecifierSet");exec("with suppress(ImportError):    from packaging.specifiers import SpecifierSet");from distutils.core import run_setup;dist = run_setup(    \\\'setup.py\\\', script_args=(\\\'--dry-run\\\',), stop_after=\\\'config\\\');skip_keys = (\\\'cmdclass\\\', \\\'distclass\\\', \\\'ext_modules\\\', \\\'metadata\\\');data = {    key: value for key, value in dist.__dict__.items()     if (        not key.startswith(\\\'_\\\') and         not callable(value) and         key not in skip_keys and         key not in dist.display_option_names    )};data[\\\'metadata\\\'] = {    k: v for k, v in dist.metadata.__dict__.items()     if k not in (\\\'license_files\\\', \\\'provides_extras\\\')};sys.stdout.buffer.write(repr(data).encode(\\\'utf-8\\\'))\']\' returned non-zero exit status 1.\n'}
+[1.951895] (-) TimerEvent: {}
+[1.952410] (my_robot_slam) JobEnded: {'identifier': 'my_robot_slam', 'rc': 1}
+[2.052184] (-) TimerEvent: {}
+[2.153254] (-) TimerEvent: {}
+[2.254309] (-) TimerEvent: {}
+[2.355342] (-) TimerEvent: {}
+[2.456360] (-) TimerEvent: {}
+[2.557356] (-) TimerEvent: {}
+[2.658481] (-) TimerEvent: {}
+[2.759986] (-) TimerEvent: {}
+[2.787898] (rf2o_laser_odometry) JobProgress: {'identifier': 'rf2o_laser_odometry', 'progress': 'cmake'}
+[2.790246] (rf2o_laser_odometry) Command: {'cmd': ['/usr/bin/cmake', '/home/jetson-a207/ros2_ws/src/rf2o_laser_odometry', '-DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry'], 'cwd': '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'jetson-a207'), ('SSH_CLIENT', '192.168.0.17 53590 22'), ('XDG_SESSION_TYPE', 'tty'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/jetson-a207/ros2_ws/install/web_video_server/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/jetson-a207'), ('OLDPWD', '/home/jetson-a207/ros2_ws/log'), ('NVM_BIN', '/home/jetson-a207/.nvm/versions/node/v22.17.1/bin'), ('SSH_TTY', '/dev/pts/0'), ('NVM_INC', '/home/jetson-a207/.nvm/versions/node/v22.17.1/include/node'), ('JETSON_L4T', '36.4.4'), ('ROS_PYTHON_VERSION', '3'), ('JETSON_MODEL', 'NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('TERMINATOR_DBUS_NAME', 'net.tenshu.Terminator2ca99f9887f2e75578a20e2d2ebb4e9f7'), ('NVM_DIR', '/home/jetson-a207/.nvm'), ('COLCON_PREFIX_PATH', '/home/jetson-a207/ros2_ws/install'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'jetson-a207'), ('JETSON_MODULE', 'NVIDIA Jetson Orin Nano (Developer kit)'), ('JETSON_SERIAL_NUMBER', '1420524217222'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '2'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/jetson-a207/ros2_ws/install/my_robot_slam/bin:/home/jetson-a207/.local/bin:/home/jetson-a207/.nvm/versions/node/v22.17.1/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:10.0'), ('TERMINATOR_DBUS_PATH', '/net/tenshu/Terminator2'), ('LANG', 'en_US.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('JETSON_SOC', 'tegra234'), ('ROS_DOMAIN_ID', '27'), ('AMENT_PREFIX_PATH', '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver:/home/jetson-a207/ros2_ws/install/web_video_server:/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/mpu9250driver:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('TERMINATOR_UUID', 'urn:uuid:a5749ee8-333d-4d26-bdfa-363a902d76d8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('JETSON_CUDA_ARCH_BIN', '8.7'), ('PWD', '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.0.17 53590 192.168.0.24 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:/home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages:/home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('JETSON_JETPACK', ''), ('CMAKE_PREFIX_PATH', '/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver:/home/jetson-a207/ros2_ws/install/web_video_server:/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/mpu9250driver:/home/jetson-a207/ros2_ws/install/rc_car_controller:/home/jetson-a207/ros2_ws/install/imu_sensor:/opt/ros/humble'), ('JETSON_P_NUMBER', 'p3767-0005')]), 'shell': False}
+[2.799811] (mpu9250driver) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[2.801148] (mpu9250driver) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[2.801443] (mpu9250driver) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[2.801702] (mpu9250driver) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[2.802010] (mpu9250driver) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[2.802266] (mpu9250driver) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[2.802494] (mpu9250driver) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[2.802715] (mpu9250driver) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[2.802936] (mpu9250driver) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[2.803149] (mpu9250driver) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[2.803363] (mpu9250driver) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[2.803572] (mpu9250driver) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[2.803781] (mpu9250driver) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[2.804036] (mpu9250driver) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[2.804255] (mpu9250driver) StdoutLine: {'line': b'-- Found rclcpp: 16.0.14 (/opt/ros/humble/share/rclcpp/cmake)\n'}
+[2.805298] (imu_sensor) JobEnded: {'identifier': 'imu_sensor', 'rc': 'SIGINT'}
+[2.807761] (rc_car_controller) JobEnded: {'identifier': 'rc_car_controller', 'rc': 'SIGINT'}
+[2.808666] (web_video_server) JobEnded: {'identifier': 'web_video_server', 'rc': 'SIGINT'}
+[2.810645] (rf2o_laser_odometry) JobEnded: {'identifier': 'rf2o_laser_odometry', 'rc': 'SIGINT'}
+[2.848412] (mpu9250driver) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[2.860110] (-) TimerEvent: {}
+[2.864786] (mpu9250driver) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[2.895322] (mpu9250driver) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[2.941627] (mpu9250driver) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[2.960250] (-) TimerEvent: {}
+[2.995468] (mpu9250driver) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[3.060555] (-) TimerEvent: {}
+[3.150866] (mpu9250driver) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[3.160712] (-) TimerEvent: {}
+[3.163940] (mpu9250driver) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[3.260992] (-) TimerEvent: {}
+[3.362602] (-) TimerEvent: {}
+[3.464690] (-) TimerEvent: {}
+[3.490080] (mpu9250driver) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  \n'}
+[3.565009] (-) TimerEvent: {}
+[3.572589] (mpu9250driver) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include  \n'}
+[3.665249] (-) TimerEvent: {}
+[3.678295] (mpu9250driver) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[3.731561] (mpu9250driver) StdoutLine: {'line': b'-- Looking for pthread.h\n'}
+[3.765533] (-) TimerEvent: {}
+[3.866659] (-) TimerEvent: {}
+[3.960098] (mpu9250driver) StdoutLine: {'line': b'-- Looking for pthread.h - found\n'}
+[3.961841] (mpu9250driver) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[3.969010] (-) TimerEvent: {}
+[4.072914] (-) TimerEvent: {}
+[4.174030] (-) TimerEvent: {}
+[4.198896] (mpu9250driver) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[4.206029] (mpu9250driver) StdoutLine: {'line': b'-- Found Threads: TRUE  \n'}
+[4.274217] (-) TimerEvent: {}
+[4.375176] (-) TimerEvent: {}
+[4.431642] (mpu9250driver) StdoutLine: {'line': b'-- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)\n'}
+[4.475391] (-) TimerEvent: {}
+[4.576468] (-) TimerEvent: {}
+[4.677512] (-) TimerEvent: {}
+[4.762521] (mpu9250driver) StdoutLine: {'line': b'-- Configuring done\n'}
+[4.777728] (-) TimerEvent: {}
+[4.821337] (mpu9250driver) StdoutLine: {'line': b'-- Generating done\n'}
+[4.836602] (mpu9250driver) StdoutLine: {'line': b'-- Build files have been written to: /home/jetson-a207/ros2_ws/build/mpu9250driver\n'}
+[4.879359] (mpu9250driver) JobEnded: {'identifier': 'mpu9250driver', 'rc': 'SIGINT'}
+[4.881744] (-) TimerEvent: {}
+[4.892623] (ydlidar_ros2_driver) JobSkipped: {'identifier': 'ydlidar_ros2_driver'}
+[4.892949] (-) EventReactorShutdown: {}

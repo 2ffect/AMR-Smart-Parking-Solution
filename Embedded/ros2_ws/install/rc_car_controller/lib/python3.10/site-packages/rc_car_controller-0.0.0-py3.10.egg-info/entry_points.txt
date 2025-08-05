@@ -1,0 +1,3 @@
+[console_scripts]
+rc_car_driver = rc_car_controller.rc_car_driver_node:main
+

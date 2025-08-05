@@ -1,0 +1,7 @@
+
+# 런치 파일에서 지정한 노드 이름(name='laser_filter')을 최상위에 추가
+scan_filter_chain:
+- name: remove_close_points
+  type: laser_filters/LaserScanRangeFilter
+  params:
+    lower_threshold: 0.3

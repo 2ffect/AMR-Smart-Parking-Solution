@@ -1,0 +1,37 @@
+[4.118s] Invoking command in '/home/jetson-a207/ros2_ws/src/rc_car_controller': PYTHONPATH=/home/jetson-a207/ros2_ws/build/rc_car_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/rc_car_controller build --build-base /home/jetson-a207/ros2_ws/build/rc_car_controller/build install --record /home/jetson-a207/ros2_ws/build/rc_car_controller/install.log --single-version-externally-managed install_data
+[5.034s] running egg_info
+[5.035s] creating ../../build/rc_car_controller/rc_car_controller.egg-info
+[5.035s] writing ../../build/rc_car_controller/rc_car_controller.egg-info/PKG-INFO
+[5.035s] writing dependency_links to ../../build/rc_car_controller/rc_car_controller.egg-info/dependency_links.txt
+[5.036s] writing entry points to ../../build/rc_car_controller/rc_car_controller.egg-info/entry_points.txt
+[5.036s] writing requirements to ../../build/rc_car_controller/rc_car_controller.egg-info/requires.txt
+[5.036s] writing top-level names to ../../build/rc_car_controller/rc_car_controller.egg-info/top_level.txt
+[5.037s] writing manifest file '../../build/rc_car_controller/rc_car_controller.egg-info/SOURCES.txt'
+[5.048s] reading manifest file '../../build/rc_car_controller/rc_car_controller.egg-info/SOURCES.txt'
+[5.050s] writing manifest file '../../build/rc_car_controller/rc_car_controller.egg-info/SOURCES.txt'
+[5.050s] running build
+[5.050s] running build_py
+[5.051s] creating /home/jetson-a207/ros2_ws/build/rc_car_controller/build
+[5.051s] creating /home/jetson-a207/ros2_ws/build/rc_car_controller/build/lib
+[5.051s] creating /home/jetson-a207/ros2_ws/build/rc_car_controller/build/lib/rc_car_controller
+[5.051s] copying rc_car_controller/__init__.py -> /home/jetson-a207/ros2_ws/build/rc_car_controller/build/lib/rc_car_controller
+[5.052s] copying rc_car_controller/rc_car_driver_node.py -> /home/jetson-a207/ros2_ws/build/rc_car_controller/build/lib/rc_car_controller
+[5.052s] running install
+[5.060s] running install_lib
+[5.061s] creating /home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages/rc_car_controller
+[5.061s] copying /home/jetson-a207/ros2_ws/build/rc_car_controller/build/lib/rc_car_controller/__init__.py -> /home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages/rc_car_controller
+[5.061s] copying /home/jetson-a207/ros2_ws/build/rc_car_controller/build/lib/rc_car_controller/rc_car_driver_node.py -> /home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages/rc_car_controller
+[5.061s] byte-compiling /home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages/rc_car_controller/__init__.py to __init__.cpython-310.pyc
+[5.062s] byte-compiling /home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages/rc_car_controller/rc_car_driver_node.py to rc_car_driver_node.cpython-310.pyc
+[5.062s] running install_data
+[5.062s] creating /home/jetson-a207/ros2_ws/install/rc_car_controller/share/ament_index
+[5.063s] creating /home/jetson-a207/ros2_ws/install/rc_car_controller/share/ament_index/resource_index
+[5.063s] creating /home/jetson-a207/ros2_ws/install/rc_car_controller/share/ament_index/resource_index/packages
+[5.064s] copying resource/rc_car_controller -> /home/jetson-a207/ros2_ws/install/rc_car_controller/share/ament_index/resource_index/packages
+[5.065s] copying package.xml -> /home/jetson-a207/ros2_ws/install/rc_car_controller/share/rc_car_controller
+[5.066s] running install_egg_info
+[5.083s] Copying ../../build/rc_car_controller/rc_car_controller.egg-info to /home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages/rc_car_controller-0.0.0-py3.10.egg-info
+[5.083s] running install_scripts
+[5.161s] Installing rc_car_driver script to /home/jetson-a207/ros2_ws/install/rc_car_controller/lib/rc_car_controller
+[5.164s] writing list of installed files to '/home/jetson-a207/ros2_ws/build/rc_car_controller/install.log'
+[5.344s] Invoked command in '/home/jetson-a207/ros2_ws/src/rc_car_controller' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/rc_car_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/rc_car_controller/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/rc_car_controller build --build-base /home/jetson-a207/ros2_ws/build/rc_car_controller/build install --record /home/jetson-a207/ros2_ws/build/rc_car_controller/install.log --single-version-externally-managed install_data

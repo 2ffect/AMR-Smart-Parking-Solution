@@ -1,0 +1,40 @@
+[3.809s] Invoking command in '/home/jetson-a207/ros2_ws/src/imu_sensor': PYTHONPATH=/home/jetson-a207/ros2_ws/build/imu_sensor/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/imu_sensor build --build-base /home/jetson-a207/ros2_ws/build/imu_sensor/build install --record /home/jetson-a207/ros2_ws/build/imu_sensor/install.log --single-version-externally-managed install_data
+[4.737s] running egg_info
+[4.742s] creating ../../build/imu_sensor/imu_sensor.egg-info
+[4.743s] writing ../../build/imu_sensor/imu_sensor.egg-info/PKG-INFO
+[4.745s] writing dependency_links to ../../build/imu_sensor/imu_sensor.egg-info/dependency_links.txt
+[4.745s] writing entry points to ../../build/imu_sensor/imu_sensor.egg-info/entry_points.txt
+[4.746s] writing requirements to ../../build/imu_sensor/imu_sensor.egg-info/requires.txt
+[4.747s] writing top-level names to ../../build/imu_sensor/imu_sensor.egg-info/top_level.txt
+[4.748s] writing manifest file '../../build/imu_sensor/imu_sensor.egg-info/SOURCES.txt'
+[4.755s] reading manifest file '../../build/imu_sensor/imu_sensor.egg-info/SOURCES.txt'
+[4.758s] writing manifest file '../../build/imu_sensor/imu_sensor.egg-info/SOURCES.txt'
+[4.759s] running build
+[4.759s] running build_py
+[4.760s] creating /home/jetson-a207/ros2_ws/build/imu_sensor/build
+[4.760s] creating /home/jetson-a207/ros2_ws/build/imu_sensor/build/lib
+[4.761s] creating /home/jetson-a207/ros2_ws/build/imu_sensor/build/lib/imu_sensor
+[4.761s] copying imu_sensor/imu_sensor_node.py -> /home/jetson-a207/ros2_ws/build/imu_sensor/build/lib/imu_sensor
+[4.763s] copying imu_sensor/__init__.py -> /home/jetson-a207/ros2_ws/build/imu_sensor/build/lib/imu_sensor
+[4.764s] running install
+[4.766s] running install_lib
+[4.769s] creating /home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages/imu_sensor
+[4.770s] copying /home/jetson-a207/ros2_ws/build/imu_sensor/build/lib/imu_sensor/imu_sensor_node.py -> /home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages/imu_sensor
+[4.771s] copying /home/jetson-a207/ros2_ws/build/imu_sensor/build/lib/imu_sensor/__init__.py -> /home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages/imu_sensor
+[4.773s] byte-compiling /home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages/imu_sensor/imu_sensor_node.py to imu_sensor_node.cpython-310.pyc
+[4.774s] Sorry: IndentationError: expected an indented block after class definition on line 16 (imu_sensor_node.py, line 18)
+[4.774s] byte-compiling /home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages/imu_sensor/__init__.py to __init__.cpython-310.pyc
+[4.776s] running install_data
+[4.777s] creating /home/jetson-a207/ros2_ws/install/imu_sensor/share/ament_index
+[4.777s] creating /home/jetson-a207/ros2_ws/install/imu_sensor/share/ament_index/resource_index
+[4.777s] creating /home/jetson-a207/ros2_ws/install/imu_sensor/share/ament_index/resource_index/packages
+[4.778s] copying resource/imu_sensor -> /home/jetson-a207/ros2_ws/install/imu_sensor/share/ament_index/resource_index/packages
+[4.780s] copying package.xml -> /home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor
+[4.781s] creating /home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/launch
+[4.781s] copying launch/imu_sensor.launch.py -> /home/jetson-a207/ros2_ws/install/imu_sensor/share/imu_sensor/launch
+[4.783s] running install_egg_info
+[4.790s] Copying ../../build/imu_sensor/imu_sensor.egg-info to /home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages/imu_sensor-0.0.1-py3.10.egg-info
+[4.801s] running install_scripts
+[4.943s] Installing imu_sensor_node script to /home/jetson-a207/ros2_ws/install/imu_sensor/lib/imu_sensor
+[4.947s] writing list of installed files to '/home/jetson-a207/ros2_ws/build/imu_sensor/install.log'
+[5.220s] Invoked command in '/home/jetson-a207/ros2_ws/src/imu_sensor' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/imu_sensor/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/imu_sensor/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/imu_sensor build --build-base /home/jetson-a207/ros2_ws/build/imu_sensor/build install --record /home/jetson-a207/ros2_ws/build/imu_sensor/install.log --single-version-externally-managed install_data

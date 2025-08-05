@@ -1,0 +1,4 @@
+ahrs
+mpu9250_jmdev
+numpy
+setuptools
