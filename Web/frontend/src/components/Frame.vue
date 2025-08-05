@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!-- src/components/Frame.vue -->
 <template>
   <div class="app-container">
@@ -8,6 +9,15 @@
     <div class="layout">
       <AsideSubsection />
       <MainSubsection />
+=======
+<template>
+  <div class="frame">
+    <div class="body">
+      <div class="layout">
+        <AsideSubsection />
+        <MainSubsection />
+      </div>
+>>>>>>> a7cc522 (update:폴더수정)
     </div>
   </div>
 </template>
@@ -22,6 +32,7 @@ export default {
     AsideSubsection,
     MainSubsection
   }
+<<<<<<< HEAD
 }
 
 </script>
@@ -52,5 +63,32 @@ export default {
   .layout {
     grid-template-columns: 1fr;
   }
+=======
+};
+</script>
+
+<style scoped>
+.frame {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #dee2e6;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  background-color: #f8f9fa;
+}
+
+.layout {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+>>>>>>> a7cc522 (update:폴더수정)
 }
 </style>
