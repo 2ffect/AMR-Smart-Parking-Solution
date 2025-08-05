@@ -51,14 +51,29 @@ const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 // 출차 요청
 const exitCar = async () => {
   try {
+    // const res = await axios.post(`${API_BASE_URL}/parking/exit`, {
+    //   car_number: store.selectedCar.car_number,
+    //   spot: store.selectedCar.spot_id
+    // })
+    
+    const spotId =
+      store.selectedCar?.spot_id ??
+      store.spots.find(
+        s =>
+          s.id === store.selectedCar?.spot_id ||
+          s.spot_code === (store.selectedCar?.spot_code || store.selectedCar?.spot)
+      )?.id
+
     const res = await axios.post(`${API_BASE_URL}/parking/exit`, {
       car_number: store.selectedCar.car_number,
-      spot: store.selectedCar.spot
+      spot_id: spotId,
     })
+
     if (res.data.success) {
       alert('출차 요청 성공')
       store.fetchCars()
       store.fetchSpots()
+      store.fetchLogs()
       store.selectCar(null)
     } else alert(`출차 실패: ${res.data.error || '알 수 없음'}`)
   } catch (err) {
@@ -85,6 +100,7 @@ const moveCar = async (targetSpot) => {
     showMoveTargets.value = false
     store.fetchCars()
     store.fetchSpots()
+    store.fetchLogs()
   } catch (err) {
     console.error('[이동 요청 실패]', err)
     alert('이동 요청 실패')

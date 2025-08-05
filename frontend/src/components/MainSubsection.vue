@@ -49,16 +49,43 @@ const socket = io('http://i13a207.p.ssafy.io:8000', {
   transports: ['websocket']
 })
 
+// onMounted(async () => {
+//   socket.on('connect', () => console.log('[SocketIO] 연결됨'))
+
+//   socket.on('new_car_detected', async (car) => {
+//     store.selectCar(car)
+//     alertMessage.value = `📢 차량 ${car.car_number} 자동 입차 완료 (${car.spot || '미지정'})`
+//     showAlert.value = true
+
+//     await store.fetchCars()
+//     await store.fetchSpots()
+
+//     setTimeout(() => (showAlert.value = false), 10000)
+//   })
+
+//   socket.on('connect_error', (err) => console.error('[SocketIO] 연결 오류', err))
+// })
+
 onMounted(async () => {
   socket.on('connect', () => console.log('[SocketIO] 연결됨'))
 
   socket.on('new_car_detected', async (car) => {
-    store.selectCar(car)
-    alertMessage.value = `📢 차량 ${car.car_number} 자동 입차 완료 (${car.spot || '미지정'})`
-    showAlert.value = true
-
     await store.fetchCars()
     await store.fetchSpots()
+
+    const normalized =
+      store.cars.find(c => c.car_number === car.car_number) || {
+        car_number: car.car_number,
+        entry_time: car.entry_time,
+        spot_code: car.spot,
+        spot_id: store.spots.find(s => s.spot_code === car.spot)?.id,
+        spot: car.spot,
+      }
+
+    store.selectCar(normalized)
+
+    alertMessage.value = `📢 차량 ${normalized.car_number} 자동 입차 완료 (${normalized.spot_code || normalized.spot || '미지정'})`
+    showAlert.value = true
 
     setTimeout(() => (showAlert.value = false), 10000)
   })
