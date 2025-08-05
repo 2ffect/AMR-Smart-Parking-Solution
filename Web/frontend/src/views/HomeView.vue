@@ -32,6 +32,8 @@ onMounted(async () => {
     socket.emit('request_update')
   })
 
+  
+
   socket.on('update_cars', () => {
     // 서버가 변경을 알려주면 HTTP로 동기화 (일관성 유지)
     store.fetchCars()

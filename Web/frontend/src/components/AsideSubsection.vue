@@ -44,6 +44,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useParkingStore } from '@/stores/parkingStore'
+
 const store = useParkingStore()
 
 const parkedCount = computed(() => store.cars.filter(c => c.status === '입차').length)
