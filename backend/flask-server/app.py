@@ -1,3 +1,4 @@
+# app.py
 from flask import Flask
 from flask_cors import CORS
 from flask_socketio import SocketIO
@@ -6,7 +7,7 @@ from resources import init_routes
 
 # Flask 앱 생성
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/parking/*": {"origins": "*"}})
 
 # 데이터베이스 설정
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:1234@localhost/smart_parking'
