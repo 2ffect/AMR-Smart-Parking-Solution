@@ -7,6 +7,7 @@ app = Flask(__name__)
 CORS(app)
 
 
+<<<<<<< HEAD
 parking_spots = [
     {"id": "A1", "status": "occupied", "license_plate": "12가3456", "time": "09:30"},
     {"id": "A2", "status": "available"},
@@ -102,6 +103,8 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:1234@localhost/sma
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 
+=======
+>>>>>>> 9a8f6c9 (Flask Server Setting)
 # SocketIO 인스턴스 생성
 socketio = SocketIO(app, cors_allowed_origins="*")
 
