@@ -10,20 +10,53 @@ socketio = None
 
 parking_bp = Blueprint('parking', __name__, url_prefix='/parking')
 
+# # 소켓 이벤트 등록 함수
+# def register_socket_handlers(io):
+#     global socketio
+#     socketio = io
+
+#     @socketio.on('connect')
+#     def handle_connect():
+#         print('[SocketIO] 프론트엔드 연결됨')
+
+#     @socketio.on('request_update')
+#     def handle_request_update():
+#         print('[SocketIO] Vue가 업데이트 요청')
+
+#         # 차량 정보 조회
+#         cars = Car.query.join(ParkingSpot, Car.current_spot_id == ParkingSpot.id).all()
+#         car_data = [{
+#             'car_number': car.car_number,
+#             'spot': car.current_spot.spot_code,
+#             'status': '입차',
+#             'entry_time': car.created_at.strftime('%H:%M') if car.created_at else '',
+#         } for car in cars]
+
+#         # 주차면 정보 조회
+#         spots = ParkingSpot.query.all()
+#         spot_data = []
+#         for spot in spots:
+#             car = Car.query.filter_by(current_spot_id=spot.id).first()
+#             spot_data.append({
+#                 'id': spot.id,
+#                 'spot_code': spot.spot_code,
+#                 'occupied': spot.is_occupied,
+#                 'car': {
+#                     'car_number': car.car_number,
+#                     'entry_time': car.created_at.strftime('%H:%M') if car.created_at else ''
+#                 } if car else None
+#             })
+
+#         socketio.emit('update_cars', {"cars": car_data})
+#         socketio.emit('update_spots', {"spots": spot_data})
+
 # 소켓 이벤트 등록 함수
 def register_socket_handlers(io):
     global socketio
     socketio = io
 
-    @socketio.on('connect')
-    def handle_connect():
-        print('[SocketIO] 프론트엔드 연결됨')
-
-    @socketio.on('request_update')
-    def handle_request_update():
-        print('[SocketIO] Vue가 업데이트 요청')
-
-        # 차량 정보 조회
+    def _broadcast_full_state():
+        # --- 차량 정보 ---
         cars = Car.query.join(ParkingSpot, Car.current_spot_id == ParkingSpot.id).all()
         car_data = [{
             'car_number': car.car_number,
@@ -32,7 +65,7 @@ def register_socket_handlers(io):
             'entry_time': car.created_at.strftime('%H:%M') if car.created_at else '',
         } for car in cars]
 
-        # 주차면 정보 조회
+        # --- 주차면 정보 ---
         spots = ParkingSpot.query.all()
         spot_data = []
         for spot in spots:
@@ -47,8 +80,23 @@ def register_socket_handlers(io):
                 } if car else None
             })
 
+        # --- 최근 로그 정보 ---
+        logs_data = _serialize_recent_logs(10)
+
+        # --- 브로드캐스트 ---
         socketio.emit('update_cars', {"cars": car_data})
         socketio.emit('update_spots', {"spots": spot_data})
+        socketio.emit('update_logs', logs_data)
+
+    @socketio.on('connect')
+    def handle_connect():
+        print('[SocketIO] 프론트엔드 연결됨')
+        _broadcast_full_state()  # 최초 접속 시 전체 상태 즉시 전송
+
+    @socketio.on('request_update')
+    def handle_request_update():
+        print('[SocketIO] Vue가 업데이트 요청')
+        _broadcast_full_state()  # 요청 시 전체 상태 재전송
 
 def _serialize_recent_logs(limit=10):
     logs = (
