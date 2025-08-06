@@ -1,12 +1,14 @@
 import mysql.connector
+import requests
 
 class DB:
+     # DB 연결 불필요 → 제거하거나 남겨도 무방
     def __init__(self):
         self.conn = mysql.connector.connect(
-            host='i13a207.p.ssafy.io',   
+            host='localhost',
             port=3306,
-            user='root',                
-            password='1234',            
+            user='testuser',
+            password='1234',
             database='smart_parking'
         )
         self.cursor = self.conn.cursor()
@@ -21,5 +23,6 @@ class DB:
         except Exception as e:
             print(f"[ERROR] API 요청 실패: {e}")
     
+    # 연결이 없으므로 생략 가능
     def close(self):
         self.conn.close()
