@@ -5,10 +5,10 @@ class DB:
      # DB 연결 불필요 → 제거하거나 남겨도 무방
     def __init__(self):
         self.conn = mysql.connector.connect(
-            host='localhost',
+            host='i13a207.p.ssafy.io',   
             port=3306,
-            user='testuser',
-            password='1234',
+            user='root',                
+            password='1234',            
             database='smart_parking'
         )
         self.cursor = self.conn.cursor()
