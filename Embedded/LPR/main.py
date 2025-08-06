@@ -15,14 +15,11 @@ def main():
         user_input = input(">> ").strip()
 
         ###################################### sonar
-
         # dist = sonar.getDist()
         # print(f"Distance: {dist:.5f} m")
         # if(dist>0.1): 
         #     sleep(2)
         #     continue
-
-        # if(user_input!='1'): continue
 
         ###################################### lpr
         number = "123가 4568"
