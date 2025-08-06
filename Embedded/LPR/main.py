@@ -1,9 +1,9 @@
 from time import sleep
-from lpr_module import LPR
-from sonar_module import SONAR
+# from datetime import datetime
+from module_lpr import LPR
+from module_sonar import SONAR
 # from http_module import HTTP
-from datetime import datetime
-from db_module import DB
+from module_db import DB
 
 def main():
     lpr = LPR()
@@ -15,6 +15,7 @@ def main():
         user_input = input(">> ").strip()
 
         ###################################### sonar
+
         # dist = sonar.getDist()
         # print(f"Distance: {dist:.5f} m")
         # if(dist>0.1): 

@@ -60,15 +60,15 @@ class LPR:
                 label = f"Conf: {conf:.2f}"
             
             # put box and test on frame
-            cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
-            cv2.putText(frame,label, (x1, y1 - 10),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
+            # cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
+            # cv2.putText(frame,label, (x1, y1 - 10),
+            #             cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
         
-        print(f"Result: {final_result}")
         # Show result
-        cv2.imshow("Plate Detection", frame)
-        cv2.waitKey(0)
-        cv2.destroyAllWindows()
+        # print(f"Result: {final_result}")
+        # cv2.imshow("Plate Detection", frame)
+        # cv2.waitKey(0)
+        # cv2.destroyAllWindows()
 
 
         return final_result
