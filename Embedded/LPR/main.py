@@ -31,7 +31,7 @@ def main():
             sleep(1)
             continue
 
-        db.save(number)
+        db.send_car_number(number)
         # print(f"[NUMBER: {number}]")
 
 if __name__ == "__main__":
