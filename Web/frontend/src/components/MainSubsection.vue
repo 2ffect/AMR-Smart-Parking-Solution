@@ -59,6 +59,7 @@ onMounted(async () => {
   socket.on('new_car_detected', async (car) => {
     await store.fetchCars()
     await store.fetchSpots()
+    await store.fetchLogs()
 
     const normalized =
       store.cars.find(c => c.car_number === car.car_number) || {
