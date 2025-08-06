@@ -102,9 +102,11 @@ onMounted(async () => {
 .dot.green { background:#40c057; }
 
 .parking-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  display:grid;
+   grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+  max-width:780px;
+  margin:8px auto 0;
 }
 
 .cell {
