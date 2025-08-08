@@ -37,12 +37,16 @@
         </li>
       </ul>
     </div>
+    <div class="Clock">
+      <ClockBox />
+    </div>
   </aside>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 import { useParkingStore } from '@/stores/parkingStore'
+import ClockBox from './ClockBox.vue' 
 
 const store = useParkingStore()
 
