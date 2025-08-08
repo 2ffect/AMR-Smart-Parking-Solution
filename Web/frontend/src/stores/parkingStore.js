@@ -68,6 +68,7 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 =======
 // import { ref, computed } from 'vue'
@@ -92,6 +93,11 @@ import { defineStore } from 'pinia'
 
 const API_BASE_URL = 'http://localhost:8000'
 >>>>>>> 5257190 (local 개발환경 구성)
+=======
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+
+// const API_BASE_URL = 'http://localhost:8000'
+>>>>>>> 059d8fb (Front build)
 
 export const useParkingStore = defineStore('parking', {
   state: () => ({
