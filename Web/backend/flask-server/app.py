@@ -88,28 +88,22 @@ if __name__ == '__main__':
     app.run()
 =======
 # app.py
-from flask import Flask
+from flask import Flask, render_template
 from flask_cors import CORS
 from flask_socketio import SocketIO
 from models import db
 from resources import init_routes
 
 # Flask 앱 생성
-app = Flask(__name__)
+app = Flask(__name__,
+        template_folder='../frontend/dist',
+        static_folder='../frontend/dist')
 CORS(app, resources={r"/parking/*": {"origins": "*"}})
 
-# # 데이터베이스 설정
-# app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:1234@localhost/smart_parking'
-# app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-# db.init_app(app)
-
-# 로컬 테스트용 데이터 베이스 설정
-app.config['SQLALCHEMY_DATABASE_URI'] = (
-    'mysql+pymysql://root:1234@127.0.0.1:3307/smart_parking?charset=utf8mb4'
-)
+# 데이터베이스 설정
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:1234@localhost/smart_parking'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {"pool_pre_ping": True}
-db.init_app(app)   
+db.init_app(app)
 
 =======
 >>>>>>> 9a8f6c9 (Flask Server Setting)
@@ -118,6 +112,18 @@ socketio = SocketIO(app, cors_allowed_origins="*")
 
 # 라우트 및 소켓 이벤트 등록
 init_routes(app, socketio)
+
+###test###
+#@app.route('/')
+#def index():
+#    return "<h1>안녕하세요! Flask 서버가 EC2에서 정상적으로 동작중입니다!</h1>"
+###test###
+
+#index.html 연결
+
+@app.route('/')
+def index():
+     return render_template('index.html')
 
 # 서버 실행
 if __name__ == '__main__':
