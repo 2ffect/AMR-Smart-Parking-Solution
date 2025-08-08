@@ -53,6 +53,8 @@ const store = useParkingStore()
 const showMoveTargets = ref(false)
 const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 
+// const API_BASE_URL = 'http://localhost:8000'
+
 // 출차 요청
 const exitCar = async () => {
   try {

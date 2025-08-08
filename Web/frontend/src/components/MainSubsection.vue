@@ -53,6 +53,10 @@ const socket = io('http://i13a207.p.ssafy.io:8000', {
   transports: ['websocket']
 })
 
+// const socket = io('http://localhost:8000', {
+//   transports: ['websocket']
+// })
+
 onMounted(async () => {
   socket.on('connect', () => console.log('[SocketIO] 연결됨'))
 
