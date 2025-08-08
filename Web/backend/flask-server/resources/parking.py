@@ -183,7 +183,8 @@ def detect_car():
         return jsonify({'error': '차량 번호가 없습니다'}), 400
 
     # 이미 등록된 차량이면 알림만 송신
-    existing_car = Car.query.get(car_number)
+    # existing_car = Car.query.get(car_number)
+    existing_car = Car.query.filter_by(car_number=car_number).first()
     if existing_car:
         print(f"[Detect] 이미 등록된 차량: {car_number}")
 
@@ -191,19 +192,51 @@ def detect_car():
             socketio.emit('new_car_detected', {
                 'car_number': existing_car.car_number,
                 'entry_time': existing_car.created_at.strftime('%H:%M') if existing_car.created_at else '',
-                'spot': existing_car.current_spot.spot_code if existing_car.current_spot else None
+                'spot': existing_car.current_spot.spot_code if existing_car.current_spot else None 
             })
             print('[SocketIO] 기존 차량 감지 브로드캐스트 완료')
         return jsonify({'message': '이미 등록된 차량 입니다.'}), 200
 
-###### 주차 알고리즘 → 빈칸 중 가장 빠른 id를 우선 배정
+    
+    # [entry][A1][A2][A3]
+    # [camera][B1][B2][B3]
+    # [exit][C1][C2][C3]
+    # A2, B3, C3 이미 주차되어있음.
+    # ENTRY_PATH = entry -> A1 -> B1 -> B2
+    # EXIT_PATH = B1 -> C1 -> exit
+
+    
+    ENTRY_PATH = {
+        'path': ['A1', 'B1'],
+        'spot': 'B2'
+    }
+
+    # 주차 알고리즘 - 우선순위 기반 + 경로 계산
     def parking_algorithm():
-        return ParkingSpot.query.filter_by(is_occupied=False).order_by(ParkingSpot.id).first()
+        spot = ParkingSpot.query.filter_by(spot_code='B2', is_occupied=False).first()
+        
+        return {
+            'spot': spot,
+            'path': ['entry', 'A1', 'B1', 'B2']
+        } if spot else None
+        # return ParkingSpot.query.filter_by(is_occupied=False).order_by(ParkingSpot.id).first()
 
-    assigned_spot = parking_algorithm()
+    assigned_result = parking_algorithm()
+    print(f"assigned_result: {assigned_result}")
 
-    if not assigned_spot:
+    if not assigned_result or not assigned_result['spot']:
         return jsonify({'error': '빈 주차면이 없습니다'}), 409
+
+    assigned_spot = assigned_result['spot']
+    entry_path = assigned_result['path']
+    
+    print(f"assigned_spot: {assigned_spot}")
+    if assigned_spot:
+        print(f"  - ID: {assigned_spot.id}")
+        print(f"  - Spot Code: {assigned_spot.spot_code}")
+        print(f"  - Is Occupied: {assigned_spot.is_occupied}")
+    else:
+        print("  - None (no available spot)")
 
     # 차량 등록 및 주차면 점유
     now = datetime.now()
@@ -270,7 +303,13 @@ def detect_car():
     socketio.emit('update_logs', _serialize_recent_logs(10))
     print('[SocketIO] update_logs 브로드캐스트 완료')
 
-    return jsonify({'message': '입차 완료', 'spot': assigned_spot.spot_code})
+    print(f"[DEBUG] entry_path: {entry_path}")
+    
+    return jsonify({
+        'message': '입차 완료',
+        'spot': assigned_spot.spot_code,
+        'entry_path': entry_path
+    })
 
 # @parking_bp.route('/exit', methods=['POST'])
 # def exit_car():
@@ -324,6 +363,20 @@ def exit_car():
     if not spot:
         return jsonify({'success': False, 'error': '현재 주차면을 찾을 수 없습니다'}), 404
 
+    EXIT_PATH = {
+        'path': ['B1', 'C1', 'EXIT']
+    }
+    if spot and car:
+        db.session.delete(car)
+        db.session.delete(spot)
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'message': '출차 완료',
+            'exit_path': EXIT_PATH
+        })
+        
     # 로그 저장
     db.session.add(CarLog(
         car_number=car.car_number,
