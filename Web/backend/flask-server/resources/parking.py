@@ -3,7 +3,7 @@ from flask import Blueprint, request, jsonify, current_app
 from models import Car, ParkingSpot, CarLog, db
 from datetime import datetime
 from flask_socketio import emit
-import json
+import json, math
 
 # 소켓을 외부에서 주입받기 위한 변수
 socketio = None
@@ -356,3 +356,55 @@ def assign_car():
 
     socketio.emit('update_request')
     return jsonify({'message': '차량 주차 배정 완료'})
+
+
+#################################
+# 아래부터는 로봇 위치관련 테스트 코드 절대 손 대지말것
+# 실수로 수정 또는 삭제 할 경우 -> 김재희 바로 연락.
+#################################
+robot_bp = Blueprint('robot', __name__, url_prefix='/robot')
+
+# 확실: 사각형 범위 매핑 예시. (단위/원점은 프로젝트 좌표계에 맞게 수정 필요 — 확실하지 않음)
+CODE_TO_POINT = {
+    "ENTRY": (0, 0),
+    "A1": (0, 1), "A2": (0, 2), "A3": (0, 3),
+    "B1": (1, 1), "B2": (1, 2), "B3": (1, 3),
+    "C1": (2, 1), "C2": (2, 2), "C3": (2, 3),
+    "EXIT": (2, 0),  # 서버 정의에 맞게 조정
+}
+POINT_TO_CODE = {v: k for k, v in CODE_TO_POINT.items()}
+
+def _nint(v: float) -> int:
+    # 0.5 스냅핑: 은행식 반올림 대신 항상 위로 스냅
+    return int(math.floor(v + 0.5))
+
+def find_spot_by_xy(x: float, y: float):
+    x = float(x)
+    y = float(y)
+    ix = _nint(x)
+    iy = _nint(y)
+    return POINT_TO_CODE.get((ix, iy))
+
+@robot_bp.route('/position', methods=['POST'])
+def robot_position():
+    """
+    요청 JSON 예:
+    { "x": 1, "y": 1 }
+    """
+    data = request.get_json(force=True)
+    x = data.get('x')
+    y = data.get('y')
+
+    if x is None or y is None:
+        return jsonify({"ok": False, "error": "x,y required"}), 400
+
+    spot_code = find_spot_by_xy(x, y)  # None이면 스팟 밖
+
+    # 프론트로 웹소켓 브로드캐스트
+    # payload에 좌표와 매핑된 스팟코드 동시 전송
+    emit('robot_position', {
+        "x": x, "y": y,
+        "spot_code": spot_code  # None일 수 있음 (스팟 외부)
+    }, broadcast=True, namespace='/')
+
+    return jsonify({"ok": True, "spot_code": spot_code})
