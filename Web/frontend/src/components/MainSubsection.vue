@@ -76,7 +76,11 @@ const store = useParkingStore()
 const alertMessage = ref('')
 const showAlert = ref(false)
 
-const socket = io('http://i13a207.p.ssafy.io:8000', {
+// const socket = io('http://i13a207.p.ssafy.io:8000', {
+//   transports: ['websocket']
+// })
+
+const socket = io('http://localhost:8000', {
   transports: ['websocket']
 })
 

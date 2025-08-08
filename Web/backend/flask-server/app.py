@@ -98,10 +98,18 @@ from resources import init_routes
 app = Flask(__name__)
 CORS(app, resources={r"/parking/*": {"origins": "*"}})
 
-# 데이터베이스 설정
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:1234@localhost/smart_parking'
+# # 데이터베이스 설정
+# app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:1234@localhost/smart_parking'
+# app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+# db.init_app(app)
+
+# 로컬 테스트용 데이터 베이스 설정
+app.config['SQLALCHEMY_DATABASE_URI'] = (
+    'mysql+pymysql://root:1234@127.0.0.1:3307/smart_parking?charset=utf8mb4'
+)
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-db.init_app(app)
+app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {"pool_pre_ping": True}
+db.init_app(app)   
 
 =======
 >>>>>>> 9a8f6c9 (Flask Server Setting)
