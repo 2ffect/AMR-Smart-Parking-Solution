@@ -38,6 +38,9 @@
         </li>
       </ul>
     </div>
+    <div class="Clock">
+      <ClockBox />
+    </div>
   </aside>
 =======
 // AsideSubsection.vue - 좌측 메뉴바 
@@ -80,6 +83,10 @@
 import { computed } from 'vue'
 import { useParkingStore } from '@/stores/parkingStore'
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+import ClockBox from './ClockBox.vue' 
+>>>>>>> a857aff (현재 시간 추가 및 입차 시간 디테일)
 
 =======
 >>>>>>> a7cc522 (update:폴더수정)

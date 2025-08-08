@@ -9,7 +9,7 @@
 
     <div class="info">
       <div><strong>차량번호</strong><span>{{ store.selectedCar.car_number }}</span></div>
-      <div><strong>입차시간</strong><span>{{ store.selectedCar.entry_time }}</span></div>
+      <div><strong>입차시간</strong><span>{{ store.selectedCar.entry_date }} / {{ store.selectedCar.entry_time }}</span></div>
       <div><strong>주차위치</strong><span>{{ store.selectedCar.spot_code }}</span></div>
     </div>
 

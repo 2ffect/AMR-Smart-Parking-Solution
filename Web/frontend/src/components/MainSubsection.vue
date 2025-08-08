@@ -38,7 +38,11 @@
         >
           <template v-if="spot.occupied && spot.car">
             <div class="car">{{ spot.car.car_number }}</div>
-            <div class="time">입차 {{ spot.car.entry_time }}</div>
+            <div class="time">
+              입차 :
+              {{ spot.car.entry_date }} / 
+              {{ spot.car.entry_hhmm }}
+            </div>
           </template>
           <template v-else>
             <div class="code">{{ spot.spot_code }}</div>
@@ -168,6 +172,7 @@ onMounted(async () => {
 @media (max-width: 640px) {
   .parking-grid { grid-template-columns: 1fr; }
 }
+<<<<<<< HEAD
 </style>
 =======
     <!-- 선택된 차량 정보 -->
@@ -326,3 +331,15 @@ function handleSelect(spot) {
 
 </style>
 >>>>>>> a7cc522 (update:폴더수정)
+=======
+
+.time {
+  font-size: 12px;
+  opacity: .9;
+  margin-top: 2px;
+  line-height: 1.2;
+  white-space: pre-line; /* 줄바꿈 적용 */
+}
+
+</style>
+>>>>>>> a857aff (현재 시간 추가 및 입차 시간 디테일)
