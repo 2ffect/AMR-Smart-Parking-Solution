@@ -2,9 +2,9 @@
 import { defineStore } from 'pinia'
 import axios from 'axios'
 
-// const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 
-const API_BASE_URL = 'http://localhost:8000'
+// const API_BASE_URL = 'http://localhost:8000'
 
 export const useParkingStore = defineStore('parking', {
   state: () => ({
