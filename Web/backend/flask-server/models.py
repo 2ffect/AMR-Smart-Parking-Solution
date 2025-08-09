@@ -11,6 +11,8 @@ class ParkingSpot(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     spot_code = db.Column(db.String(10), unique=True, nullable=False)
     is_occupied = db.Column(db.Boolean, nullable=False)
+    x = db.Column(db.Integer)
+    y = db.Column(db.Integer)
 
 class Car(db.Model):
     __tablename__ = 'car'
