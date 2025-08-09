@@ -109,16 +109,21 @@ export const useParkingStore = defineStore('parking', {
         const res = await axios.get(`${API_BASE_URL}/parking/api/spots`)
         const spots = Array.isArray(res.data) ? res.data : []
 
-        this.spots = spots.map(spot => {
-          // cars 배열에서 spot_id가 일치하는 차량을 매칭
+        // ENTRY, EXIT 제외하고 가져와
+        const filtered = spots.filter(spot => 
+          spot.spot_code !== 'ENTRY' && spot.spot_code !== 'EXIT'
+        )
+
+        this.spots = filtered.map(spot => {
           const car = this.cars.find(c => c.spot_id === spot.id)
           return {
             ...spot,
             car: car || null,
-            robot_present: false, // 로봇 오버레이 플래그 (초기값 false)
+            robot_present: false, // 로봇 오버레이 플래그
           }
         })
-        console.log('[fetchSpots] 주차면 정보 로드 성공')
+
+        console.log('[fetchSpots] 주차면 정보 로드 성공 (ENTRY/EXIT 제외)')
       } catch (err) {
         console.error('[fetchSpots] 주차면 정보 로드 실패:', err)
       }
