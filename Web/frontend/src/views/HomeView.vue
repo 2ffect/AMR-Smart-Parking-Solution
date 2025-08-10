@@ -25,14 +25,17 @@ onMounted(async () => {
     transports: ['websocket']
   })
 
+  // // 로컬 개발용 SocketIO 연결
+  // socket = io('http://localhost:8000', { 
+  //   transports: ['websocket'] 
+  // })
+
   // 이벤트 핸들러
   socket.on('connect', () => {
     console.log('[SocketIO] 서버에 연결됨')
     // 새로고침 직후 연결되면 서버에 최신 상태 요청
     socket.emit('request_update')
   })
-
-  
 
   socket.on('update_cars', () => {
     // 서버가 변경을 알려주면 HTTP로 동기화 (일관성 유지)
@@ -43,14 +46,24 @@ onMounted(async () => {
     store.fetchSpots()
   })
 
-  socket.on('update_logs', (logs) => {
-    store.logs = logs
+  socket.on('update_logs', () => {
+    store.fetchLogs()
   })
 
   socket.on('disconnect', () => {
     console.warn('[SocketIO] 연결 종료됨')
   })
+
+  socket.on('plan_created', (payload) => {
+    console.log('[SocketIO] 플랜 생성:', payload);
+  })
+
+  socket.on('new_car_detected', (payload) => {
+    console.log('[SocketIO] 신규 차량 감지:', payload);
+  })
 })
+
+
 
 onBeforeUnmount(() => {
   if (socket) socket.disconnect()

@@ -91,9 +91,7 @@ const socket = io('http://i13a207.p.ssafy.io:8000', {
 // })
 
 onMounted(async () => {
-  socket.on('connect', () => console.log('[SocketIO] 연결됨'))
-
-  // ① 로봇 위치 이벤트 수신: { x, y, spot_code } 형식
+  // 로봇 위치 이벤트 수신: { x, y, spot_code } 형식
   socket.on('robot_position', (payload) => {
     console.log('[SocketIO] robot_position', payload)
     // spot_code === null 이면 스팟 밖 → 보라 제거
