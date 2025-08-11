@@ -1,62 +1,41 @@
-# resources/parking.py
-from flask import Blueprint, request, jsonify, current_app
-from models import Car, ParkingSpot, CarLog, db
+# parking.py
+import json
+import math
 from datetime import datetime
-from flask_socketio import emit
-import json, math
+from flask import Blueprint, request, jsonify, current_app
 
-# 소켓을 외부에서 주입받기 위한 변수
+from models import Car, ParkingSpot, CarLog, db
+
+# 하드코딩 플랜
+from algo.planner import build_entry_steps_hardcoded, build_exit_steps_hardcoded
+from algo.manual_plans import MANUAL_ENTRY_PLANS, MANUAL_EXIT_PLANS
+
 socketio = None
+ACTIVE_CARRIES = {}  # { car_number: {...} }
 
-parking_bp = Blueprint('parking', __name__, url_prefix='/parking')
+parking_bp = Blueprint("parking", __name__, url_prefix="/parking")
+robot_bp = Blueprint("robot", __name__, url_prefix="/robot")
 
-# 소켓 이벤트 등록 함수
-def register_socket_handlers(io):
-    global socketio
-    socketio = io
 
-    def _broadcast_full_state():
-        # --- 차량 정보 ---
-        cars = Car.query.join(ParkingSpot, Car.current_spot_id == ParkingSpot.id).all()
-        car_data = [{
-            'car_number': car.car_number,
-            'spot': car.current_spot.spot_code,
-            'status': '입차',
-            'entry_time': car.created_at.strftime('%H:%M') if car.created_at else '',
-        } for car in cars]
+# ─────────────────────────────────────────────────────────
+# 유틸
+# ─────────────────────────────────────────────────────────
+def _get_spot_xy(code: str):
+    s = ParkingSpot.query.filter_by(spot_code=code).first()
+    if not s or s.x is None or s.y is None:
+        return None
+    return int(s.x), int(s.y)
 
-        # --- 주차면 정보 ---
-        spots = ParkingSpot.query.all()
-        spot_data = []
-        for spot in spots:
-            car = Car.query.filter_by(current_spot_id=spot.id).first()
-            spot_data.append({
-                'id': spot.id,
-                'spot_code': spot.spot_code,
-                'occupied': spot.is_occupied,
-                'car': {
-                    'car_number': car.car_number,
-                    'entry_time': car.created_at.strftime('%H:%M') if car.created_at else ''
-                } if car else None
-            })
 
-        # --- 최근 로그 정보 ---
-        logs_data = _serialize_recent_logs(10)
+def codes_to_coords(codes):
+    """['A1','A2',...] -> [{'x':..,'y':..,'spot_code':..}, ...]"""
+    coords = []
+    for code in codes:
+        s = ParkingSpot.query.filter_by(spot_code=code).first()
+        if s and s.x is not None and s.y is not None:
+            coords.append({"x": int(s.x), "y": int(s.y), "spot_code": s.spot_code})
+    return coords
 
-        # --- 브로드캐스트 ---
-        socketio.emit('update_cars', {"cars": car_data})
-        socketio.emit('update_spots', {"spots": spot_data})
-        socketio.emit('update_logs', logs_data)
-
-    @socketio.on('connect')
-    def handle_connect():
-        print('[SocketIO] 프론트엔드 연결됨')
-        _broadcast_full_state()  # 최초 접속 시 전체 상태 즉시 전송
-
-    @socketio.on('request_update')
-    def handle_request_update():
-        print('[SocketIO] Vue가 업데이트 요청')
-        _broadcast_full_state()  # 요청 시 전체 상태 재전송
 
 def _serialize_recent_logs(limit=10):
     logs = (
@@ -66,345 +45,583 @@ def _serialize_recent_logs(limit=10):
         .limit(limit)
         .all()
     )
-
     result = []
     for log, spot_code in logs:
         label = {
-            'entry': '입차',
-            'exit': '출차',
-            'move': f'이동 ({log.message})'
-        }.get(log.action_type, '기타')
-
-        emoji = {
-            'entry': '🟢',
-            'exit': '🔴',
-            'move': '🔵'
-        }.get(log.action_type, '⚪')
-
-        result.append({
-            "action_type": log.action_type,
-            "type": log.action_type,
-            "car_number": log.car_number,
-            "time": log.created_at.strftime("%H:%M") if log.created_at else "",
-            "spot": spot_code,
-            "label": f"{emoji} {label}"
-        })
+            "entry": "입차",
+            "exit": "출차",
+            "move": f"이동 ({log.message})",
+        }.get(log.action_type, "기타")
+        emoji = {"entry": "🟢", "exit": "🔴", "move": "🔵"}.get(log.action_type, "⚪")
+        result.append(
+            {
+                "action_type": log.action_type,
+                "type": log.action_type,
+                "car_number": log.car_number,
+                "time": log.created_at.strftime("%H:%M") if log.created_at else "",
+                "spot": spot_code,
+                "label": f"{emoji} {label}",
+            }
+        )
     return result
 
 
-# ===================== REST API =====================
+def _broadcast_full_state():
+    """소켓 연결/요청 시 전체 동기화"""
+    cars = Car.query.join(ParkingSpot, Car.current_spot_id == ParkingSpot.id).all()
+    car_data = [
+        {
+            "car_number": car.car_number,
+            "spot": car.current_spot.spot_code,
+            "status": "입차",
+            "entry_time": car.created_at.strftime("%H:%M") if car.created_at else "",
+            "entry_date": car.created_at.strftime("%Y-%m-%d") if car.created_at else "",
+        }
+        for car in cars
+    ]
 
-@parking_bp.route('/api/cars', methods=['GET'])
+    spots = ParkingSpot.query.all()
+    spot_data = []
+    for spot in spots:
+        car = Car.query.filter_by(current_spot_id=spot.id).first()
+        spot_data.append(
+            {
+                "id": spot.id,
+                "spot_code": spot.spot_code,
+                "occupied": spot.is_occupied,
+                "robot": bool(spot.robot),
+                "car": {
+                    "car_number": car.car_number,
+                    "entry_time": car.created_at.strftime("%H:%M") if car and car.created_at else "",
+                    "entry_date": car.created_at.strftime("%Y-%m-%d") if car and car.created_at else "",
+                } if car else None,
+            }
+        )
+
+    logs_data = _serialize_recent_logs(10)
+    if socketio:
+        socketio.emit("update_cars", {"cars": car_data})
+        socketio.emit("update_spots", {"spots": spot_data})
+        socketio.emit("update_logs", logs_data)
+
+
+def register_socket_handlers(io):
+    global socketio
+    socketio = io
+
+    @socketio.on("connect")
+    def handle_connect():
+        _broadcast_full_state()
+        r = ParkingSpot.query.filter_by(robot=True).first()
+        if r:
+            socketio.emit("robot_position", {"x": r.x, "y": r.y, "spot_code": r.spot_code}, namespace="/")
+
+    @socketio.on("request_update")
+    def handle_request_update():
+        _broadcast_full_state()
+
+
+# ─────────────────────────────────────────────────────────
+# 조회 API
+# ─────────────────────────────────────────────────────────
+@parking_bp.route("/api/cars", methods=["GET"])
 def get_cars():
     cars = Car.query.join(ParkingSpot, Car.current_spot_id == ParkingSpot.id).all()
     result = []
     for car in cars:
-        result.append({
-            'car_number': car.car_number,
-            'created_at': car.created_at.strftime('%Y-%m-%d %H:%M:%S') if car.created_at else None,
-            'spot_code': car.current_spot.spot_code,
-            'spot_id': car.current_spot.id,
-            'status': '입차',
-            'entry_time': car.created_at.strftime('%H:%M') if car.created_at else ''
-        })
+        result.append(
+            {
+                "car_number": car.car_number,
+                "created_at": car.created_at.strftime("%Y-%m-%d %H:%M:%S") if car.created_at else None,
+                "spot_code": car.current_spot.spot_code,
+                "spot_id": car.current_spot.id,
+                "status": "입차",
+                "entry_time": car.created_at.strftime("%H:%M") if car.created_at else "",
+                "entry_date": car.created_at.strftime("%Y-%m-%d") if car.created_at else "",
+            }
+        )
+    return current_app.response_class(response=json.dumps(result, ensure_ascii=False), mimetype="application/json")
 
-    return current_app.response_class(
-        response=json.dumps(result, ensure_ascii=False),
-        mimetype='application/json'
-    )
 
-@parking_bp.route('/api/spots', methods=['GET'])
+@parking_bp.route("/api/spots", methods=["GET"])
 def get_spots():
     spots = ParkingSpot.query.all()
     result = []
     for spot in spots:
         car = Car.query.filter_by(current_spot_id=spot.id).first()
-        result.append({
-            'id': spot.id,
-            'spot_code': spot.spot_code,
-            'occupied': spot.is_occupied,
-            'car': {
-                'car_number': car.car_number,
-                'entry_time': car.created_at.strftime('%H:%M') if car.created_at else ''
-            } if car else None
-        })
+        result.append(
+            {
+                "id": spot.id,
+                "spot_code": spot.spot_code,
+                "occupied": spot.is_occupied,
+                "robot": bool(spot.robot),
+                "car": {
+                    "car_number": car.car_number,
+                    "entry_time": car.created_at.strftime("%H:%M") if car and car.created_at else "",
+                    "entry_date": car.created_at.strftime("%Y-%m-%d") if car and car.created_at else "",
+                } if car else None,
+            }
+        )
     return jsonify(result)
 
 
-@parking_bp.route('/api/logs', methods=['GET'])
+@parking_bp.route("/api/logs", methods=["GET"])
 def get_logs():
     return jsonify(_serialize_recent_logs(10))
 
-@parking_bp.route('/detect', methods=['POST'])
+
+# ─────────────────────────────────────────────────────────
+# 입차
+# ─────────────────────────────────────────────────────────
+@parking_bp.route("/detect", methods=["POST"])
 def detect_car():
-    data = request.json
-    car_number = data.get('car_number')
+    data = request.json or {}
+    car_number = data.get("car_number")
+    plan_key = data.get("plan_key")
 
     if not car_number:
-        return jsonify({'error': '차량 번호가 없습니다'}), 400
+        return jsonify({"error": "차량 번호가 없습니다"}), 400
+    if not plan_key or plan_key not in MANUAL_ENTRY_PLANS:
+        return jsonify({"error": "유효한 plan_key가 필요합니다"}), 400
 
-    # 이미 등록된 차량이면 알림만 송신
+    # 이미 등록된 차량 처리
     existing_car = Car.query.get(car_number)
     if existing_car:
-        print(f"[Detect] 이미 등록된 차량: {car_number}")
+        # 출차 중이면 막기
+        if car_number in ACTIVE_CARRIES and ACTIVE_CARRIES[car_number].get("mode") == "exit":
+            return jsonify({"error": "해당 차량은 출차 진행 중입니다."}), 409
 
-        if socketio:
-            socketio.emit('new_car_detected', {
-                'car_number': existing_car.car_number,
-                'entry_time': existing_car.created_at.strftime('%H:%M') if existing_car.created_at else '',
-                'spot': existing_car.current_spot.spot_code if existing_car.current_spot else None
-            })
-            print('[SocketIO] 기존 차량 감지 브로드캐스트 완료')
-        return jsonify({'message': '이미 등록된 차량 입니다.'}), 200
+        # 유령 레코드라면 정리 후 계속
+        if existing_car.current_spot_id is None:
+            try:
+                db.session.delete(existing_car)
+                db.session.commit()
+                current_app.logger.warning(f"[detect] stale car cleaned: {car_number}")
+            except Exception:
+                db.session.rollback()
+                current_app.logger.exception(f"[detect] failed to clean stale car: {car_number}")
+        else:
+            # 이미 정상 주차
+            if socketio:
+                socketio.emit("new_car_detected", {
+                    "car_number": existing_car.car_number,
+                    "entry_time": existing_car.created_at.strftime("%H:%M") if existing_car.created_at else "",
+                    "entry_date": existing_car.created_at.strftime("%Y-%m-%d") if existing_car.created_at else "",
+                    "spot": existing_car.current_spot.spot_code if existing_car.current_spot else None,
+                })
+            return jsonify({"message": "이미 등록된 차량 입니다."}), 200
 
-###### 주차 알고리즘 → 빈칸 중 가장 빠른 id를 우선 배정
-    def parking_algorithm():
-        return ParkingSpot.query.filter_by(is_occupied=False).order_by(ParkingSpot.id).first()
+    # 하드코딩 타겟
+    spec = MANUAL_ENTRY_PLANS[plan_key]
+    target_code = spec["target_spot"]
+    path_codes = spec["path_codes"]
 
-    assigned_spot = parking_algorithm()
+    target_spot = ParkingSpot.query.filter_by(spot_code=target_code).first()
+    if not target_spot:
+        return jsonify({"error": f"지정 스팟({target_code})을 찾을 수 없음"}), 404
+    if target_spot.is_occupied:
+        return jsonify({"error": f"지정 스팟({target_code})이 점유되어 있음"}), 409
 
-    if not assigned_spot:
-        return jsonify({'error': '빈 주차면이 없습니다'}), 409
-
-    # 차량 등록 및 주차면 점유
+    # 등록 (커밋은 목적지 도착 시)
     now = datetime.now()
-    new_car = Car(
-        car_number=car_number,
-        created_at=now,
-        current_spot_id=assigned_spot.id
-    )
+    new_car = Car(car_number=car_number, created_at=now, current_spot_id=None)
     db.session.add(new_car)
     db.session.commit()
 
-    # 입차 로그 기록
-    log = CarLog(
-        car_number=car_number,
-        spot_id=assigned_spot.id,
-        action_type='entry',               # ← is_entry 대신 action_type 사용
-        message=None,
-        created_at=now
-    )
-    db.session.add(log)
-    assigned_spot.is_occupied = True
-    db.session.commit()
+    ACTIVE_CARRIES[car_number] = {
+        "mode": "entry",
+        "target_code": target_code,
+        "path_codes": list(path_codes),
+    }
 
-    # 프론트로 SocketIO 이벤트 전송
+    # 소켓 브로드캐스트
     if socketio:
-        # 신규 차량 감지
-        socketio.emit('new_car_detected', {
-            'car_number': car_number,
-            'entry_time': now.strftime('%H:%M'),
-            'spot': assigned_spot.spot_code
+        socketio.emit("new_car_detected", {
+            "car_number": car_number,
+            "entry_time": now.strftime("%H:%M"),
+            "entry_date": now.strftime("%Y-%m-%d"),
+            "spot": target_spot.spot_code,
         })
-        print('[SocketIO] 신규 차량 감지 + 주차 배정 브로드캐스트 완료')
 
-        # 차량 목록 업데이트
         cars = Car.query.join(ParkingSpot, Car.current_spot_id == ParkingSpot.id).all()
         car_data = [{
-            'car_number': car.car_number,
-            'spot': car.current_spot.spot_code,
-            'spot_id': car.current_spot.id,
-            'status': '입차',
-            'entry_time': car.created_at.strftime('%H:%M') if car.created_at else '',
-        } for car in cars]
-        socketio.emit('update_cars', {"cars": car_data})
-        print('[SocketIO] update_cars 브로드캐스트 완료')
+            "car_number": c.car_number,
+            "spot": c.current_spot.spot_code,
+            "spot_id": c.current_spot.id,
+            "status": "입차",
+            "entry_time": c.created_at.strftime("%H:%M") if c.created_at else "",
+            "entry_date": c.created_at.strftime("%Y-%m-%d") if c.created_at else "",
+        } for c in cars]
+        socketio.emit("update_cars", {"cars": car_data})
 
-        # 주차면 목록 업데이트
         spots = ParkingSpot.query.all()
         spot_data = []
-        for spot in spots:
-            car = Car.query.filter_by(current_spot_id=spot.id).first()
+        for s in spots:
+            cc = Car.query.filter_by(current_spot_id=s.id).first()
             spot_data.append({
-                'id': spot.id,
-                'spot_code': spot.spot_code,
-                'occupied': spot.is_occupied,
-                'car': {
-                    'car_number': car.car_number,
-                    'entry_time': car.created_at.strftime('%H:%M') if car.created_at else ''
-                } if car else None
+                "id": s.id,
+                "spot_code": s.spot_code,
+                "occupied": s.is_occupied,
+                "car": ({
+                    "car_number": cc.car_number,
+                    "entry_time": cc.created_at.strftime("%H:%M") if cc and cc.created_at else "",
+                    "entry_date": cc.created_at.strftime("%Y-%m-%d") if cc and cc.created_at else "",
+                } if cc else None)
             })
-        socketio.emit('update_spots', {"spots": spot_data})
-        print('[SocketIO] update_spots 브로드캐스트 완료')
+        socketio.emit("update_spots", {"spots": spot_data})
+        socketio.emit("update_logs", _serialize_recent_logs(10))
 
-    # update_logs 브로드캐스트 (직렬화 함수 사용)
-    socketio.emit('update_logs', _serialize_recent_logs(10))
-    print('[SocketIO] update_logs 브로드캐스트 완료')
+    # 로봇 경로
+    steps = build_entry_steps_hardcoded(car_number, path_codes)
+    if not steps:
+        return jsonify({"error": "입차 수동 플랜을 빌드할 수 없습니다"}), 500
 
-    return jsonify({'message': '입차 완료', 'spot': assigned_spot.spot_code})
+    # (선택) 로봇 플래그
+    ParkingSpot.query.filter_by(robot=True).update({"robot": False})
+    target_spot.robot = True
+    db.session.commit()
+    if socketio:
+        socketio.emit("robot_position", {"x": target_spot.x, "y": target_spot.y, "spot_code": target_spot.spot_code}, namespace="/")
+        socketio.emit("plan_created", {
+            "mode": "entry", "car_number": car_number, "spot_code": target_spot.spot_code, "steps": steps
+        }, namespace="/")
+        socketio.emit("robot_plan", {
+            "mode": "entry", "car_number": car_number, "path": codes_to_coords(path_codes)
+        }, namespace="/")
 
-@parking_bp.route('/exit', methods=['POST'])
+    return jsonify({"message": "입차 진행중", "spot": target_spot.spot_code})
+
+
+# ─────────────────────────────────────────────────────────
+# 출차
+# ─────────────────────────────────────────────────────────
+@parking_bp.route("/exit", methods=["POST"])
 def exit_car():
     data = request.json or {}
-    car_number = data.get('car_number')
+    car_number = data.get("car_number")
+    plan_key = data.get("plan_key")
+
     if not car_number:
-        return jsonify({'success': False, 'error': 'car_number가 필요합니다'}), 400
+        return jsonify({"success": False, "error": "car_number가 필요합니다"}), 400
+    if not plan_key or plan_key not in MANUAL_EXIT_PLANS:
+        return jsonify({"success": False, "error": "유효한 plan_key가 필요합니다"}), 400
 
     car = Car.query.get(car_number)
     if not car:
-        return jsonify({'success': False, 'error': '차량을 찾을 수 없습니다'}), 404
+        return jsonify({"success": False, "error": "차량을 찾을 수 없습니다"}), 404
 
-    # DB의 현재 위치를 기반으로 
-    spot = ParkingSpot.query.get(car.current_spot_id)
-    if not spot:
-        return jsonify({'success': False, 'error': '현재 주차면을 찾을 수 없습니다'}), 404
+    spec = MANUAL_EXIT_PLANS[plan_key]
+    from_code    = spec["from_spot"]
+    approach     = list(spec["approach_codes"])
+    exit_codes   = list(spec["exit_codes"])
+    return_codes = list(spec["return_to_entry_codes"])
 
-    # 로그 저장
-    db.session.add(CarLog(
-        car_number=car.car_number,
-        spot_id=spot.id,
-        action_type='exit',
-        message=None,
-        created_at=datetime.now()
-    ))
+    # 실제 위치 확인
+    real_spot = ParkingSpot.query.get(car.current_spot_id)
+    if not real_spot or real_spot.spot_code != from_code:
+        return jsonify({"success": False, "error": f"차량 실제 위치({real_spot.spot_code if real_spot else '?'})와 from_spot({from_code}) 불일치"}), 409
 
-    # 순서: spot -> car 삭제 -> commit
-    spot.is_occupied = False
-    db.session.delete(car)
+    steps = build_exit_steps_hardcoded(car_number, approach, exit_codes, return_codes)
+    if not steps:
+        return jsonify({"success": False, "error": "출차 수동 플랜을 빌드할 수 없습니다"}), 500
+
+    # 접근 시작점 로봇 위치 반영(옵션)
+    start_code = approach[0]
+    start_spot = ParkingSpot.query.filter_by(spot_code=start_code).first()
+    if start_spot:
+        ParkingSpot.query.filter_by(robot=True).update({"robot": False})
+        start_spot.robot = True
+        db.session.commit()
+        if socketio:
+            socketio.emit("robot_position", {"x": start_spot.x, "y": start_spot.y, "spot_code": start_spot.spot_code}, namespace="/")
+
+    # 브로드캐스트
+    if socketio:
+        socketio.emit("plan_created", {
+            "mode": "exit", "car_number": car_number, "spot_code": real_spot.spot_code,
+            "target_code": exit_codes[-1], "steps": steps
+        }, namespace="/")
+        socketio.emit("robot_plan", {
+            "mode": "exit",
+            "car_number": car_number,
+            "approach": codes_to_coords(approach),
+            "exit":     codes_to_coords(exit_codes),
+            "return":   codes_to_coords(return_codes),
+        }, namespace="/")
+
+    # 캐리 등록
+    ACTIVE_CARRIES[car_number] = {
+        "mode": "exit",
+        "from_code": from_code,
+        "from_spot_id": real_spot.id,
+        "exit_last": exit_codes[-1],
+        "return_last": return_codes[-1],
+        "exit_done": False,
+    }
+
+    # 자리만 비우고 차량은 유지(삭제는 EXIT 커밋 시)
+    real_spot.is_occupied = False
+    car.current_spot_id = None
     db.session.commit()
 
-    socketio.emit('update_cars')
-    socketio.emit('update_spots')
-    socketio.emit('update_logs', _serialize_recent_logs(10))
+    if socketio:
+        socketio.emit("update_cars")
+        socketio.emit("update_spots")
+        socketio.emit("update_logs", _serialize_recent_logs(10))
 
-    return jsonify({'success': True, 'message': '출차 완료'})
+    return jsonify({"success": True, "message": "출차 진행중"})
 
 
-@parking_bp.route('/move', methods=['POST'])
+# ─────────────────────────────────────────────────────────
+# 수동 이동 (여기서만 move 로그 기록)
+# ─────────────────────────────────────────────────────────
+@parking_bp.route("/move", methods=["POST"])
 def move_car():
     data = request.json or {}
-
-    car_number = data.get('car_number')
-    current_spot_id = data.get('current_spot')   # 반드시 ID
-    target_spot_id = data.get('target_spot')     # 반드시 ID
-
-    # 필수값 검사
+    car_number = data.get("car_number")
+    current_spot_id = data.get("current_spot")
+    target_spot_id = data.get("target_spot")
     if not car_number or target_spot_id is None:
         return jsonify({"success": False, "error": "필수 데이터 누락"}), 400
-
-    # 동일 자리로 이동 방지
     if current_spot_id == target_spot_id:
         return jsonify({"success": False, "error": "같은 주차면으로는 이동할 수 없습니다."}), 400
 
     car = Car.query.get(car_number)
     current_spot = ParkingSpot.query.get(current_spot_id) if current_spot_id else None
     target_spot = ParkingSpot.query.get(target_spot_id)
-
     if not car or not target_spot:
         return jsonify({"success": False, "error": "차량 또는 주차면 정보 없음"}), 404
-
-    # 현재 차량이 점유 중인 자리 일치 여부(선택사항)
     if current_spot_id and car.current_spot_id != current_spot_id:
         return jsonify({"success": False, "error": "선택된 현재 주차면 정보가 실제와 다릅니다."}), 409
-
-    # 대상 주차면 점유 여부
     if target_spot.is_occupied:
         return jsonify({"success": False, "error": "이동 대상 주차면이 이미 점유됨"}), 409
 
-    # ---- 상태 갱신 ----
-    # 1) 차량의 현재 위치를 대상 자리로 변경
     car.current_spot_id = target_spot.id
-
-    # 2) 주차면 점유 정보 갱신
     if current_spot:
         current_spot.is_occupied = False
     target_spot.is_occupied = True
-
-    # 3) 이동 로그 기록
-    log = CarLog(
-        car_number=car.car_number,
-        spot_id=target_spot.id,
-        action_type='move',
-        message=f"{current_spot.spot_code if current_spot else '-'} → {target_spot.spot_code}",
+    db.session.add(CarLog(
+        car_number=car.car_number, spot_id=target_spot.id,
+        action_type="move", message=f"{current_spot.spot_code if current_spot else '-'} → {target_spot.spot_code}",
         created_at=datetime.now()
-    )
-    db.session.add(log)
+    ))
     db.session.commit()
 
-    # 브로드캐스트
-    socketio.emit('update_cars')
-    socketio.emit('update_spots')
-    socketio.emit('update_logs', _serialize_recent_logs(10))
-
-    return jsonify({
-        "success": True,
-        "message": "차량 이동 완료",
-    })
+    if socketio:
+        socketio.emit("update_cars")
+        socketio.emit("update_spots")
+        socketio.emit("update_logs", _serialize_recent_logs(10))
+    return jsonify({"success": True, "message": "차량 이동 완료"})
 
 
-@parking_bp.route('/assign', methods=['POST'])
+@parking_bp.route("/assign", methods=["POST"])
 def assign_car():
-    data = request.json
-    car_number = data.get('car_number')
-    spot_code = data.get('spot_code')
-
+    data = request.json or {}
+    car_number = data.get("car_number")
+    spot_code = data.get("spot_code")
     if not car_number or not spot_code:
-        return jsonify({'error': '필수 데이터 누락'}), 400
+        return jsonify({"error": "필수 데이터 누락"}), 400
 
     car = Car.query.get(car_number)
     spot = ParkingSpot.query.filter_by(spot_code=spot_code).first()
-
     if not car or not spot:
-        return jsonify({'error': '차량 또는 주차면 없음'}), 404
-
+        return jsonify({"error": "차량 또는 주차면 없음"}), 404
     if spot.is_occupied:
-        return jsonify({'error': '이미 점유된 주차면'}), 409
+        return jsonify({"error": "이미 점유된 주차면"}), 409
 
     car.current_spot_id = spot.id
     spot.is_occupied = True
     db.session.commit()
+    if socketio:
+        socketio.emit("update_request")
+    return jsonify({"message": "차량 주차 배정 완료"})
 
-    socketio.emit('update_request')
-    return jsonify({'message': '차량 주차 배정 완료'})
 
-
-#################################
-# 아래부터는 로봇 위치관련 테스트 코드 절대 손 대지말것
-# 실수로 수정 또는 삭제 할 경우 -> 김재희 바로 연락.
-#################################
-robot_bp = Blueprint('robot', __name__, url_prefix='/robot')
-
-# 확실: 사각형 범위 매핑 예시. (단위/원점은 프로젝트 좌표계에 맞게 수정 필요 — 확실하지 않음)
-CODE_TO_POINT = {
-    "ENTRY": (0, 0),
-    "A1": (0, 1), "A2": (0, 2), "A3": (0, 3),
-    "B1": (1, 1), "B2": (1, 2), "B3": (1, 3),
-    "C1": (2, 1), "C2": (2, 2), "C3": (2, 3),
-    "EXIT": (2, 0),  # 서버 정의에 맞게 조정
-}
-POINT_TO_CODE = {v: k for k, v in CODE_TO_POINT.items()}
-
+# ─────────────────────────────────────────────────────────
+# 로봇 API
+# ─────────────────────────────────────────────────────────
 def _nint(v: float) -> int:
-    # 0.5 스냅핑: 은행식 반올림 대신 항상 위로 스냅
     return int(math.floor(v + 0.5))
 
+
+def _point_to_code_from_db():
+    rows = ParkingSpot.query.with_entities(ParkingSpot.spot_code, ParkingSpot.x, ParkingSpot.y).all()
+    mapping = {}
+    for code, x, y in rows:
+        if x is None or y is None:
+            continue
+        try:
+            mapping[(int(x), int(y))] = code
+        except (ValueError, TypeError):
+            continue
+    return mapping
+
+
 def find_spot_by_xy(x: float, y: float):
-    x = float(x)
-    y = float(y)
-    ix = _nint(x)
-    iy = _nint(y)
-    return POINT_TO_CODE.get((ix, iy))
+    x = float(x); y = float(y)
+    ix = _nint(x); iy = _nint(y)
+    point_to_code = _point_to_code_from_db()
+    return point_to_code.get((ix, iy))
 
-@robot_bp.route('/position', methods=['POST'])
+
+def _maybe_process_carry_at_spot(spot_code: str):
+    """ENTRY/EXIT/ENTRY복귀 커밋을 공통 처리"""
+    if not ACTIVE_CARRIES or not spot_code:
+        return
+
+    car_number, carry = next(iter(ACTIVE_CARRIES.items()))
+    mode = carry.get("mode")
+
+    # ── 입차: 목적칸 도착 시 커밋
+    if mode == "entry":
+        target_code = carry["target_code"]
+        if spot_code == target_code:
+            car = Car.query.get(car_number)
+            target_spot = ParkingSpot.query.filter_by(spot_code=target_code).first()
+            if car and target_spot:
+                try:
+                    car.current_spot_id = target_spot.id
+                    target_spot.is_occupied = True
+                    db.session.add(CarLog(
+                        car_number=car_number, spot_id=target_spot.id,
+                        action_type="entry", message="carry-commit", created_at=datetime.now()
+                    ))
+                    db.session.commit()
+                except Exception:
+                    db.session.rollback()
+                else:
+                    ACTIVE_CARRIES.pop(car_number, None)
+                    if socketio:
+                        socketio.emit("entry_committed", {"car_number": car_number}, namespace="/")
+                        socketio.emit("update_cars", namespace="/")
+                        socketio.emit("update_spots", namespace="/")
+                        socketio.emit("update_logs", _serialize_recent_logs(10), namespace="/")
+
+    # ── 출차: EXIT 도착 시 삭제, ENTRY 도착 시 종료
+    elif mode == "exit":
+        exit_last   = carry["exit_last"]
+        return_last = carry["return_last"]
+
+        # EXIT 도착 → 차량 삭제 커밋
+        if not carry.get("exit_done") and spot_code == exit_last:
+            car = Car.query.get(car_number)
+            if car:
+                try:
+                    sid = carry.get("from_spot_id")
+                    if sid is None:
+                        fs = ParkingSpot.query.filter_by(spot_code=carry.get("from_code")).first()
+                        sid = fs.id if fs else None
+
+                    if sid is not None:
+                        db.session.add(CarLog(
+                            car_number=car_number,
+                            spot_id=sid,
+                            action_type="exit", 
+                            message="carry-commit",
+                            created_at=datetime.now()
+                        ))
+                    else:
+                        current_app.logger.warning(f"[exit commit] missing from_spot for {car_number}, skip log")
+
+                    db.session.delete(car)
+                    db.session.commit()
+                except Exception:
+                    db.session.rollback()
+                else:
+                    carry["exit_done"] = True
+                    if socketio:
+                        socketio.emit("exit_committed", {"car_number": car_number}, namespace="/")
+                        socketio.emit("update_cars", namespace="/")
+                        socketio.emit("update_spots", namespace="/")
+                        socketio.emit("update_logs", _serialize_recent_logs(10), namespace="/")
+
+        # ENTRY 복귀 완료 → 캐리 종료
+        elif carry.get("exit_done") and spot_code == return_last:
+            entry_spot = ParkingSpot.query.filter_by(spot_code=return_last).first()
+            if entry_spot:
+                try:
+                    ParkingSpot.query.filter_by(robot=True).update({"robot": False})
+                    entry_spot.robot = True
+                    db.session.commit()
+                except Exception:
+                    db.session.rollback()
+            ACTIVE_CARRIES.pop(car_number, None)
+            if socketio:
+                socketio.emit("return_committed", {"car_number": car_number}, namespace="/")
+
+
+@robot_bp.route("/position", methods=["POST"])
 def robot_position():
-    """
-    요청 JSON 예:
-    { "x": 1, "y": 1 }
-    """
     data = request.get_json(force=True)
-    x = data.get('x')
-    y = data.get('y')
-
+    x = data.get("x"); y = data.get("y")
     if x is None or y is None:
         return jsonify({"ok": False, "error": "x,y required"}), 400
 
-    spot_code = find_spot_by_xy(x, y)  # None이면 스팟 밖
+    spot_code = find_spot_by_xy(x, y)
 
-    # 프론트로 웹소켓 브로드캐스트
-    # payload에 좌표와 매핑된 스팟코드 동시 전송
-    emit('robot_position', {
-        "x": x, "y": y,
-        "spot_code": spot_code  # None일 수 있음 (스팟 외부)
-    }, broadcast=True, namespace='/')
+    # 캐리 페이로드(프론트 표시용)
+    carry_payload = None
+    if ACTIVE_CARRIES:
+        cn, carry = next(iter(ACTIVE_CARRIES.items()))
+        if carry.get("mode") == "exit" and carry.get("exit_done"):
+            # 복귀 구간: 차량번호 제거
+            carry_payload = {"mode": "return"}
+        else:
+            carry_payload = {"car_number": cn, "mode": carry.get("mode")}
+    
+    # 즉시 위치 브로드캐스트
+    if socketio:
+        socketio.emit("robot_position", {
+            "x": x, "y": y, "spot_code": spot_code, "carry": carry_payload
+        }, namespace="/")
+
+    # 커밋 체크
+    _maybe_process_carry_at_spot(spot_code)
 
     return jsonify({"ok": True, "spot_code": spot_code})
+
+
+@robot_bp.route("/map", methods=["GET"])
+def robot_map():
+    rows = ParkingSpot.query.with_entities(ParkingSpot.spot_code, ParkingSpot.x, ParkingSpot.y).all()
+    data = {}
+    for code, x, y in rows:
+        if x is None or y is None:
+            continue
+        try:
+            data[code] = [int(x), int(y)]
+        except (TypeError, ValueError):
+            continue
+    return jsonify(data)
+
+
+@robot_bp.route("/mark-spot", methods=["POST"])
+def robot_mark_spot():
+    data = request.get_json(force=True) or {}
+    spot_code = data.get("spot_code")
+    if not spot_code:
+        return jsonify({"ok": False, "error": "spot_code required"}), 400
+
+    target = ParkingSpot.query.filter_by(spot_code=spot_code).first()
+    if not target:
+        return jsonify({"ok": False, "error": "spot not found"}), 404
+
+    try:
+        ParkingSpot.query.filter_by(robot=True).update({"robot": False})
+        target.robot = True
+        db.session.commit()
+
+        if socketio:
+            socketio.emit(
+                "robot_position",
+                {"x": target.x, "y": target.y, "spot_code": target.spot_code},
+                namespace="/"
+            )
+
+        # 좌표 클릭만으로도 커밋이 이뤄지도록 보조
+        _maybe_process_carry_at_spot(target.spot_code)
+
+        return jsonify({"ok": True, "spot_code": target.spot_code})
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"ok": False, "error": str(e)}), 500
