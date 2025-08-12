@@ -17,7 +17,7 @@ class DB:
         API_URL = 'http://i13a207.p.ssafy.io:8000/parking/detect'
 
         try:
-            response = requests.post(API_URL, json={"car_number": car_number})
+            response = requests.post(API_URL, json= {"car_number": car_number, "plan_key":"entry_line1", })
             print(f"[HTTP {response.status_code}] {response.json()}")
         except Exception as e:
             print(f"[ERROR] API 요청 실패: {e}")
