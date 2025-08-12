@@ -6,7 +6,7 @@ BASE_URL   = os.getenv("BASE_URL", "http://i13a207.p.ssafy.io:8000")
 DELAY_MS   = int(os.getenv("DELAY_MS", "800"))     # 웨이포인트 간 지연(ms)
 TIMEOUT_S  = float(os.getenv("TIMEOUT_S", "5"))
 COMMIT     = os.getenv("COMMIT", "1") == "1"       # 각 지점 진입 시 /robot/mark-spot 호출 여부
-CAR_NUMBER = os.getenv("CAR_NUMBER", "664가4567")
+CAR_NUMBER = os.getenv("CAR_NUMBER", "64가4567")
 PLAN_KEY   = os.getenv("PLAN_KEY",  "entry_line1")
 
 # manual_plans.py의 해당 plan_key의 path_codes와 동일하게 맞춰주세요
