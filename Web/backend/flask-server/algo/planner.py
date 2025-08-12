@@ -25,9 +25,9 @@ def build_entry_steps_hardcoded(car_number: str, path_codes: List[str]) -> Optio
         return None
     start_id, goal_id = ids[0], ids[-1]
     steps: List[Dict] = []
-    steps.append({"type": "PICK", "spot": start_id, "spot_code": path_codes[0], "car": car_number})
-    steps.append({"type": "MOVE", "path": ids})
-    steps.append({"type": "DROP", "spot": goal_id, "spot_code": path_codes[-1], "car": car_number})
+    steps.append({"type": "pick", "spot": start_id, "spot_code": path_codes[0], "car": car_number})
+    steps.append({"type": "move", "path": ids})
+    steps.append({"type": "drop", "spot": goal_id, "spot_code": path_codes[-1], "car": car_number})
     return steps
 
 def build_exit_steps_hardcoded(car_number: str, approach: List[str], exit_path: List[str], return_to_entry: List[str]) -> Optional[List[Dict]]:
@@ -47,22 +47,51 @@ def build_exit_steps_hardcoded(car_number: str, approach: List[str], exit_path: 
     steps: List[Dict] = []
 
     # 접근 MOVE
-    steps.append({"type": "MOVE", "path": app_ids})
+    steps.append({"type": "move", "path": app_ids})
 
     # 픽업 (approach 마지막 지점)
     pick_spot_id = app_ids[-1]
     pick_spot_code = approach[-1]
-    steps.append({"type": "PICK", "spot": pick_spot_id, "spot_code": pick_spot_code, "car": car_number})
+    steps.append({"type": "pick", "spot": pick_spot_id, "spot_code": pick_spot_code, "car": car_number})
 
     # EXIT로 MOVE
-    steps.append({"type": "MOVE", "path": ex_ids})
+    steps.append({"type": "move", "path": ex_ids})
 
     # EXIT에서 DROP
     drop_spot_id = ex_ids[-1]
     drop_spot_code = exit_path[-1]
-    steps.append({"type": "DROP", "spot": drop_spot_id, "spot_code": drop_spot_code, "car": car_number})
+    steps.append({"type": "drop", "spot": drop_spot_id, "spot_code": drop_spot_code, "car": car_number})
 
     # ENTRY로 복귀 MOVE (빈 로봇 이동)
-    steps.append({"type": "MOVE", "path": ret_ids})
+    steps.append({"type": "move", "path": ret_ids})
+
+    return steps
+
+# 수동 이동 스텝 빌더
+def build_move_steps_hardcoded(car_number: str, approach: List[str], move_path: List[str], return_path: Optional[List[str]] = None) -> Optional[List[Dict]]:
+    """이동: 접근 → 픽업 → 이동 → 드롭 → (옵션) 복귀."""
+    app_ids = codes_to_ids_or_none(approach)
+    mv_ids = codes_to_ids_or_none(move_path)
+    if not app_ids or not mv_ids or len(mv_ids) < 2:
+        return None
+
+    steps: List[Dict] = []
+    steps.append({"type": "move", "path": app_ids})
+
+    pick_spot_id = app_ids[-1]
+    pick_spot_code = approach[-1]
+    steps.append({"type": "pick", "spot": pick_spot_id, "spot_code": pick_spot_code, "car": car_number})
+
+    steps.append({"type": "move", "path": mv_ids})
+
+    drop_spot_id = mv_ids[-1]
+    drop_spot_code = move_path[-1]
+    steps.append({"type": "drop", "spot": drop_spot_id, "spot_code": drop_spot_code, "car": car_number})
+
+    # (옵션) 복귀 MOVE
+    if return_path:
+        ret_ids = codes_to_ids_or_none(return_path)
+        if ret_ids:
+            steps.append({"type": "move", "path": ret_ids})
 
     return steps
