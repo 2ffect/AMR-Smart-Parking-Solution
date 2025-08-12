@@ -9,7 +9,18 @@ from resources import init_routes
 app = Flask(__name__,
         template_folder='../frontend/dist',
         static_folder='../frontend/dist')
-CORS(app, resources={r"/parking/*": {"origins": "*"}})
+CORS(
+    app,
+    resources={r"/*": {
+        "origins": [
+            "http://localhost:5173",
+            "http://i13a207.p.ssafy.io",
+            "http://i13a207.p.ssafy.io:5173",
+        ],
+        "methods": ["GET", "POST", "OPTIONS"],
+        "allow_headers": ["Content-Type"],
+    }},
+)
 
 # 데이터베이스 설정
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:1234@localhost/smart_parking'
@@ -33,6 +44,10 @@ init_routes(app, socketio)
 @app.route('/')
 def index():
      return render_template('index.html')
+
+@app.teardown_appcontext
+def shutdown_session(exception=None):
+    db.session.remove()
 
 # 서버 실행
 if __name__ == '__main__':
