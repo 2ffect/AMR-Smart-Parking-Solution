@@ -1,3 +1,4 @@
+<!-- src/components/SelectedCarBox.vue -->
 <template>
   <div class="card" v-if="carView">
     <div class="card-head">

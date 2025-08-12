@@ -1,5 +1,6 @@
+<!-- src/components/MainSubsection.vue -->
 <template>
-  <section class="main">
+  <section class="main" :class="{ 'has-alert': showAlert }">
     <!-- 알림 배너 -->
     <div v-if="showAlert" class="alert-box">{{ alertMessage }}</div>
 
@@ -294,8 +295,16 @@ const handleCellClick = (item) => {
 .time { font-size: 12px; opacity: .9; margin-top: 2px; }
 
 .alert-box {
-  background: #e7f5ff; border: 1px solid #d0ebff; color:#1864ab;
-  padding: 10px 12px; border-radius: 10px; font-size: 13px;
+  background: #e7f5ff;
+  border: 2px solid #1c7ed6; 
+  color: #1864ab;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(24, 100, 171, 0.25); 
+  text-align: center;
+  animation: alertPulse 1.5s ease-in-out infinite; 
 }
 
 @media (max-width: 1120px) { .parking-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -313,5 +322,35 @@ const handleCellClick = (item) => {
   0% { box-shadow: inset 0 0 0 0 rgba(142, 68, 173, 0.30); }
   50% { box-shadow: inset 0 0 0 6px rgba(142, 68, 173, 0.12); }
   100% { box-shadow: inset 0 0 0 0 rgba(142, 68, 173, 0.30); }
+}
+
+@keyframes alertPulse {
+  0% { transform: scale(1); box-shadow: 0 2px 8px rgba(24, 100, 171, 0.25); }
+  50% { transform: scale(1.02); box-shadow: 0 4px 12px rgba(24, 100, 171, 0.35); }
+  100% { transform: scale(1); box-shadow: 0 2px 8px rgba(24, 100, 171, 0.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-box { animation: none; }
+}
+
+@media (max-width: 768px) {
+  .alert-box {
+    position: fixed;
+    top: env(safe-area-inset-top, 0);
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;               
+    border-right: 0;
+    border-top: 0;
+    border-bottom-width: 2px;
+    z-index: 9999;
+  }
+
+  .main.has-alert {
+    padding-top: calc(56px + env(safe-area-inset-top, 0));
+  }
 }
 </style>

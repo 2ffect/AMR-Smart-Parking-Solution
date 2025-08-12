@@ -7,7 +7,7 @@
       <div class="stats">
         <div class="stat stat--total">
           <span class="label">총 주차면</span>
-          <strong class="value">{{ store.spots.length }}</strong>
+          <strong class="value">{{ (store.spots.length - 2) }} </strong>
         </div>
         <div class="stat stat--current">
           <span class="label">현재 주차</span>
@@ -51,9 +51,9 @@ import ClockBox from './ClockBox.vue'
 const store = useParkingStore()
 
 const parkedCount = computed(() => store.cars.filter(c => c.status === '입차').length)
-const emptyCount = computed(() => store.spots.length - parkedCount.value)
+const emptyCount = computed(() => (store.spots.length) - 2 - parkedCount.value)
 const occupancyRate = computed(() =>
-  store.spots.length ? ((parkedCount.value / store.spots.length) * 100).toFixed(1) : 0
+  store.spots.length ? ((parkedCount.value / (store.spots.length - 2)) * 100).toFixed(1) : 0
 )
 </script>
 
