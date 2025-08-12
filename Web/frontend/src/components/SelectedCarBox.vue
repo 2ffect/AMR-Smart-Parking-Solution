@@ -21,7 +21,7 @@
       <div class="title">이동할 주차면 선택</div>
       <div class="move-grid">
         <button
-          v-for="spot in store.spots"
+          v-for="spot in movableSpots"
           :key="spot.id"
           class="tile"
           :class="[
@@ -51,6 +51,7 @@ import { useParkingStore } from '@/stores/parkingStore'
 const store = useParkingStore()
 const showMoveTargets = ref(false)
 const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+const blockCodes = ['ENTRY', 'EXIT']
 
 /* 선택 차량 뷰 모델 보강 */
 const carView = computed(() => {
@@ -129,7 +130,8 @@ const exitCar = async () => {
   try {
     const { data } = await axios.post(`${API_BASE_URL}/parking/exit`, {
       car_number: carView.value.car_number,
-      plan_key: 'exit_line1',
+      // plan_key: 'exit_line1',
+      plan_key: "exit_b2_with_reloc_c2_to_c3",
     })
     if (data.success) {
       store.selectCar(null)
@@ -143,6 +145,7 @@ const exitCar = async () => {
 
 /* 이동 클릭 */
 const handleMoveClick = (spot) => {
+  if (blockCodes.includes((spot.spot_code || '').toUpperCase())) return
   const currentId = carView.value.spot_id ?? carView.value.spot
   if (spot.id === currentId || spot.occupied) return
   moveCar(spot.id)
@@ -156,24 +159,23 @@ const moveCar = async (targetSpotId) => {
       current_spot: carView.value.spot_id,
       target_spot: targetSpotId,
     })
-
     showMoveTargets.value = false
-
-    await Promise.all([
-      store.fetchCars(),
-      store.fetchSpots(),
-      store.fetchLogs(),
-      store.fetchRobot(),
-    ])
-
+    // 소켓 플랜 재생으로 상태가 갱신되지만, 선택 상태는 해제
     store.selectCar(null)
   } catch (err) {
-    console.error('[이동 요청 실패]', err)
+    const msg = err?.response?.data?.error || err?.message || '이동 요청 실패'
+    console.error('[이동 요청 실패]', msg, err?.response?.data)
+    alert(`이동 요청 실패: ${msg}`)
   }
 }
+
+const movableSpots = computed(() =>
+  (store.spots || []).filter(s => !blockCodes.includes((s.spot_code || '').toUpperCase()))
+)
 </script>
 
 <style scoped>
+/* 이하 동일 (원본 유지) */
 :global(:root){
   --green:#38d9a9;
   --red:#fa5252;

@@ -3,15 +3,22 @@ import os, time, json, requests, sys
 
 # ===== 설정 =====
 BASE_URL   = os.getenv("BASE_URL", "http://i13a207.p.ssafy.io:8000")
-DELAY_MS   = int(os.getenv("DELAY_MS", "800"))     # 웨이포인트 간 지연(ms)
+DELAY_MS   = int(os.getenv("DELAY_MS", "1000"))     # 웨이포인트 간 지연(ms)
 TIMEOUT_S  = float(os.getenv("TIMEOUT_S", "5"))
 COMMIT     = os.getenv("COMMIT", "1") == "1"       # 각 지점 진입 시 /robot/mark-spot 호출 여부
-CAR_NUMBER = os.getenv("CAR_NUMBER", "64가4567")
+CAR_NUMBER = os.getenv("CAR_NUMBER", "123가4567")
 PLAN_KEY   = os.getenv("PLAN_KEY",  "entry_line1")
 
 # manual_plans.py의 해당 plan_key의 path_codes와 동일하게 맞춰주세요
 # 예: entry_line1: ["ENTRY","A1","A2","B2"]
-ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1","A2","B2"]')
+# B2
+ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1", "A2", "B2"]')
+# B1
+# ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1","B1"]')
+# B3
+# ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1", "A2", "A3", "B3"]')
+# C2
+# ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1", "A2", "B2", "C2"]')
 
 # ===== 엔드포인트 =====
 DETECT_URL = f"{BASE_URL}/parking/detect"
