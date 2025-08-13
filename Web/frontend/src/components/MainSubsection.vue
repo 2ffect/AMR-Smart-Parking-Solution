@@ -91,7 +91,7 @@ import axios from 'axios'
 import { io } from 'socket.io-client'
 
 const store = useParkingStore()
-const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+// const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 
 /* 좌표 재생 */
 const STEP_DELAY_MS = 900
@@ -106,7 +106,7 @@ async function playCoords(coords) {
   isPlaying = true
   async function postRobot(x, y) {
     try {
-      await axios.post(`${API_BASE_URL}/robot/position`, { x, y }, {
+      await axios.post(`/parking/robot/position`, { x, y }, {
         withCredentials: false,       // CORS 간섭 제거
         timeout: 5000,                // 네트워크 지연 대비
       })
@@ -114,7 +114,7 @@ async function playCoords(coords) {
       console.warn('[robot/position] 1st fail -> retry', e?.code || e?.message)
       await sleep(250)
       try {
-        await axios.post(`${API_BASE_URL}/robot/position`, { x, y }, {
+        await axios.post(`/parking/robot/position`, { x, y }, {
           withCredentials: false,
           timeout: 5000,
         })
@@ -155,7 +155,8 @@ const hideBanner = () => {
 }
 
 /* 소켓 */
-const socket = io('http://i13a207.p.ssafy.io:8000', { transports: ['websocket'] })
+// const socket = io('http://i13a207.p.ssafy.io:8000', { transports: ['websocket'] })
+const socket = io('/', { path: '/socket.io' })
 
 // robot_position 수신 시 과도한 리페치를 막기 위한 간단한 스로틀
 let lastSpotFetchAt = 0
@@ -209,7 +210,7 @@ onMounted(async () => {
   // 서버 최신 상태(초기 이벤트 놓침 방지)
   socket.emit('request_update')
 
-  // 1) 초기 데이터 패치
+  // 초기 데이터 패치
   await Promise.all([
     store.fetchCars(),
     store.fetchSpots(),
@@ -217,7 +218,7 @@ onMounted(async () => {
     store.fetchRobot?.(),
   ])
 
-  // 2) DB(robot 플래그) 기준으로 최초 로봇 위치 보정
+  // DB(robot 플래그) 기준으로 최초 로봇 위치 보정
   const firstRobot = (store.spots || []).find(s => s?.robot || s?.robot_present)
   if (firstRobot) {
     if (typeof store.setRobotByCode === 'function') {
@@ -225,10 +226,9 @@ onMounted(async () => {
     }
   }
 
-  // 3) 필요 시 폴링 시작(스토어에 구현되어 있을 경우)
+  // 필요 시 폴링 시작(스토어에 구현되어 있을 경우)
   store.startRobotPolling?.()
 
-  // ===== 아래부터는 기존 리스너 유지 =====
   socket.on('plan_created', (p) => {
     if (!p?.car_number) return
     if (p.mode === 'entry' && p.spot_code) {
@@ -322,7 +322,7 @@ onUnmounted(() => {
   hideBanner()
 })
 
-/* 렌더링 배치 */
+// 주차면 렌더링 레이아웃 강제
 const layoutRows = [
   ['ENTRY', 'A1', 'A2', 'A3'],
   ['BLANK', 'B1', 'B2', 'B3'],

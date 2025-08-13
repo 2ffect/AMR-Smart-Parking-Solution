@@ -2,16 +2,22 @@
 import { defineStore } from 'pinia'
 import axios from 'axios'
 
-const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+// const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 // const API_BASE_URL = 'http://localhost:8000'
 
 // 공용 axios 인스턴스 (네트워크 튼튼하게)
 const api = axios.create({
-  baseURL: API_BASE_URL,
   withCredentials: false,
   timeout: 8000,
-  headers: { 'Content-Type': 'application/json' },
+  headers: {'Content-Type' : 'application/json'},
 })
+
+// const api = axios.create({
+//   baseURL: API_BASE_URL,
+//   withCredentials: false,
+//   timeout: 8000,
+//   headers: { 'Content-Type': 'application/json' },
+// })
 
 export const useParkingStore = defineStore('parking', {
   state: () => ({
@@ -37,9 +43,8 @@ export const useParkingStore = defineStore('parking', {
   }),
 
   actions: {
-    // ─────────────────────────────────────────────
+
     // 헬퍼
-    // ─────────────────────────────────────────────
     normalizeCar(raw) {
       if (!raw || typeof raw !== 'object') return null
 
@@ -106,9 +111,7 @@ export const useParkingStore = defineStore('parking', {
       }))
     },
 
-    // ─────────────────────────────────────────────
     // API
-    // ─────────────────────────────────────────────
     async fetchCars() {
       try {
         const { data } = await api.get('/parking/api/cars')
@@ -162,9 +165,7 @@ export const useParkingStore = defineStore('parking', {
       }
     },
 
-    // ─────────────────────────────────────────────
     // 폴링
-    // ─────────────────────────────────────────────
     startRobotPolling(intervalMs = 1500) {
       if (this._robotPoller) return
       this._robotPoller = setInterval(async () => {
@@ -182,9 +183,7 @@ export const useParkingStore = defineStore('parking', {
       this._robotPoller = null
     },
 
-    // ─────────────────────────────────────────────
     // 기타 유틸
-    // ─────────────────────────────────────────────
     clearRobotPresence() {
       this.spots = this.spots.map(s => ({ ...s, robot_present: false, robot: false }))
       this.robotSpotCode = null
@@ -219,7 +218,6 @@ export const useParkingStore = defineStore('parking', {
     },
   },
 })
-
 
 
 // // parkingStore.js - 로컬 개발용

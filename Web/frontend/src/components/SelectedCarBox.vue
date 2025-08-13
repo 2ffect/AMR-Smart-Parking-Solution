@@ -50,10 +50,10 @@ import { useParkingStore } from '@/stores/parkingStore'
 
 const store = useParkingStore()
 const showMoveTargets = ref(false)
-const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 const blockCodes = ['ENTRY', 'EXIT']
+// const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 
-/* 선택 차량 뷰 모델 보강 */
+// 선택 차량 뷰 모델 보강
 const carView = computed(() => {
   const c = store.selectedCar
   if (!c) return null
@@ -128,7 +128,7 @@ watch(() => store.selectedCar, () => {
 /* 출차 요청 */
 const exitCar = async () => {
   try {
-    const { data } = await axios.post(`${API_BASE_URL}/parking/exit`, {
+    const { data } = await axios.post(`/parking/exit`, {
       car_number: carView.value.car_number,
       // plan_key: 'exit_line1',
       plan_key: "exit_b2_with_reloc_c2_to_c3",
@@ -151,10 +151,10 @@ const handleMoveClick = (spot) => {
   moveCar(spot.id)
 }
 
-/* 주차면 이동 */
+// 주차면 이동
 const moveCar = async (targetSpotId) => {
   try {
-    await axios.post(`${API_BASE_URL}/parking/move`, {
+    await axios.post(`/parking/move`, {
       car_number: carView.value.car_number,
       current_spot: carView.value.spot_id,
       target_spot: targetSpotId,
