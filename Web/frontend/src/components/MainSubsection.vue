@@ -194,13 +194,8 @@ onMounted(async () => {
     // 소켓 페이로드(spot_code)만으로 즉시 반영. DB 재조회로 덮어쓰지 않음
     applyRobotCodeDebounced(payload?.spot_code || store.robotSpotCode || null)
 
-    // 출차 모드에서 "픽업칸에 도달"하면 그때부터 차량을 들고 이동하는 것으로 표시
-    if (store.carryMode === 'exit'
-        && !store.carryHasCar
-        && store.carryPickupCode
-        && (store.robotSpotCode === store.carryPickupCode)) {
-      store.setCarryHasCar(true)
-    }
+    // ✅ move 조건과 동일화를 위해: exit의 픽업 도달 트리거 로직 제거
+    // (exit도 시작부터 carryHasCar=true로 렌더링)
   })
 
   // 서버 최신 상태(초기 이벤트 놓침 방지)
@@ -231,11 +226,11 @@ onMounted(async () => {
     if (p.mode === 'entry' && p.spot_code) {
       store.startMovingCar({ car_number: p.car_number, target: p.spot_code, mode: 'entry' })
     } else if (p.mode === 'exit') {
+      // ✅ move 조건과 동일: pickup_code 사용 안 함
       store.startMovingCar({
         car_number: p.car_number,
         target: p.target_code || 'EXIT',
         mode: 'exit',
-        pickup_code: p.spot_code,
       })
       showBanner(`차량 ${p.car_number} 출차 진행중`, { sticky: true })
     } else if (p.mode === 'move') {
