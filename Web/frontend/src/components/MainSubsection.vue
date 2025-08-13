@@ -225,7 +225,7 @@ onMounted(async () => {
   // 실제 로봇(또는 시나리오 스크립트)이 좌표를 지속 전송하므로 프런트 폴링은 비활성화
   // store.startRobotPolling?.()
 
-  // ===== 아래부터는 기존 리스너 유지(프런트 재생 비활성화) =====
+  // ===== 기존 리스너 유지(프런트 재생 비활성화) =====
   socket.on('plan_created', (p) => {
     if (!p?.car_number) return
     if (p.mode === 'entry' && p.spot_code) {
@@ -300,6 +300,32 @@ onMounted(async () => {
       }
     store.selectCar(normalized)
     showBanner(`차량 ${normalized.car_number} 자동 입차 감지 (${normalized.spot_code || normalized.spot || '미지정'})`, { sticky: false, timeoutMs: 10000 })
+  })
+
+  // ✅ 커밋 직후 공통 재조회 트리거(state_changed)
+  socket.on('state_changed', async () => {
+    await store.fetchCars()
+    await store.fetchSpots()
+    await store.fetchLogs()
+    await store.fetchRobot?.()
+  })
+
+  // ✅ (선택) 서버가 push로 내려주는 페이로드도 바로 반영하면 더 부드러움
+  socket.on('update_spots', (payload) => {
+    if (payload?.spots) {
+      if (typeof store.setSpots === 'function') store.setSpots(payload.spots)
+      else store.spots = payload.spots
+    }
+  })
+  socket.on('update_cars', (payload) => {
+    if (payload?.cars) {
+      if (typeof store.setCars === 'function') store.setCars(payload.cars)
+      else store.cars = payload.cars
+    }
+  })
+  socket.on('update_logs', (logs) => {
+    if (typeof store.setLogs === 'function') store.setLogs(logs)
+    else store.logs = logs
   })
 
   socket.on('connect_error', (err) => console.error('[SocketIO] 연결 오류', err))
