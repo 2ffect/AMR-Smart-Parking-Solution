@@ -45,8 +45,10 @@
         >
           <!-- 스팟 셀 -->
           <template v-if="item.kind==='spot'">
-            <template v-if="(item.spot && item.spot.occupied && item.spot.car)
-                            || (store.carryHasCar && store.movingCar && store.robotSpotCode === item.code)">
+            <template v-if="((item.spot && item.spot.occupied && item.spot.car)
+                            || (store.carryHasCar && store.movingCar && store.robotSpotCode === item.code)
+                            && !(store.carryHasCar && store.carryPickupCode === item.code)
+                            )">
               <div class="car">
                 {{ (item.spot?.car?.car_number) || store.movingCar?.car_number }}
               </div>
@@ -91,9 +93,31 @@ import axios from 'axios'
 import { io } from 'socket.io-client'
 
 const store = useParkingStore()
-// const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 
-/* 좌표 재생 */
+/* 로봇 위치 즉시 반영 (최상위 스코프) */
+const applyRobotCode = (code) => {
+  const c = code ?? null
+  // store 상태 업데이트
+  if (typeof store.setRobotByCode === 'function') store.setRobotByCode(c)
+  // spots 리스트에도 즉시 반영 (DB/소켓이 엇갈려도 일관 표시)
+  if (Array.isArray(store.spots)) {
+    for (const s of store.spots) {
+      if (!s) continue
+      s.robot = false
+      s.robot_present = false
+    }
+    if (c) {
+      const hit = store.spots.find(s => s?.spot_code === c)
+      if (hit) {
+        hit.robot = true
+        hit.robot_present = true
+      }
+    }
+  }
+}
+
+/* 좌표 재생 (프런트 시뮬은 현재 비활성화 상태지만 잔존 유틸은 유지) */
 const STEP_DELAY_MS = 900
 let playId = 0
 let isPlaying = false
@@ -106,15 +130,15 @@ async function playCoords(coords) {
   isPlaying = true
   async function postRobot(x, y) {
     try {
-      await axios.post(`/parking/robot/position`, { x, y }, {
-        withCredentials: false,       // CORS 간섭 제거
-        timeout: 5000,                // 네트워크 지연 대비
+      await axios.post(`${API_BASE_URL}/robot/position`, { x, y }, {
+        withCredentials: false,
+        timeout: 5000,
       })
     } catch (e) {
       console.warn('[robot/position] 1st fail -> retry', e?.code || e?.message)
       await sleep(250)
       try {
-        await axios.post(`/parking/robot/position`, { x, y }, {
+        await axios.post(`${API_BASE_URL}/robot/position`, { x, y }, {
           withCredentials: false,
           timeout: 5000,
         })
@@ -155,49 +179,20 @@ const hideBanner = () => {
 }
 
 /* 소켓 */
-// const socket = io('http://i13a207.p.ssafy.io:8000', { transports: ['websocket'] })
-// const socket = io('/', { path: '/socket.io/' })
-const socket = io('/', { path: '/socket.io/', transports: ['websocket'], upgrade: false })
+const socket = io('http://i13a207.p.ssafy.io:8000', { transports: ['websocket'] })
 
-// robot_position 수신 시 과도한 리페치를 막기 위한 간단한 스로틀
-let lastSpotFetchAt = 0
-const maybeRefetchSpots = async () => {
-  const now = Date.now()
-  if (now - lastSpotFetchAt > 500) { // 0.5초 이상 경과 시
-    lastSpotFetchAt = now
-    try { await store.fetchSpots() } catch {}
-  }
+// robot_position은 소켓이 진실원천 → DB 재조회로 덮어쓰지 않도록 즉시 반영 + 디바운스
+let rpTimer = null
+const applyRobotCodeDebounced = (code) => {
+  if (rpTimer) clearTimeout(rpTimer)
+  rpTimer = setTimeout(() => applyRobotCode(code), 80)
 }
 
 onMounted(async () => {
-  // 0) robot_position을 가장 먼저 구독 (레이스 방지)
-  const applyRobotCode = (code) => {
-    const c = code ?? null
-    // store 상태 업데이트
-    if (typeof store.setRobotByCode === 'function') store.setRobotByCode(c)
-    // spots 리스트에도 즉시 반영 (DB/소켓이 엇갈려도 일관 표시)
-    if (Array.isArray(store.spots)) {
-      for (const s of store.spots) {
-        if (!s) continue
-        s.robot = false
-        s.robot_present = false
-      }
-      if (c) {
-        const hit = store.spots.find(s => s?.spot_code === c)
-        if (hit) {
-          hit.robot = true
-          hit.robot_present = true
-        }
-      }
-    }
-  }
-
+  // robot_position을 가장 먼저 구독 (레이스 방지)
   socket.on('robot_position', async (payload) => {
-    // DB가 매 스텝 커밋하므로, 수신 시 DB 상태를 다시 읽어 일관성 유지
-    await maybeRefetchSpots()
-    // spots의 robot=true인 칸을 기준으로 업데이트
-    const hit = (store.spots || []).find(s => s?.robot)
-    applyRobotCode(hit?.spot_code || payload?.spot_code || null)
+    // 소켓 페이로드(spot_code)만으로 즉시 반영. DB 재조회로 덮어쓰지 않음
+    applyRobotCodeDebounced(payload?.spot_code || store.robotSpotCode || null)
 
     // 출차 모드에서 "픽업칸에 도달"하면 그때부터 차량을 들고 이동하는 것으로 표시
     if (store.carryMode === 'exit'
@@ -205,7 +200,7 @@ onMounted(async () => {
         && store.carryPickupCode
         && (store.robotSpotCode === store.carryPickupCode)) {
       store.setCarryHasCar(true)
-    }    
+    }
   })
 
   // 서버 최신 상태(초기 이벤트 놓침 방지)
@@ -227,15 +222,15 @@ onMounted(async () => {
     }
   }
 
-  // 필요 시 폴링 시작(스토어에 구현되어 있을 경우)
-  store.startRobotPolling?.()
+  // 실제 로봇(또는 시나리오 스크립트)이 좌표를 지속 전송하므로 프런트 폴링은 비활성화
+  // store.startRobotPolling?.()
 
+  // ===== 아래부터는 기존 리스너 유지(프런트 재생 비활성화) =====
   socket.on('plan_created', (p) => {
     if (!p?.car_number) return
     if (p.mode === 'entry' && p.spot_code) {
       store.startMovingCar({ car_number: p.car_number, target: p.spot_code, mode: 'entry' })
     } else if (p.mode === 'exit') {
-      // p.spot_code = 픽업칸
       store.startMovingCar({
         car_number: p.car_number,
         target: p.target_code || 'EXIT',
@@ -250,18 +245,11 @@ onMounted(async () => {
   })
 
   socket.on('robot_plan', async (plan) => {
-    cancelPlayback()
-    if (plan.mode === 'entry') {
-      await playCoords(plan.path || [])
-    } else if (plan.mode === 'exit') {
-      await playCoords(plan.approach || [])
-      await playCoords(plan.exit || [])
-      await playCoords(plan.return || [])
-    } else if (plan.mode === 'move') {
-      await playCoords(plan.approach || [])
-      await playCoords(plan.move || [])
-      await playCoords(plan.return || [])
-    }
+    // 프런트 자체 재생은 사용하지 않음 (실제 로봇/시나리오가 좌표 전송)
+    // cancelPlayback()
+    // if (plan.mode === 'entry')      await playCoords(plan.path || [])
+    // else if (plan.mode === 'exit') { await playCoords(plan.approach || []); await playCoords(plan.exit || []); await playCoords(plan.return || []) }
+    // else if (plan.mode === 'move') { await playCoords(plan.approach || []); await playCoords(plan.move || []); await playCoords(plan.return || []) }
   })
 
   socket.on('entry_committed', async (p) => {
@@ -294,6 +282,7 @@ onMounted(async () => {
     if (store.movingCar && p?.car_number === store.movingCar.car_number) {
       store.finishMovingCar()
     }
+    store.setCarryHasCar(false)
     await store.fetchCars(); await store.fetchSpots(); await store.fetchLogs()
   })
 
@@ -318,12 +307,12 @@ onMounted(async () => {
 
 onUnmounted(() => {
   cancelPlayback()
-  store.stopRobotPolling?.()
+  // store.stopRobotPolling?.()  // 폴링 비활성화 상태
   store.fetchRobot?.()
   hideBanner()
 })
 
-// 주차면 렌더링 레이아웃 강제
+/* 렌더링 배치 */
 const layoutRows = [
   ['ENTRY', 'A1', 'A2', 'A3'],
   ['BLANK', 'B1', 'B2', 'B3'],

@@ -2,22 +2,16 @@
 import { defineStore } from 'pinia'
 import axios from 'axios'
 
-// const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 // const API_BASE_URL = 'http://localhost:8000'
 
 // 공용 axios 인스턴스 (네트워크 튼튼하게)
 const api = axios.create({
+  baseURL: API_BASE_URL,
   withCredentials: false,
   timeout: 8000,
-  headers: {'Content-Type' : 'application/json'},
+  headers: { 'Content-Type': 'application/json' },
 })
-
-// const api = axios.create({
-//   baseURL: API_BASE_URL,
-//   withCredentials: false,
-//   timeout: 8000,
-//   headers: { 'Content-Type': 'application/json' },
-// })
 
 export const useParkingStore = defineStore('parking', {
   state: () => ({
@@ -28,6 +22,9 @@ export const useParkingStore = defineStore('parking', {
 
     // 로봇 위치(코드)
     robotSpotCode: null,
+    // 로봇 위치 최신화 메타(레이스 방지용)
+    lastRobotUpdateMs: 0,
+    lastRobotSource: 'db', // 'socket' | 'db'
 
     // UI용 이동 상태
     movingCar: null,
@@ -38,13 +35,14 @@ export const useParkingStore = defineStore('parking', {
 
     // carry 상태별 렌더링 제어
     carryMode: null, 
-    carryHasCas: false,   // 실제로 pick 하고 있는지
+    carryHasCar: false,   // 실제로 pick 하고 있는지
     carryPickupCode: null // 픽업코드 
   }),
 
   actions: {
-
+    // ─────────────────────────────────────────────
     // 헬퍼
+    // ─────────────────────────────────────────────
     normalizeCar(raw) {
       if (!raw || typeof raw !== 'object') return null
 
@@ -79,18 +77,24 @@ export const useParkingStore = defineStore('parking', {
       }
     },
 
-    // spots 배열에서 robot flag를 읽어 화면 상태에 반영
+    // spots 배열에서 robot flag를 읽어 화면 상태에 반영(조건부 덮어쓰기)
     updateRobotFromSpots() {
       if (!Array.isArray(this.spots)) return
       // 백엔드 robot -> 프런트 보조 플래그 복사
       this.spots = this.spots.map(s => ({ ...s, robot_present: !!s.robot }))
       const hit = this.spots.find(s => s?.robot)
-      this.robotSpotCode = hit ? hit.spot_code : null
+      // 이동 중에는 소켓 값 유지(덮어쓰지 않음)
+      if (this.movingCar) return
+      // 방금(예: 800ms 이내) 소켓으로 갱신된 경우도 유지
+      if (this.lastRobotSource === 'socket' && Date.now() - this.lastRobotUpdateMs < 800) return
+      this.robotSpotCode = hit ? hit.spot_code : null      
     },
 
     // 화면에서 로봇 위치를 강제 설정(소켓 이벤트 등 즉시 반응용)
     setRobotByCode(code) {
       this.robotSpotCode = code || null
+      this.lastRobotSource = 'socket'
+      this.lastRobotUpdateMs = Date.now()
       if (Array.isArray(this.spots) && this.spots.length) {
         this.spots = this.spots.map(s => ({
           ...s,
@@ -111,7 +115,9 @@ export const useParkingStore = defineStore('parking', {
       }))
     },
 
+    // ─────────────────────────────────────────────
     // API
+    // ─────────────────────────────────────────────
     async fetchCars() {
       try {
         const { data } = await api.get('/parking/api/cars')
@@ -131,7 +137,8 @@ export const useParkingStore = defineStore('parking', {
       try {
         const { data } = await api.get('/parking/api/spots')
         this.spots = Array.isArray(data) ? data : []
-        // DB = 단일 진실원천 → 로봇 위치 확정
+        // DB는 커밋 이벤트 후 정합성 맞추기에만 사용.
+        // 로봇 위치는 조건부로만 덮어쓰도록 updateRobotFromSpots에서 제어
         this.updateRobotFromSpots()
         // 차량 정보 다시 연결
         this.rebindCarsIntoSpots()
@@ -165,25 +172,30 @@ export const useParkingStore = defineStore('parking', {
       }
     },
 
+    // ─────────────────────────────────────────────
     // 폴링
-    startRobotPolling(intervalMs = 1500) {
-      if (this._robotPoller) return
-      this._robotPoller = setInterval(async () => {
-        try {
-          // DB 기준을 주기적으로 당겨와서 항상 보정
-          await this.fetchSpots()
-        } catch (e) {
-          console.warn('[poll] fetchSpots fail:', e?.message || e)
-        }
-      }, intervalMs)
-    },
-    stopRobotPolling() {
-      if (!this._robotPoller) return
-      clearInterval(this._robotPoller)
-      this._robotPoller = null
-    },
+    // ─────────────────────────────────────────────
+    // startRobotPolling(intervalMs = 1500) {
+    //   if (this._robotPoller) return
+    //   this._robotPoller = setInterval(async () => {
+    //     try {
+    //       // 이동 중에는 소켓이 진실원천 → DB로 덮어쓰지 않음
+    //       if (this.movingCar) return
+    //       await this.fetchSpots()
+    //     } catch (e) {
+    //       console.warn('[poll] fetchSpots fail:', e?.message || e)
+    //     }
+    //   }, intervalMs)
+    // },
+    // stopRobotPolling() {
+    //   if (!this._robotPoller) return
+    //   clearInterval(this._robotPoller)
+    //   this._robotPoller = null
+    // },
 
+    // ─────────────────────────────────────────────
     // 기타 유틸
+    // ─────────────────────────────────────────────
     clearRobotPresence() {
       this.spots = this.spots.map(s => ({ ...s, robot_present: false, robot: false }))
       this.robotSpotCode = null
@@ -206,6 +218,8 @@ export const useParkingStore = defineStore('parking', {
       // exit는 픽업 전까지는 false → 픽업 순간 true로 전환
       this.carryHasCar = (mode === 'exit') ? false : true
       this.carryPickupCode = pickup_code || null
+      // 이동 시작 시점엔 폴링을 잠시 정지(소켓 우선)
+      this.stopRobotPolling?.()
     },
     finishMovingCar() {
       this.movingCar = null
@@ -213,11 +227,14 @@ export const useParkingStore = defineStore('parking', {
       this.carryMode = null
       this.carryHasCar = false
       this.carryPickupCode = null
+      // 이동 종료 후 폴링 재개
+      this.startRobotPolling?.()
     },
     setCarryHasCar(v) { this.carryHasCar = !!v 
     },
   },
 })
+
 
 
 // // parkingStore.js - 로컬 개발용
