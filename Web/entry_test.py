@@ -7,12 +7,12 @@ BASE_URL   = os.getenv("BASE_URL", "http://i13a207.p.ssafy.io:8000")
 TIMEOUT_S  = float(os.getenv("TIMEOUT_S", "5"))
 
 # 입차 요청용
-CAR_NUMBER = os.getenv("CAR_NUMBER", "14바3100")
-PLAN_KEY   = os.getenv("PLAN_KEY",  "entry_c2")
+CAR_NUMBER = os.getenv("CAR_NUMBER", "123가4567")
+PLAN_KEY   = os.getenv("PLAN_KEY",  "entry_line1")
 
 # 경로 정의 (manual_plans.py 의 path_codes와 동일)
 # 기본: entry_line1 → ["ENTRY","A1","A2","B2"]
-ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY", "A1", "A2", "B2", "C2"]')
+ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY", "A1", "A2", "B2"]')
 
 # 부드러움/속도 제어
 # 1칸(웨이포인트→다음 웨이포인트) 이동에 걸리는 시간(초)
@@ -160,7 +160,7 @@ def main():
     # 3) 부드러운 주행
     print("[RUN ] route ->", route)
     run_route_smooth(route, spot_map)
-    print("[DONE] 테스트 완료")
+    print("[DONE]입차 시나리오 완료")
 
 if __name__ == "__main__":
     main()
