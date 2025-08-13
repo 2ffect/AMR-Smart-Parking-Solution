@@ -156,7 +156,8 @@ const hideBanner = () => {
 
 /* 소켓 */
 // const socket = io('http://i13a207.p.ssafy.io:8000', { transports: ['websocket'] })
-const socket = io('/', { path: '/socket.io' })
+// const socket = io('/', { path: '/socket.io/' })
+const socket = io('/', { path: '/socket.io/', transports: ['websocket'], upgrade: false })
 
 // robot_position 수신 시 과도한 리페치를 막기 위한 간단한 스로틀
 let lastSpotFetchAt = 0
