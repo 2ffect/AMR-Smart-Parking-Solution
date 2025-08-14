@@ -31,6 +31,7 @@
           @jump-to-step="jumpToStep"
         />
         <SimulatorMainSubsection 
+          ref="simMain"
           :current-grid="currentGrid"
           :selected-car="selectedCar"
           :show-coordinates="showCoordinates"
@@ -66,6 +67,7 @@ import AsideSubsection from './AsideSubsection.vue';
 import MainSubsection from './MainSubsection.vue';
 import SimulatorAsideSubsection from './SimulatorAsideSubsection.vue';
 import SimulatorMainSubsection from './SimulatorMainSubsection.vue';
+import { useLogStore } from '@/stores/LogStore';
 
 export default {
   name: 'Frame',
@@ -98,9 +100,35 @@ export default {
     toggleMode() {
       this.isSimulatorMode = !this.isSimulatorMode
     },
+    
     resetParking() {
-      // 주차장 초기화 로직
+      const store = useLogStore()
+      const nums = Array.from({ length: 9 }, (_, i) => i)
+      for (let i = nums.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[nums[i], nums[j]] = [nums[j], nums[i]]
+      }
+      
+      this.currentGrid = [
+        nums.slice(0, 3),
+        nums.slice(3, 6),
+        nums.slice(6, 9),
+      ]
+      
+      this.moveCount = 0
+      this.errorMessage = ''
+      this.selectedCar = null
+      this.pathSteps = []
+      this.currentPathStep = -1
+      this.exitedCars = []
+      this.showCoordinates = false
+      this.heuristicValues = {}
+
+      // 자식 시뮬레이터 내부 상태 및 로그 스토어 초기화
+      try { this.$refs.simMain && this.$refs.simMain.resetParking() } catch (e) {}
+      store.clearPlan()
     },
+
     stepByStep() {
       // 단계별 실행 로직
     },

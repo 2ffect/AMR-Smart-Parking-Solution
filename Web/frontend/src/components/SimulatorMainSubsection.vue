@@ -4,10 +4,8 @@
     <div class="card-header">
       <div class="card-title">🚗 A* 알고리즘 자율 주차 시뮬레이션</div>
         <div class="legend">
-          <span class="dot red"></span>차량
+          <span class="dot red"></span>주차됨
           <span class="dot green"></span>빈자리
-          <span class="dot exit-dot"></span>출구
-          <span class="dot orange"></span>출차예정
           <span v-if="selectedCar" class="legend-current">
           선택된 차량: <strong>🚗{{ selectedCar }}</strong>
           </span>
@@ -59,13 +57,9 @@ const selectedCar = ref(null)
 const pathSteps = ref([])
 const currentPathStep = ref(-1)
 const exitedCars = ref([])
-const showCoordinates = ref(false)
 const showHeuristic = ref(false)
 const heuristicValues = ref({})
 const logStore = useLogStore()
-
-// API 기본 URL
-const API_BASE_URL = 'http://localhost:5000'
 
 // 유틸리티 함수들
 const flattenGrid = (grid) => grid.flat()
@@ -78,7 +72,7 @@ const indexToPosition = (index) => ({
 const getPositionCode = (index) => {
   // ENTRY, EXIT, BLANK 위치는 제외
   if (index === 0 || index === 4 || index === 8) return ''
-  
+
   // 실제 그리드 위치 계산
   const gridIndex = index - Math.floor(index / 4) - 1
   const pos = {
@@ -149,34 +143,22 @@ const isCarToExit = (cellIndex, cellValue) => {
   return isExitMove && cellValue === step.car
 }
 
-// const isMovable = (cellIndex) => {
-//   if (isLoading.value) return false
-
-//   const cellPos = indexToPosition(cellIndex)
-//   const exitPos = { row: 2, col: 0 }
-//   const cell = currentGrid.value[cellPos.row][cellPos.col]
-
-//   if (cell === 0) return false
-
-//   return isAdjacent(cellPos, exitPos) && currentGrid.value[2][0] === 0
-// }
-
 const isMovable = (cellIndex) => {
   if (isLoading.value) return false
-  
+
   // ENTRY, EXIT, BLANK은 이동 불가
   if (cellIndex === 0 || cellIndex === 4 || cellIndex === 8) return false
-  
+
   // 실제 그리드에서의 위치 계산
   const actualGridIndex = getActualGridIndex(cellIndex)
   if (actualGridIndex === null) return false
-  
+
   const row = Math.floor(actualGridIndex / 3)
   const col = actualGridIndex % 3
   const cell = currentGrid.value[row][col]
-  
+
   if (cell === 0) return false
-  
+
   const cellPos = { row, col }
   const exitPos = { row: 2, col: 0 }
   return isAdjacent(cellPos, exitPos) && currentGrid.value[2][0] === 0
@@ -186,7 +168,7 @@ const getActualGridIndex = (cellIndex) => {
   // 4x3 그리드에서 실제 3x3 그리드 인덱스로 변환
   const mapping = {
     1: 0, 2: 1, 3: 2,    // ENTRY + 첫째줄
-    5: 3, 6: 4, 7: 5,    // BLANK + 둘째줄  
+    5: 3, 6: 4, 7: 5,    // BLANK + 둘째줄
     9: 6, 10: 7, 11: 8   // EXIT + 셋째줄
   }
   return mapping[cellIndex] || null
@@ -195,7 +177,7 @@ const getActualGridIndex = (cellIndex) => {
 // API 호출 함수들
 const moveCarToExit = async (carNumber, fromPosition) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/move_to_exit`, {
+    const response = await fetch(`/simulation/move_to_exit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -248,7 +230,7 @@ const animateCarToExit = async (carNumber, fromPos, toPos) => {
 const rearrangeCars = async (targetCar) => {
   try {
     isLoading.value = true
-    const response = await fetch(`${API_BASE_URL}/rearrange_for_exit`, {
+    const response = await fetch(`/simulation/rearrange_for_exit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -279,28 +261,28 @@ const rearrangeCars = async (targetCar) => {
 // script에 이 함수들을 추가
 const flattenGridWithEntryExit = (grid) => {
   const result = []
-  
+
   // 첫 번째 행: ENTRY + 첫 번째 행
   result.push('ENTRY', ...grid[0])
-  
-  // 두 번째 행: BLANK + 두 번째 행  
+
+  // 두 번째 행: BLANK + 두 번째 행
   result.push('BLANK', ...grid[1])
-  
+
   // 세 번째 행: EXIT + 세 번째 행
   result.push('EXIT', ...grid[2])
-  
+
   return result
 }
 
 const getCellClass = (cell, cellIndex) => {
   return {
     'entry': cell === 'ENTRY',
-    'exit': cell === 'EXIT', 
+    'exit': cell === 'EXIT',
     'blank': cell === 'BLANK',
     'exit-cell': cellIndex === 8, // EXIT 위치 (3번째 행 첫번째 = 8+3 = 11)
     'occupied': typeof cell === 'number' && cell !== 0,
     'empty': typeof cell === 'number' && cell === 0,
-    'movable': typeof cell === 'number' && cell !== 0 && isMovable(cellIndex),
+    // 'movable': typeof cell === 'number' && cell !== 0 && isMovable(cellIndex),
     'selected': selectedCar.value === cell,
     'loading': isLoading.value
   }
@@ -314,11 +296,11 @@ const handleCellClick = async (cellIndex, cellValue) => {
   // 실제 그리드 위치 계산
   const actualGridIndex = getActualGridIndex(cellIndex)
   if (actualGridIndex === null) return
-  
+
   const row = Math.floor(actualGridIndex / 3)
   const col = actualGridIndex % 3
   const cellPos = { row, col }
-  
+
   selectedCar.value = cellValue
 
   if (isMovable(cellIndex)) {
@@ -327,19 +309,6 @@ const handleCellClick = async (cellIndex, cellValue) => {
     await rearrangeCars(cellValue)
   }
 }
-// const handleCellClick = async (cellIndex, cellValue) => {
-//   if (cellValue === 'ENTRY' || cellValue === 'EXIT' || cellValue === 'BLANK') return
-//   if (cellValue === 0 || isLoading.value) return
-
-//   const cellPos = indexToPosition(cellIndex)
-//   selectedCar.value = cellValue
-
-//   if (isMovable(cellIndex)) {
-//     await moveCarToExit(cellValue, cellPos)
-//   } else {
-//     await rearrangeCars(cellValue)
-//   }
-// }
 
 const resetParking = () => {
   const nums = Array.from({ length: 9 }, (_, i) => i)
@@ -364,6 +333,13 @@ const resetParking = () => {
   updateHeuristicValues()
   logStore.clearPlan()
 }
+
+const props = defineProps({
+  currentGrid: Array,
+  // ...
+})
+
+const emit = defineEmits(['reset-parking'])
 
 const stepByStep = async () => {
   if (currentPathStep.value >= pathSteps.value.length - 1) return
@@ -442,6 +418,11 @@ watch(currentPathStep, (v) => { if (v >= -1) logStore.setCurrentStep(v) })
 onMounted(() => {
   resetParking()
 })
+
+// 외부에서 호출 가능한 메서드 노출
+defineExpose({
+  resetParking,
+})
 </script>
 
 
@@ -458,15 +439,6 @@ onMounted(() => {
 .main { display: flex; flex-direction: column; gap: 14px; }
 
 .parking-container { background: #fff; border: 1px solid #e9ecef; border-radius: 12px; padding: 14px; }
-/* .parking-container {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-} */
 
 /* ===== 카드 기본 스타일 ===== */
 .card { background: #fff; border: 1px solid #e9ecef; border-radius: 12px; padding: 14px; }
@@ -595,18 +567,11 @@ onMounted(() => {
   flex-wrap: wrap;
 }
 
-.dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  display: inline-block;
-  margin-right: 6px;
-}
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:2px; }
 
 .dot.red { background: #fa5252; }
 .dot.green { background: #38d9a9; }
-.dot.exit-dot { background: #FF416C; }
-.dot.orange { background: #FF6B35; }
+/* .dot.exit-dot { background: #FF416C; } */
 
 .legend-current {
   margin-left: 8px;
@@ -627,73 +592,19 @@ onMounted(() => {
   margin: 8px auto 0;
 }
 
-.cell.entry, .cell.exit {
-  background: #38d9a9;
+.cell.entry {
+  background: #97a09d;
   color: #fff;
 }
 
+.cell.exit {
+  background: #97a09d;
+  color: #fff;
+}
 .cell.blank {
   background: transparent;
   border-color: transparent;
   pointer-events: none;
-}
-
-/* 기존 parking-layout 관련 CSS 제거 */
-/* .parking-layout {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  grid-template-rows: auto auto auto;
-  gap: 12px 16px;
-  margin: 16px 0;
-  align-items: center;
-}
-
-.entry-section {
-  grid-column: 1;
-  grid-row: 1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: 8px;
-}
-
-.exit-section {
-  grid-column: 1;
-  grid-row: 3;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: 8px;
-}
-
-.entry-label, .exit-label {
-  font-weight: bold;
-  font-size: 14px;
-  color: #495057;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-  border: 1px solid #2196F3;
-  white-space: nowrap;
-}
-
-.entry-label {
-  color: #1976D2;
-}
-
-.exit-label {
-  color: #d32f2f;
-  background: linear-gradient(135deg, #ffebee, #ffcdd2);
-  border-color: #f44336;
-}
-
-.parking-grid {
-  grid-column: 2;
-  grid-row: 1 / 4;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);  
-  gap: 12px;
-  max-width: 500px;
 }
 
 /* Responsive: stack entry/exit and grid on narrow screens */
@@ -742,16 +653,6 @@ onMounted(() => {
 .cell.occupied {
   background: #fa5252;
   color: #fff;
-}
-
-.cell.exit-cell {
-  background: #FF416C;
-  color: #fff;
-}
-
-.cell.movable {
-  background: #40c057 !important;
-  animation: pulse 1s infinite;
 }
 
 .cell.car-to-exit {
