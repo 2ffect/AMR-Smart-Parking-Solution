@@ -1,3 +1,4 @@
+<!-- SimulatorAsideSubsection.vue -->
 <template>
   <aside class="aside">
     <div class="card">

@@ -1,3 +1,4 @@
+<!-- SimulatorMainSubsection.vue -->
 <template>
   <!-- 주차장 섹션 -->
   <div class="card">
@@ -60,6 +61,8 @@ const exitedCars = ref([])
 const showHeuristic = ref(false)
 const heuristicValues = ref({})
 const logStore = useLogStore()
+
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 
 // 유틸리티 함수들
 const flattenGrid = (grid) => grid.flat()
@@ -177,7 +180,7 @@ const getActualGridIndex = (cellIndex) => {
 // API 호출 함수들
 const moveCarToExit = async (carNumber, fromPosition) => {
   try {
-    const response = await fetch(`/simulation/move_to_exit`, {
+    const response = await fetch(`${API_BASE_URL}/simulation/move_to_exit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -230,7 +233,7 @@ const animateCarToExit = async (carNumber, fromPos, toPos) => {
 const rearrangeCars = async (targetCar) => {
   try {
     isLoading.value = true
-    const response = await fetch(`/simulation/rearrange_for_exit`, {
+    const response = await fetch(`${API_BASE_URL}/simulation/rearrange_for_exit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
