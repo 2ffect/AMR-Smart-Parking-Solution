@@ -163,7 +163,7 @@ def on_robot_plan(data):
             _last_plan_hash = ph
 
         _sio.emit("plan_created", payload)
-        print(f"[ros_plan_publisher] robot_plan 변환 완료 → plan_created 재전송 ({len(std['steps'])} 단계) | 모드={data.get('mode')}")
+        print(f"[ros_plan_publisher] robot_plan 변환 완료 → plan_created 재전송 ({len(std['steps'])} 단계) | 모드 = {data.get('mode')}")
     except Exception as e:
         print(f"[ros_plan_publisher] 변환/전송 중 오류: {e}")
 

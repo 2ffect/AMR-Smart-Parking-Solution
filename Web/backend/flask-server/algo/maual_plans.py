@@ -19,6 +19,18 @@ MANUAL_ENTRY_PLANS = {
         "target_spot": "B2",
         "path_codes": ["ENTRY", "A1", "A2", "B2"],
     },
+    "entry_b1": {
+        "target_spot": "B1",
+        "path_codes": ["ENTRY", "A1", "B1"],
+    },
+    "entry_b3": {
+        "target_spot": "B3",
+        "path_codes": ["ENTRY", "A1", "A2", "A3", "B3"],
+    },
+    "entry_c2": {
+        "target_spot": "C2",
+        "path_codes": ["ENTRY", "A1", "A2", "B2", "C2"],
+    },
 }
 
 MANUAL_EXIT_PLANS = {
@@ -27,6 +39,23 @@ MANUAL_EXIT_PLANS = {
         "approach_codes": ["C3", "C2", "B2"],
         "exit_codes": ["B2", "C2", "C1", "EXIT"],
         "return_to_entry_codes": ["EXIT", "C1", "C2", "B2", "A2", "A1", "ENTRY"],
+    },
+}
+
+MANUAL_MOVE_PLANS = {
+    "move_c2_to_c3": {
+        "from_code": "C2",
+        "to_code":   "C3",
+        "approach_codes": ["B2", "C2"],
+        "move_codes":     ["C2", "C3"],
+        "return_codes":   ["C3"],
+    },
+    "move_c3_to_c2": {
+        "from_code": "C3",
+        "to_code":   "C2",
+        "approach_codes": ["C3"],
+        "move_codes":     ["C3", "C2"],
+        "return_codes":   ["C2", "B2", "A2", "A1", "ENTRY"],
     },
 }
 
@@ -43,17 +72,4 @@ MANUAL_EXIT_PLANS["exit_b2_with_reloc_c2_to_c3"] = {
     "approach_codes": ["B2"],
     "exit_codes": ["B2", "C2", "C1", "EXIT"],
     "return_to_entry_codes": ["EXIT", "C1", "C2", "B2", "A2", "A1", "ENTRY"],
-}
-
-MANUAL_MOVE_PATHS = {
-    ("C2", "C3"): {
-        "approach_codes": ["B2", "C2"],
-        "move_codes": ["C2", "C3"],
-        "return_codes": ["C3"],
-    },
-    ("C3", "C2"): {
-        "approach_codes": ["C3"],
-        "move_codes": ["C3", "C2"],
-        "return_codes": ["C2"],
-    },
 }

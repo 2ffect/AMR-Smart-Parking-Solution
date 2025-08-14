@@ -1,26 +1,30 @@
-# test_post.py  (detect + robot move 연동 버전)
-import os, time, json, requests, sys
+# test_code.py  (부드러운 프레임 이동: 1칸 3초, N FPS로 보간)
+import os, time, json, sys, math, requests
+from typing import Dict, List, Tuple
 
 # ===== 설정 =====
 BASE_URL   = os.getenv("BASE_URL", "http://i13a207.p.ssafy.io:8000")
-DELAY_MS   = int(os.getenv("DELAY_MS", "1000"))     # 웨이포인트 간 지연(ms)
 TIMEOUT_S  = float(os.getenv("TIMEOUT_S", "5"))
-COMMIT     = os.getenv("COMMIT", "1") == "1"       # 각 지점 진입 시 /robot/mark-spot 호출 여부
+
+# 입차 요청용
 CAR_NUMBER = os.getenv("CAR_NUMBER", "123가4567")
 PLAN_KEY   = os.getenv("PLAN_KEY",  "entry_line1")
 
-# manual_plans.py의 해당 plan_key의 path_codes와 동일하게 맞춰주세요
-# 예: entry_line1: ["ENTRY","A1","A2","B2"]
-# B2
-ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1", "A2", "B2"]')
-# B1
-# ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1","B1"]')
-# B3
-# ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1", "A2", "A3", "B3"]')
-# C2
-# ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1", "A2", "B2", "C2"]')
+# 경로 정의 (manual_plans.py 의 path_codes와 동일)
+# 기본: entry_line1 → ["ENTRY","A1","A2","B2"]
+ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1","A2","B2"]')
 
-# ===== 엔드포인트 =====
+# 부드러움/속도 제어
+# 1칸(웨이포인트→다음 웨이포인트) 이동에 걸리는 시간(초)
+PER_HOP_SEC = float(os.getenv("PER_HOP_SEC", "3.0"))     # 기본 3초/칸
+FPS         = float(os.getenv("FPS", "15"))              # 초당 프레임(좌표전송) 수: 15Hz 권장
+SLEEP_FAIL  = float(os.getenv("SLEEP_FAIL", "0.15"))     # 실패시 잠깐 대기 후 재시도
+
+# 커밋 정책
+# 구간 끝(정확히 웨이포인트 위치)에서만 커밋 → 중간 프레임에선 커밋 안 함
+COMMIT_AT_WAYPOINT = os.getenv("COMMIT_AT_WAYPOINT", "1") == "1"
+
+# 엔드포인트
 DETECT_URL = f"{BASE_URL}/parking/detect"
 MAP_URL    = f"{BASE_URL}/robot/map"
 POS_URL    = f"{BASE_URL}/robot/position"
@@ -28,8 +32,7 @@ MARK_URL   = f"{BASE_URL}/robot/mark-spot"
 
 session = requests.Session()
 
-def parse_route(raw: str):
-    # JSON 배열 우선, 실패하면 CSV
+def parse_route(raw: str) -> List[str]:
     try:
         arr = json.loads(raw)
         if isinstance(arr, list) and all(isinstance(x, str) for x in arr):
@@ -38,88 +41,121 @@ def parse_route(raw: str):
         pass
     return [s.strip() for s in raw.split(",") if s.strip()]
 
-def fetch_map():
+def fetch_map() -> Dict[str, Tuple[int,int]]:
+    """{"A1":[x,y], ...} → {"A1":(x,y)}"""
     try:
         r = session.get(MAP_URL, timeout=TIMEOUT_S)
         r.raise_for_status()
-        data = r.json()  # {"A1":[x,y], ...}
+        data = r.json()
         return {code: (int(xy[0]), int(xy[1])) for code, xy in data.items()}
     except Exception as e:
         print(f"[ERR] /robot/map 실패: {e}", file=sys.stderr)
         return {}
 
-def post_pos(code, x, y):
-    payload = {"x": x, "y": y}
+def post_pos(code_hint: str, x: float, y: float) -> bool:
+    payload = {"x": float(x), "y": float(y)}
     try:
         res = session.post(POS_URL, json=payload, timeout=TIMEOUT_S)
-        try:
-            body = res.json()
-        except Exception:
-            body = {"raw": res.text}
-        print(f"[POS ] {code:<6} -> ({x},{y})  {res.status_code} {json.dumps(body, ensure_ascii=False)}")
-        return res.status_code
+        # 출력 최소화(필요하면 주석 해제)
+        # print(f"[POS ] {code_hint:<6} -> ({x:.2f},{y:.2f}) {res.status_code}")
+        return (200 <= res.status_code < 300)
     except Exception as e:
-        print(f"[ERR] position 실패 {code}: {e}", file=sys.stderr)
-        return None
+        print(f"[ERR] position 실패 {code_hint}: {e}", file=sys.stderr)
+        return False
 
-def mark_spot(code):
+def mark_spot(code: str) -> bool:
     try:
         res = session.post(MARK_URL, json={"spot_code": code}, timeout=TIMEOUT_S)
-        try:
-            body = res.json()
-        except Exception:
-            body = {"raw": res.text}
-        print(f"[COMMIT] {code:<6} -> {res.status_code} {json.dumps(body, ensure_ascii=False)}")
-        return res.status_code
+        print(f"[COMMIT] {code:<6} -> {res.status_code} {res.text[:100]}")
+        return (200 <= res.status_code < 300)
     except Exception as e:
         print(f"[ERR] mark-spot 실패 {code}: {e}", file=sys.stderr)
-        return None
+        return False
 
-def run_route(route, spot_map):
+def linear_interp(a: float, b: float, t: float) -> float:
+    return a + (b - a) * t
+
+def move_smooth_segment(code_from: str, code_to: str, xy_from: Tuple[int,int], xy_to: Tuple[int,int]) -> None:
+    """
+    code_from → code_to 구간을 PER_HOP_SEC 동안 FPS Hz로 보간하여 /robot/position 전송.
+    구간 끝에서만 mark-spot(commit) 실행(옵션).
+    """
+    x0, y0 = float(xy_from[0]), float(xy_from[1])
+    x1, y1 = float(xy_to[0]), float(xy_to[1])
+
+    # 프레임 수 & 간격
+    frames = max(1, int(PER_HOP_SEC * FPS))
+    dt = PER_HOP_SEC / frames
+
+    for i in range(1, frames + 1):
+        t = i / frames
+        x = linear_interp(x0, x1, t)
+        y = linear_interp(y0, y1, t)
+        ok = post_pos(code_to, x, y)
+        if not ok:
+            time.sleep(SLEEP_FAIL)
+            post_pos(code_to, x, y)
+        time.sleep(dt)
+
+    # 마지막은 꼭 "정확히" 격자 좌표로 한 번 더 찍어줌(라운딩 오차 방지)
+    end_ok = post_pos(code_to, x1, y1)
+    if not end_ok:
+        time.sleep(SLEEP_FAIL)
+        post_pos(code_to, x1, y1)
+
+    if COMMIT_AT_WAYPOINT:
+        mark_spot(code_to)
+
+def run_route_smooth(route: List[str], spot_map: Dict[str, Tuple[int,int]]) -> None:
     # 좌표 없는 코드 스킵 알림
     missing = [c for c in route if c not in spot_map]
     if missing:
         print(f"[WARN] DB 좌표 없는 코드 스킵: {missing}", file=sys.stderr)
 
-    for code in route:
-        if code not in spot_map:
+    # 시작점이 있으면 시작점 위치 먼저 한 번 보고(옵션)
+    if route and route[0] in spot_map:
+        x0, y0 = spot_map[route[0]]
+        post_pos(route[0], x0, y0)
+        if COMMIT_AT_WAYPOINT:
+            mark_spot(route[0])
+
+    # 인접 웨이포인트별로 부드럽게 이동
+    for i in range(len(route) - 1):
+        a, b = route[i], route[i + 1]
+        if a not in spot_map or b not in spot_map:
+            print(f"[SKIP] 좌표 없음: {a}→{b}")
             continue
-        x, y = spot_map[code]
-        post_pos(code, x, y)
-        if COMMIT:
-            mark_spot(code)
-        time.sleep(DELAY_MS / 1000.0)
+        print(f"[MOVE] {a} → {b}  (≈{PER_HOP_SEC:.1f}s, {int(FPS)} FPS)")
+        move_smooth_segment(a, b, spot_map[a], spot_map[b])
 
 def main():
-    print(f"[TEST] BASE={BASE_URL} CAR={CAR_NUMBER} PLAN={PLAN_KEY} COMMIT={int(COMMIT)}")
+    print(f"[TEST] BASE={BASE_URL} CAR={CAR_NUMBER} PLAN={PLAN_KEY} "
+          f"PER_HOP_SEC={PER_HOP_SEC}s FPS={int(FPS)} COMMIT_AT_WAYPOINT={int(COMMIT_AT_WAYPOINT)}")
     route = parse_route(ROUTE_RAW)
-
-    # 1) 입차 요청 (detect)
-    payload = {"car_number": CAR_NUMBER, "plan_key": PLAN_KEY}
-    print(f"[DETECT] POST {DETECT_URL} {payload}")
-    res = session.post(DETECT_URL, json=payload, timeout=TIMEOUT_S)
-    try:
-        print(f"[DETECT] {res.status_code} {res.json()}")
-    except Exception:
-        print(f"[DETECT] {res.status_code} {res.text}")
-
-    if res.status_code >= 400:
-        print("[ABORT] detect 실패로 주행을 중단합니다.", file=sys.stderr)
+    if not route:
+        print("[ABORT] ROUTE가 비어 있습니다. env ROUTE를 확인하세요.", file=sys.stderr)
         return
 
-    # 2) 지도 좌표 로드
+    # 1) 입차 detect (입차 시나리오일 때)
+    payload = {"car_number": CAR_NUMBER, "plan_key": PLAN_KEY}
+    try:
+        print(f"[DETECT] POST {DETECT_URL} {payload}")
+        res = session.post(DETECT_URL, json=payload, timeout=TIMEOUT_S)
+        print(f"[DETECT] {res.status_code} {res.text[:160]}")
+        if res.status_code >= 400:
+            print("[WARN] detect 실패(이미 등록/진행중일 수 있음). 계속 주행만 수행합니다.", file=sys.stderr)
+    except Exception as e:
+        print(f"[WARN] detect 요청 실패: {e}. 계속 주행만 수행합니다.", file=sys.stderr)
+
+    # 2) 맵 로드
     spot_map = fetch_map()
     if not spot_map:
         print("[ABORT] /robot/map 실패로 주행을 중단합니다.", file=sys.stderr)
         return
 
-    if not route:
-        print("[ABORT] ROUTE가 비어 있습니다. env ROUTE를 확인하세요.", file=sys.stderr)
-        return
-
-    # 3) 로봇 주행(좌표 전송 + 선택적 DB 커밋)
+    # 3) 부드러운 주행
     print("[RUN ] route ->", route)
-    run_route(route, spot_map)
+    run_route_smooth(route, spot_map)
     print("[DONE] 테스트 완료")
 
 if __name__ == "__main__":
