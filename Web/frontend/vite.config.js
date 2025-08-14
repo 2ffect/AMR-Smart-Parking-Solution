@@ -16,4 +16,12 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  server: {
+    proxy: {
+      '/simulation': {
+        target: 'http://i13a207.p.ssafy.io:8000',
+        changeOrigin: true,
+      },
+    },
+  },
 })
