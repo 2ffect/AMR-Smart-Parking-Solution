@@ -12,7 +12,7 @@ def main():
     # http = HTTP()
     db = DB()
 
-    capture_dist = 0.30
+    capture_dist = 0.28
     scanning = False
 
     while True:
