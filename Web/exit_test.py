@@ -105,30 +105,30 @@ def main():
     if not spotmap:
         print("[ABORT] 맵 없음", file=sys.stderr); return
 
-    # 2) 시나리오 실행
-    if USE_PREMOVE:
-        pm_app  = parse_list(PM_APP_RAW)
-        pm_move = parse_list(PM_MOVE_RAW)
-        pm_ret  = parse_list(PM_RET_RAW)
-        print("[PRE ] approach:", pm_app)
-        run_path(pm_app, spotmap)     # 접근 → PICK 트리거(서버가 from_spot에서 픽업 처리)
-        print("[PRE ] move    :", pm_move)
-        run_path(pm_move, spotmap)    # 이동 → DROP 트리거
-        print("[PRE ] return  :", pm_ret)
-        run_path(pm_ret, spotmap)     # 복귀
+    # # 2) 시나리오 실행
+    # if USE_PREMOVE:
+    #     pm_app  = parse_list(PM_APP_RAW)
+    #     pm_move = parse_list(PM_MOVE_RAW)
+    #     pm_ret  = parse_list(PM_RET_RAW)
+    #     print("[PRE ] approach:", pm_app)
+    #     run_path(pm_app, spotmap)     # 접근 → PICK 트리거(서버가 from_spot에서 픽업 처리)
+    #     print("[PRE ] move    :", pm_move)
+    #     run_path(pm_move, spotmap)    # 이동 → DROP 트리거
+    #     print("[PRE ] return  :", pm_ret)
+    #     run_path(pm_ret, spotmap)     # 복귀
 
-    approach = parse_list(APPROACH_RAW)
-    exit_p   = parse_list(EXIT_RAW)
-    ret_p    = parse_list(RETURN_RAW)
+    # approach = parse_list(APPROACH_RAW)
+    # exit_p   = parse_list(EXIT_RAW)
+    # ret_p    = parse_list(RETURN_RAW)
 
-    print("[EXIT] approach:", approach)
-    run_path(approach, spotmap)       # 접근 → from_spot 도달 시 서버가 PICK 처리
-    print("[EXIT] exit    :", exit_p)
-    run_path(exit_p, spotmap)         # EXIT 도달 시 서버가 DROP 처리(차량 삭제)
-    print("[EXIT] return  :", ret_p)
-    run_path(ret_p, spotmap)          # ENTRY 복귀
+    # print("[EXIT] approach:", approach)
+    # run_path(approach, spotmap)       # 접근 → from_spot 도달 시 서버가 PICK 처리
+    # print("[EXIT] exit    :", exit_p)
+    # run_path(exit_p, spotmap)         # EXIT 도달 시 서버가 DROP 처리(차량 삭제)
+    # print("[EXIT] return  :", ret_p)
+    # run_path(ret_p, spotmap)          # ENTRY 복귀
 
-    print("[DONE] 출차 시나리오 완료")
+    # print("[DONE] 출차 시나리오 완료")
 
 if __name__ == "__main__":
     main()

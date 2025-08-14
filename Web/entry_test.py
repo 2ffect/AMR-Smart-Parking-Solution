@@ -157,10 +157,10 @@ def main():
         print("[ABORT] /robot/map 실패로 주행을 중단합니다.", file=sys.stderr)
         return
 
-    # 3) 부드러운 주행
-    print("[RUN ] route ->", route)
-    run_route_smooth(route, spot_map)
-    print("[DONE]입차 시나리오 완료")
+    # # 3) 부드러운 주행
+    # print("[RUN ] route ->", route)
+    # run_route_smooth(route, spot_map)
+    # print("[DONE]입차 시나리오 완료")
 
 if __name__ == "__main__":
     main()
