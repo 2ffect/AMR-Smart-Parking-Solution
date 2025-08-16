@@ -37,6 +37,7 @@
         </li>
       </ul>
     </div>
+
     <div class="Clock">
       <ClockBox />
     </div>
@@ -58,19 +59,29 @@ const occupancyRate = computed(() =>
 </script>
 
 <style scoped>
-/* 색상 정의 (MainSubsection와 동일 팔레트) */
-:root {
-  --green:#38d9a9;   /* 빈자리/가능 */
-  --red:#fa5252;     /* 점유/현재 */
-  --gray:#ced4da;    /* 타인 점유(비활성) */
-  --ink:#212529;
+/* 영역 레이아웃 */
+.aside {
+  top: 24px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* 사이드 영역 고정 */
-.aside { top: 24px; align-self: start; display: flex; flex-direction: column; gap: 14px; }
-
-.card { background:#fff; border:1px solid #e9ecef; border-radius:12px; padding:16px; }
-.card-title { font-weight: 700; margin-bottom: 12px; font-size: 15px; }
+/* 카드 통일 스타일 */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.card-title {
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: var(--text);
+}
 
 /* ===== 지표 카드 ===== */
 .stats {
@@ -80,26 +91,32 @@ const occupancyRate = computed(() =>
 }
 .stat {
   display:flex; align-items:center; justify-content:space-between;
-  border-radius:12px; padding:12px 14px;
-  background:#f8f9fa; border:1px solid #f1f3f5;
-  min-height: 36px;   /* ✅ 조금 더 크게 */
+  border-radius: 12px; padding:12px 14px;
+  background: var(--surface-2); border:1px solid var(--border);
+  min-height: 40px;
+  transition: box-shadow .2s ease, transform .1s ease;
 }
-.stat .label { font-size: 13px; color:#495057; }
-.stat .value { font-size: 15px; letter-spacing: .2px; }
+.stat:hover { box-shadow: var(--shadow-xs); transform: translateY(-1px); }
+.stat .label { font-size: 13px; color: var(--muted); }
+.stat .value { font-size: 15px; letter-spacing: .2px; color: var(--text); }
 
 /* 항목별 포인트 컬러 */
 .stat--total { background: #e7f5ff; border-color:#d0ebff; }
-.stat--total .label, .stat--total .value { color:#1c7ed6; }
+.stat--total .label, .stat--total .value { color: var(--brand); }
 
 .stat--current { background:#fff5f5; border-color:#ffc9c9; }
-.stat--current .label, .stat--current .value { color:#e03131; }
+.stat--current .label, .stat--current .value { color: var(--danger); }
 
 .stat--empty { background:#ebfbee; border-color:#c3fae8; }
-.stat--empty .label, .stat--empty .value { color:#099268; }
+.stat--empty .label, .stat--empty .value { color: var(--success); }
 
 .stat--rate { background:#f8f0ff; border-color:#e5dbff; }
 .stat--rate .label, .stat--rate .value { color:#5f3dc4; }
 
 /* ===== 로그 ===== */
 .logs { list-style:none; padding:0; margin:0; display:grid; gap:6px; font-size:13px; }
+.logs li{
+  padding:8px 10px; border-radius:10px; background: var(--surface-2);
+  border:1px solid var(--border); color: var(--text);
+}
 </style>

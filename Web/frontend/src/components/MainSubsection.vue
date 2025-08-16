@@ -1,7 +1,6 @@
 <!-- src/components/MainSubsection.vue -->
 <template>
   <section class="main" :class="{ 'has-alert': showAlert }">
-    <!-- 알림 배너 -->
     <div v-if="showAlert" class="alert-box">{{ alertMessage }}</div>
 
     <div class="card">
@@ -17,7 +16,6 @@
         </div>
       </div>
 
-      <!-- 주차장 평면도 -->
       <div class="parking-grid">
         <div
           v-for="item in orderedItems"
@@ -43,7 +41,6 @@
           }"
           @click="handleCellClick(item)"
         >
-          <!-- 스팟 셀 -->
           <template v-if="item.kind==='spot'">
             <template v-if="((item.spot && item.spot.occupied && item.spot.car)
                             || (store.carryHasCar && store.movingCar && store.robotSpotCode === item.code)
@@ -63,7 +60,6 @@
             </template>
           </template>
 
-          <!-- ENTRY/EXIT 라벨 -->
           <template v-else-if="item.kind==='entry'">
             <div class="code">ENTRY</div>
             <div v-if="store.movingCar && store.robotSpotCode === 'ENTRY'" class="car moving">
@@ -80,7 +76,6 @@
       </div>
     </div>
 
-    <!-- 선택 차량 영역 -->
     <SelectedCarBox />
   </section>
 </template>
@@ -95,12 +90,9 @@ import { io } from 'socket.io-client'
 const store = useParkingStore()
 const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 
-/* 로봇 위치 즉시 반영 (최상위 스코프) */
 const applyRobotCode = (code) => {
   const c = code ?? null
-  // store 상태 업데이트
   if (typeof store.setRobotByCode === 'function') store.setRobotByCode(c)
-  // spots 리스트에도 즉시 반영 (DB/소켓이 엇갈려도 일관 표시)
   if (Array.isArray(store.spots)) {
     for (const s of store.spots) {
       if (!s) continue
@@ -117,7 +109,6 @@ const applyRobotCode = (code) => {
   }
 }
 
-/* 좌표 재생 (프런트 시뮬은 현재 비활성화 상태지만 잔존 유틸은 유지) */
 const STEP_DELAY_MS = 900
 let playId = 0
 let isPlaying = false
@@ -131,20 +122,15 @@ async function playCoords(coords) {
   async function postRobot(x, y) {
     try {
       await axios.post(`${API_BASE_URL}/robot/position`, { x, y }, {
-        withCredentials: false,
-        timeout: 5000,
+        withCredentials: false, timeout: 5000,
       })
     } catch (e) {
-      console.warn('[robot/position] 1st fail -> retry', e?.code || e?.message)
       await sleep(250)
       try {
         await axios.post(`${API_BASE_URL}/robot/position`, { x, y }, {
-          withCredentials: false,
-          timeout: 5000,
+          withCredentials: false, timeout: 5000,
         })
-      } catch (e2) {
-        console.error('[robot/position] retry fail, skip step', e2?.code || e2?.message)
-      }
+      } catch (e2) {}
     }
   }
   try {
@@ -180,8 +166,6 @@ const hideBanner = () => {
 
 /* 소켓 */
 const socket = io('http://i13a207.p.ssafy.io:8000', { transports: ['websocket'] })
-
-// robot_position은 소켓이 진실원천 → DB 재조회로 덮어쓰지 않도록 즉시 반영 + 디바운스
 let rpTimer = null
 const applyRobotCodeDebounced = (code) => {
   if (rpTimer) clearTimeout(rpTimer)
@@ -189,27 +173,16 @@ const applyRobotCodeDebounced = (code) => {
 }
 
 onMounted(async () => {
-  // robot_position을 가장 먼저 구독 (레이스 방지)
   socket.on('robot_position', async (payload) => {
-    // 소켓 페이로드(spot_code)만으로 즉시 반영. DB 재조회로 덮어쓰지 않음
     applyRobotCodeDebounced(payload?.spot_code || store.robotSpotCode || null)
-
-    // ✅ move 조건과 동일화를 위해: exit의 픽업 도달 트리거 로직 제거
-    // (exit도 시작부터 carryHasCar=true로 렌더링)
   })
-
-  // 서버 최신 상태(초기 이벤트 놓침 방지)
   socket.emit('request_update')
-
-  // 초기 데이터 패치
   await Promise.all([
     store.fetchCars(),
     store.fetchSpots(),
     store.fetchLogs(),
     store.fetchRobot?.(),
   ])
-
-  // DB(robot 플래그) 기준으로 최초 로봇 위치 보정
   const firstRobot = (store.spots || []).find(s => s?.robot || s?.robot_present)
   if (firstRobot) {
     if (typeof store.setRobotByCode === 'function') {
@@ -217,20 +190,13 @@ onMounted(async () => {
     }
   }
 
-  // 실제 로봇(또는 시나리오 스크립트)이 좌표를 지속 전송하므로 프런트 폴링은 비활성화
-  // store.startRobotPolling?.()
-
-  // ===== 기존 리스너 유지(프런트 재생 비활성화) =====
   socket.on('plan_created', (p) => {
     if (!p?.car_number) return
     if (p.mode === 'entry' && p.spot_code) {
       store.startMovingCar({ car_number: p.car_number, target: p.spot_code, mode: 'entry' })
     } else if (p.mode === 'exit') {
-      // ✅ move 조건과 동일: pickup_code 사용 안 함
       store.startMovingCar({
-        car_number: p.car_number,
-        target: p.target_code || 'EXIT',
-        mode: 'exit',
+        car_number: p.car_number, target: p.target_code || 'EXIT', mode: 'exit',
       })
       showBanner(`차량 ${p.car_number} 출차 진행중`, { sticky: true })
     } else if (p.mode === 'move') {
@@ -239,13 +205,7 @@ onMounted(async () => {
     }
   })
 
-  socket.on('robot_plan', async (plan) => {
-    // 프런트 자체 재생은 사용하지 않음 (실제 로봇/시나리오가 좌표 전송)
-    // cancelPlayback()
-    // if (plan.mode === 'entry')      await playCoords(plan.path || [])
-    // else if (plan.mode === 'exit') { await playCoords(plan.approach || []); await playCoords(plan.exit || []); await playCoords(plan.return || []) }
-    // else if (plan.mode === 'move') { await playCoords(plan.approach || []); await playCoords(plan.move || []); await playCoords(plan.return || []) }
-  })
+  socket.on('robot_plan', async (plan) => { /* 좌표재생 비활성화 */ })
 
   socket.on('entry_committed', async (p) => {
     if (store.movingCar && p?.car_number === store.movingCar.car_number) {
@@ -297,7 +257,6 @@ onMounted(async () => {
     showBanner(`차량 ${normalized.car_number} 자동 입차 감지 (${normalized.spot_code || normalized.spot || '미지정'})`, { sticky: false, timeoutMs: 10000 })
   })
 
-  // ✅ 커밋 직후 공통 재조회 트리거(state_changed)
   socket.on('state_changed', async () => {
     await store.fetchCars()
     await store.fetchSpots()
@@ -305,7 +264,6 @@ onMounted(async () => {
     await store.fetchRobot?.()
   })
 
-  // ✅ (선택) 서버가 push로 내려주는 페이로드도 바로 반영하면 더 부드러움
   socket.on('update_spots', (payload) => {
     if (payload?.spots) {
       if (typeof store.setSpots === 'function') store.setSpots(payload.spots)
@@ -328,19 +286,16 @@ onMounted(async () => {
 
 onUnmounted(() => {
   cancelPlayback()
-  // store.stopRobotPolling?.()  // 폴링 비활성화 상태
   store.fetchRobot?.()
   hideBanner()
 })
 
-/* 렌더링 배치 */
 const layoutRows = [
   ['ENTRY', 'A1', 'A2', 'A3'],
   ['BLANK', 'B1', 'B2', 'B3'],
   ['EXIT',  'C1', 'C2', 'C3'],
 ]
 
-// spots를 코드별로 맵핑 + robot_present 보정
 const spotByCode = computed(() => {
   const map = {}
   for (const s of (store.spots ?? [])) {
@@ -367,7 +322,6 @@ const handleCellClick = (item) => {
   s.occupied && s.car ? store.selectCar(s.car) : store.selectCar(null)
 }
 
-// 템플릿 보조 함수들
 const isRobotAt = (item) => {
   const s = item.spot
   return !!(s && (s.robot_present || s.robot)) || store.robotSpotCode === item.code
@@ -379,16 +333,25 @@ const robotAt = (code) => {
 </script>
 
 <style scoped>
-/* 이하 동일 (원본 유지) */
-.main { display: flex; flex-direction: column; gap: 14px; }
-.card { background: #fff; border: 1px solid #e9ecef; border-radius: 12px; padding: 14px; }
-.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.title { font-weight: 700; font-size: 15px; }
-.legend { display: flex; align-items: center; gap: 12px; color:#868e96; font-size: 12px; }
-.dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:4px; }
-.dot.red { background:#fa5252; }
-.dot.green { background:#40c057; }
+.main { display: flex; flex-direction: column; gap: 16px; }
 
+.card { 
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 12px; flex-wrap: wrap; }
+.title { font-weight: 700; font-size: 16px; color: var(--text); }
+
+/* 범례 */
+.legend { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:4px; }
+.dot.red { background: var(--danger); }
+.dot.green { background: var(--success); }
+.dot.purple { background: var(--purple); }
+.legend-current { margin-left: 8px; color: var(--text); }
+.legend-current strong { margin-left: 4px; color: var(--purple); }
+
+/* 그리드 */
 .parking-grid {
   display:grid;
   grid-template-columns: repeat(4, 1fr);
@@ -398,35 +361,44 @@ const robotAt = (code) => {
 }
 
 .cell {
-  border-radius: 12px;
-  border: 1px solid #e9ecef;
+  border-radius: 14px;
+  border: 1px solid var(--border);
   padding: 10px;
   aspect-ratio: 2.8 / 1;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  user-select: none; transition: transform .05s ease;
+  user-select: none; transition: transform .08s ease, box-shadow .2s ease;
+  box-shadow: var(--shadow-xs);
 }
-.cell:hover { transform: translateY(-1px); }
+.cell:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 
-.cell.empty { background: #38d9a9; color:#fff; }
-.cell.occupied { background: #fa5252; color:#fff; }
+.cell.empty { background: var(--success); color:#fff; }
+.cell.occupied { background: var(--danger); color:#fff; }
 
-.cell.entry, .cell.exit { background: #38d9a9; color: #fff; }
+.cell.entry, .cell.exit { background: #97a09d; color: #fff; }
 .cell.blank { background: transparent; border-color: transparent; pointer-events: none; }
 
-.code { font-weight: 700; font-size: 18px; letter-spacing: .3px; }
+.cell.robot {
+  background: var(--purple);
+  color: #fff; 
+  box-shadow: inset 0 0 0 3px rgba(142, 68, 173, 0.25);
+  animation: robotPulse 2.2s ease-in-out infinite;
+}
+
+.code { font-weight: 800; font-size: 18px; letter-spacing: .3px; }
 .car { font-weight: 700; font-size: 16px; }
 .car.moving { opacity: .95; font-weight: 800; }
-.time { font-size: 12px; opacity: .9; margin-top: 2px; }
+.time { font-size: 12px; opacity: .9; margin-top: 2px; line-height: 1.2; white-space: pre-line; }
 
+/* 알림 배너 */
 .alert-box {
   background: #e7f5ff;
-  border: 2px solid #1c7ed6; 
+  border: 2px solid var(--brand); 
   color: #1864ab;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   font-size: 15px;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(24, 100, 171, 0.25); 
+  box-shadow: var(--shadow-sm);
   text-align: center;
   animation: alertPulse 1.5s ease-in-out infinite; 
 }
@@ -434,24 +406,15 @@ const robotAt = (code) => {
 @media (max-width: 1120px) { .parking-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .parking-grid { grid-template-columns: 1fr; } }
 
-.time { font-size: 12px; opacity: .9; margin-top: 2px; line-height: 1.2; white-space: pre-line; }
-
-.dot.purple { background:#8e44ad; }
-.legend-current { margin-left: 8px; color:#495057; }
-.legend-current strong { margin-left:  4px; color:#8e44ad; }
-
-.cell.robot { background: #8e44ad; color: #fff; box-shadow: inset 0 0 0 3px rgba(142, 68, 173, 0.25); }
-
 @keyframes robotPulse {
   0% { box-shadow: inset 0 0 0 0 rgba(142, 68, 173, 0.30); }
   50% { box-shadow: inset 0 0 0 6px rgba(142, 68, 173, 0.12); }
   100% { box-shadow: inset 0 0 0 0 rgba(142, 68, 173, 0.30); }
 }
-
 @keyframes alertPulse {
-  0% { transform: scale(1); box-shadow: 0 2px 8px rgba(24, 100, 171, 0.25); }
-  50% { transform: scale(1.02); box-shadow: 0 4px 12px rgba(24, 100, 171, 0.35); }
-  100% { transform: scale(1); box-shadow: 0 2px 8px rgba(24, 100, 171, 0.25); }
+  0% { transform: scale(1); box-shadow: var(--shadow-sm); }
+  50% { transform: scale(1.02); box-shadow: var(--shadow-md); }
+  100% { transform: scale(1); box-shadow: var(--shadow-sm); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -462,8 +425,7 @@ const robotAt = (code) => {
   .alert-box {
     position: fixed;
     top: env(safe-area-inset-top, 0);
-    left: 0;
-    right: 0;
+    left: 0; right: 0;
     width: 100%;
     margin: 0;
     border-radius: 0;
@@ -472,8 +434,6 @@ const robotAt = (code) => {
     border-bottom-width: 2px;
     z-index: 9999;
   }
-  .main.has-alert {
-    padding-top: calc(56px + env(safe-area-inset-top, 0));
-  }
+  .main.has-alert { padding-top: calc(56px + env(safe-area-inset-top, 0)); }
 }
 </style>
