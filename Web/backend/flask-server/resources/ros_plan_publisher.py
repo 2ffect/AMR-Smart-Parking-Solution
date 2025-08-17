@@ -144,7 +144,7 @@ def on_plan_created(data):
         n = len(data.get("steps") or [])
     except Exception:
         n = 0
-    print(f"[ros_plan_publisher] plan_created 수신 (총 {n} 단계) → 그대로 사용")
+    print(f"[ros_plan_publisher] plan_created 수신 (총 {n} 단계) → 전송")
 
 @_sio.on("robot_plan")
 def on_robot_plan(data):
