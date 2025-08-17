@@ -67,6 +67,7 @@ const animatingCells = ref(new Set())
 const movingCar = ref(null)
 const moveDirection = ref({})
 const EXIT_CELL_INDEX = 8
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
 
 // 유틸리티 함수들
 const flattenGrid = (grid) => grid.flat()
@@ -262,11 +263,11 @@ const getActualGridIndex = (cellIndex) => {
 //     errorMessage.value = '서버 연결에 실패했습니다.'
 //   }
 // }
-
+// `${API_BASE_URL}/robot/position`
 // moveCarToExit 함수에서 Alert 타이밍 개선
 const moveCarToExit = async (carNumber, fromPosition) => {
   try {
-    const response = await fetch(`/simulation/move_to_exit`, {
+    const response = await fetch(`${API_BASE_URL}/simulation/move_to_exit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -438,7 +439,7 @@ const getGridIndexFromPosition = (pos) => {
 const rearrangeCars = async (targetCar) => {
   try {
     isLoading.value = true
-    const response = await fetch(`/simulation/rearrange_for_exit`, {
+    const response = await fetch(`${API_BASE_URL}/simulation/rearrange_for_exit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
