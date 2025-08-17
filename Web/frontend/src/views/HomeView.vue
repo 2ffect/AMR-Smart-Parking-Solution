@@ -1,4 +1,4 @@
-<!-- HomeView.vue -->
+<!-- src/views/HomeView.vue -->
 <template>
   <Frame />
 </template>
