@@ -1,3 +1,0 @@
-[console_scripts]
-imu_sensor_node = inertial_nav.inertial_nav_node:main
-

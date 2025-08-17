@@ -1,0 +1,62 @@
+[4.781s] Invoking command in '/home/jetson-a207/ros2_ws/build/my_robot_slam': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot_slam/build
+[5.782s] running develop
+[6.378s] Removing /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my-robot-slam.egg-link (link to .)
+[6.540s] Invoked command in '/home/jetson-a207/ros2_ws/build/my_robot_slam' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot_slam/build
+[6.545s] Invoking command in '/home/jetson-a207/ros2_ws/src/my_robot_slam': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_slam build --build-base /home/jetson-a207/ros2_ws/build/my_robot_slam/build install --record /home/jetson-a207/ros2_ws/build/my_robot_slam/install.log --single-version-externally-managed install_data --force
+[7.280s] running egg_info
+[7.282s] writing ../../build/my_robot_slam/my_robot_slam.egg-info/PKG-INFO
+[7.283s] writing dependency_links to ../../build/my_robot_slam/my_robot_slam.egg-info/dependency_links.txt
+[7.283s] writing entry points to ../../build/my_robot_slam/my_robot_slam.egg-info/entry_points.txt
+[7.284s] writing requirements to ../../build/my_robot_slam/my_robot_slam.egg-info/requires.txt
+[7.284s] writing top-level names to ../../build/my_robot_slam/my_robot_slam.egg-info/top_level.txt
+[7.295s] reading manifest file '../../build/my_robot_slam/my_robot_slam.egg-info/SOURCES.txt'
+[7.299s] writing manifest file '../../build/my_robot_slam/my_robot_slam.egg-info/SOURCES.txt'
+[7.299s] running build
+[7.300s] running build_py
+[7.300s] creating /home/jetson-a207/ros2_ws/build/my_robot_slam/build
+[7.300s] creating /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib
+[7.300s] creating /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+[7.300s] copying my_robot_slam/grid_based_position_reporter.py -> /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+[7.305s] copying my_robot_slam/simple_laser_filter.py -> /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+[7.305s] copying my_robot_slam/__init__.py -> /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+[7.306s] running install
+[7.306s] running install_lib
+[7.309s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+[7.310s] copying /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam/grid_based_position_reporter.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+[7.310s] copying /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam/simple_laser_filter.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+[7.311s] copying /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam/__init__.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+[7.312s] byte-compiling /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam/grid_based_position_reporter.py to grid_based_position_reporter.cpython-310.pyc
+[7.314s] byte-compiling /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam/simple_laser_filter.py to simple_laser_filter.cpython-310.pyc
+[7.316s] byte-compiling /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam/__init__.py to __init__.cpython-310.pyc
+[7.316s] running install_data
+[7.317s] copying resource/my_robot_slam -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index/packages
+[7.317s] copying package.xml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam
+[7.318s] copying launch/slam.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[7.322s] copying launch/view_map.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[7.323s] copying launch/web_reporter.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[7.324s] copying launch/slam_with_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[7.326s] copying launch/imu_rf2o_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[7.328s] copying launch/localization.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[7.330s] copying config/laser_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[7.332s] copying config/ekf.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[7.333s] copying config/imu_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[7.335s] copying config/robot_slam.lua -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[7.337s] copying maps/map_final.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.339s] copying maps/my_home.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.347s] copying maps/my_map5.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.350s] copying maps/map_final.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.353s] copying maps/sub_map.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.356s] copying maps/sub_map.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.380s] copying maps/my_home.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.383s] copying maps/new_map2.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.385s] copying maps/new_map2.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.389s] copying maps/my_map5.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.392s] copying maps/my_home2.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.399s] copying maps/my_home2.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[7.402s] running install_egg_info
+[7.416s] Copying ../../build/my_robot_slam/my_robot_slam.egg-info to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam-0.0.0-py3.10.egg-info
+[7.425s] running install_scripts
+[7.512s] Installing grid_reporter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+[7.513s] Installing simple_laser_filter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+[7.514s] writing list of installed files to '/home/jetson-a207/ros2_ws/build/my_robot_slam/install.log'
+[7.672s] Invoked command in '/home/jetson-a207/ros2_ws/src/my_robot_slam' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_slam build --build-base /home/jetson-a207/ros2_ws/build/my_robot_slam/build install --record /home/jetson-a207/ros2_ws/build/my_robot_slam/install.log --single-version-externally-managed install_data --force

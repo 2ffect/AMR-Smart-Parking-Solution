@@ -1,0 +1,3 @@
+[ 66%] Built target linux_i2c_communicator
+[ 66%] Built target mpu9250sensor
+[100%] Built target mpu9250driver

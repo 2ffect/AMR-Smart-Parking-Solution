@@ -1,0 +1,27 @@
+[0.107s] Invoking command in '/home/jetson-a207/ros2_ws/build/mpu9250driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_tasks:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/mpu9250driver -- -j6 -l6
+[2.566s] [ 66%] Built target mpu9250sensor
+[2.569s] [ 66%] Built target linux_i2c_communicator
+[2.569s] [100%] Built target mpu9250driver
+[2.576s] Invoked command in '/home/jetson-a207/ros2_ws/build/mpu9250driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_tasks:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/mpu9250driver -- -j6 -l6
+[2.607s] Invoking command in '/home/jetson-a207/ros2_ws/build/mpu9250driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_tasks:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/mpu9250driver
+[2.635s] -- Install configuration: ""
+[2.638s] -- Execute custom install script
+[2.638s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/lib/mpu9250driver/mpu9250driver
+[2.638s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver//launch/mpu9250driver_launch.py
+[2.640s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver//params/mpu9250.yaml
+[2.641s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/ament_index/resource_index/package_run_dependencies/mpu9250driver
+[2.641s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/ament_index/resource_index/parent_prefix_path/mpu9250driver
+[2.644s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/environment/ament_prefix_path.sh
+[2.645s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/environment/ament_prefix_path.dsv
+[2.645s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/environment/path.sh
+[2.648s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/environment/path.dsv
+[2.649s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/local_setup.bash
+[2.650s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/local_setup.sh
+[2.650s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/local_setup.zsh
+[2.651s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/local_setup.dsv
+[2.651s] -- Symlinking: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.dsv
+[2.692s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/ament_index/resource_index/packages/mpu9250driver
+[2.693s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/cmake/mpu9250driverConfig.cmake
+[2.693s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/cmake/mpu9250driverConfig-version.cmake
+[2.695s] -- Up-to-date symlink: /home/jetson-a207/ros2_ws/install/mpu9250driver/share/mpu9250driver/package.xml
+[2.711s] Invoked command in '/home/jetson-a207/ros2_ws/build/mpu9250driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_tasks:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/mpu9250driver

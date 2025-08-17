@@ -1,3 +1,4 @@
 [console_scripts]
+grid_reporter = my_robot_slam.grid_based_position_reporter:main
 simple_laser_filter = my_robot_slam.simple_laser_filter:main
 

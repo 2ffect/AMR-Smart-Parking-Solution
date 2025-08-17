@@ -1,0 +1,18 @@
+[4.050s] Invoking command in '/home/jetson-a207/ros2_ws/build/my_robot_slam': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot_slam/build --no-deps symlink_data
+[4.924s] running develop
+[5.511s] running egg_info
+[5.512s] writing my_robot_slam.egg-info/PKG-INFO
+[5.513s] writing dependency_links to my_robot_slam.egg-info/dependency_links.txt
+[5.514s] writing entry points to my_robot_slam.egg-info/entry_points.txt
+[5.514s] writing requirements to my_robot_slam.egg-info/requires.txt
+[5.515s] writing top-level names to my_robot_slam.egg-info/top_level.txt
+[5.522s] reading manifest file 'my_robot_slam.egg-info/SOURCES.txt'
+[5.527s] writing manifest file 'my_robot_slam.egg-info/SOURCES.txt'
+[5.531s] running build_ext
+[5.532s] Creating /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my-robot-slam.egg-link (link to .)
+[5.535s] Installing grid_reporter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+[5.536s] Installing simple_laser_filter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+[5.536s] 
+[5.537s] Installed /home/jetson-a207/ros2_ws/build/my_robot_slam
+[5.538s] running symlink_data
+[5.716s] Invoked command in '/home/jetson-a207/ros2_ws/build/my_robot_slam' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot_slam/build --no-deps symlink_data

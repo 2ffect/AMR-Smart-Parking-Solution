@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    use_mag: false
+    gain: 0.1
+    zeta: 0.0
+
+    publish_tf: false
+    publish_debug_topic: false
+
+    world_frame: "enu"

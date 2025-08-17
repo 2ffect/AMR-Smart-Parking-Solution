@@ -1,0 +1,37 @@
+running develop
+Removing /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot-tasks.egg-link (link to .)
+running egg_info
+writing ../../build/robot_tasks/robot_tasks.egg-info/PKG-INFO
+writing dependency_links to ../../build/robot_tasks/robot_tasks.egg-info/dependency_links.txt
+writing entry points to ../../build/robot_tasks/robot_tasks.egg-info/entry_points.txt
+writing requirements to ../../build/robot_tasks/robot_tasks.egg-info/requires.txt
+writing top-level names to ../../build/robot_tasks/robot_tasks.egg-info/top_level.txt
+reading manifest file '../../build/robot_tasks/robot_tasks.egg-info/SOURCES.txt'
+writing manifest file '../../build/robot_tasks/robot_tasks.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/jetson-a207/ros2_ws/build/robot_tasks/build
+creating /home/jetson-a207/ros2_ws/build/robot_tasks/build/lib
+creating /home/jetson-a207/ros2_ws/build/robot_tasks/build/lib/robot_tasks
+copying robot_tasks/task_coordinator_2.py -> /home/jetson-a207/ros2_ws/build/robot_tasks/build/lib/robot_tasks
+copying robot_tasks/task_coordinator.py -> /home/jetson-a207/ros2_ws/build/robot_tasks/build/lib/robot_tasks
+copying robot_tasks/__init__.py -> /home/jetson-a207/ros2_ws/build/robot_tasks/build/lib/robot_tasks
+running install
+running install_lib
+creating /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot_tasks
+copying /home/jetson-a207/ros2_ws/build/robot_tasks/build/lib/robot_tasks/task_coordinator_2.py -> /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot_tasks
+copying /home/jetson-a207/ros2_ws/build/robot_tasks/build/lib/robot_tasks/task_coordinator.py -> /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot_tasks
+copying /home/jetson-a207/ros2_ws/build/robot_tasks/build/lib/robot_tasks/__init__.py -> /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot_tasks
+byte-compiling /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot_tasks/task_coordinator_2.py to task_coordinator_2.cpython-310.pyc
+byte-compiling /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot_tasks/task_coordinator.py to task_coordinator.cpython-310.pyc
+byte-compiling /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot_tasks/__init__.py to __init__.cpython-310.pyc
+running install_data
+copying resource/robot_tasks -> /home/jetson-a207/ros2_ws/install/robot_tasks/share/ament_index/resource_index/packages
+copying package.xml -> /home/jetson-a207/ros2_ws/install/robot_tasks/share/robot_tasks
+copying launch/task_coordinator.launch.py -> /home/jetson-a207/ros2_ws/install/robot_tasks/share/robot_tasks/launch
+copying config/grid_points.yaml -> /home/jetson-a207/ros2_ws/install/robot_tasks/share/robot_tasks/config
+running install_egg_info
+Copying ../../build/robot_tasks/robot_tasks.egg-info to /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot_tasks-0.0.1-py3.10.egg-info
+running install_scripts
+Installing task_coordinator script to /home/jetson-a207/ros2_ws/install/robot_tasks/lib/robot_tasks
+writing list of installed files to '/home/jetson-a207/ros2_ws/build/robot_tasks/install.log'

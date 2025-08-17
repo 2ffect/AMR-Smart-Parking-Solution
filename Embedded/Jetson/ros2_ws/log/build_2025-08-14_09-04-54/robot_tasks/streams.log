@@ -1,0 +1,20 @@
+[3.631s] Invoking command in '/home/jetson-a207/ros2_ws/build/robot_tasks': PYTHONPATH=/home/jetson-a207/ros2_ws/build/robot_tasks/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/robot_tasks/build --no-deps symlink_data
+[4.443s] running develop
+[5.041s] running egg_info
+[5.042s] writing robot_tasks.egg-info/PKG-INFO
+[5.044s] writing dependency_links to robot_tasks.egg-info/dependency_links.txt
+[5.044s] writing entry points to robot_tasks.egg-info/entry_points.txt
+[5.044s] writing requirements to robot_tasks.egg-info/requires.txt
+[5.044s] writing top-level names to robot_tasks.egg-info/top_level.txt
+[5.052s] reading manifest file 'robot_tasks.egg-info/SOURCES.txt'
+[5.053s] writing manifest file 'robot_tasks.egg-info/SOURCES.txt'
+[5.059s] running build_ext
+[5.059s] Creating /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot-tasks.egg-link (link to .)
+[5.062s] Installing task_coordinator script to /home/jetson-a207/ros2_ws/install/robot_tasks/lib/robot_tasks
+[5.064s] 
+[5.064s] Installed /home/jetson-a207/ros2_ws/build/robot_tasks
+[5.064s] running symlink_data
+[5.065s] creating /home/jetson-a207/ros2_ws/install/robot_tasks/share/robot_tasks/launch
+[5.065s] creating /home/jetson-a207/ros2_ws/install/robot_tasks/share/robot_tasks/config
+[5.065s] symbolically linking /home/jetson-a207/ros2_ws/build/robot_tasks/config/grid_points.yaml -> /home/jetson-a207/ros2_ws/install/robot_tasks/share/robot_tasks/config
+[5.309s] Invoked command in '/home/jetson-a207/ros2_ws/build/robot_tasks' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/robot_tasks/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/robot_tasks/build --no-deps symlink_data

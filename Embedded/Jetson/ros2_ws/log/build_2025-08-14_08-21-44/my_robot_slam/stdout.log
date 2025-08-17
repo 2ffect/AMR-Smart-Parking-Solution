@@ -1,0 +1,49 @@
+running develop
+running egg_info
+creating my_robot_slam.egg-info
+writing my_robot_slam.egg-info/PKG-INFO
+writing dependency_links to my_robot_slam.egg-info/dependency_links.txt
+writing entry points to my_robot_slam.egg-info/entry_points.txt
+writing requirements to my_robot_slam.egg-info/requires.txt
+writing top-level names to my_robot_slam.egg-info/top_level.txt
+writing manifest file 'my_robot_slam.egg-info/SOURCES.txt'
+reading manifest file 'my_robot_slam.egg-info/SOURCES.txt'
+writing manifest file 'my_robot_slam.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my-robot-slam.egg-link (link to .)
+Installing grid_reporter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+Installing simple_laser_filter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+
+Installed /home/jetson-a207/ros2_ws/build/my_robot_slam
+running symlink_data
+creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index
+creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index
+creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index/packages
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/resource/my_robot_slam -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index/packages
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/package.xml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam
+creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/slam.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/view_map.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/web_reporter.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/slam_with_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/imu_rf2o_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/localization.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/config/laser_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/config/ekf.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/config/imu_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/config/robot_slam.lua -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/map_final.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_home.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_map5.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/map_final.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/sub_map.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/sub_map.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_home.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/new_map2.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/new_map2.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_map5.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_home2.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_home2.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/rviz
