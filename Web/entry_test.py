@@ -7,7 +7,7 @@ BASE_URL   = os.getenv("BASE_URL", "http://i13a207.p.ssafy.io:8000")
 TIMEOUT_S  = float(os.getenv("TIMEOUT_S", "5"))
 
 # 입차 요청용
-CAR_NUMBER = os.getenv("CAR_NUMBER", "123가4567")
+CAR_NUMBER = os.getenv("CAR_NUMBER", "123가 4567")
 PLAN_KEY   = os.getenv("PLAN_KEY",  "entry_line1")
 
 # 경로 정의 (manual_plans.py 의 path_codes와 동일)
