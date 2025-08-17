@@ -2,7 +2,7 @@
 
 
 <!-- no toc -->
-# <img src="./readmeimg/logo.png" alt="logo" width="100" style="vertical-align: middle;" /> <span style="font-size: 2.5rem; vertical-align: middle;">AMR 기반 스마트 주차장</span>
+# <img src="Docs/readmeimg/이공칠모빌리티 로고2.png" alt="logo" width="100" style="vertical-align: middle;" /> <span style="font-size: 2.5rem; vertical-align: middle;">AMR 기반 스마트 주차장</span>
 
 
 본 프로젝트는 무인운반 로봇을 활용해 차량을 자동으로 주차·이송함으로써 공간 활용도를 극대화하고 주차 효율과 안전성을 동시에 향상시키는 시스템입니다. <br>
@@ -58,97 +58,118 @@ AGV는 무인 운반 기능을 바탕으로 차량을 자동으로 이송·배�
 5. **사용자 만족도 향상** : 모바일 앱 연동 및 실시간 정보 제공 등으로 이용자의 편의성 및 만족도 제고
 6. **스마트시티 인프라 확장성 확보** : 자율주행차와 연계 가능하며, 향후 충전, 예약, 정산 등 서비스 확장성 확보
 
+--- 
 ## 프로젝트 기술 정보
-<!-- no toc -->
 ### 💻 Frontend
+- **Framework**: Vue 3, Vite
+- **상태 관리**: Pinia
+- **통신**: Axios, socket.io-client
+- **UI/UX**: CSS + 자체 컴포넌트 설계
+- **빌드**: `npm run build` → `/frontend/dist`
 
-<!-- no toc -->
+---
+
 ### 🖥 Backend
+- **Framework**: Flask 3.1.1
+- **실시간 처리**: Flask-SocketIO (eventlet 기반)
+- **DB ORM**: SQLAlchemy + Flask-SQLAlchemy
+- **Database**: MySQL 8.0.43
+- **주요 모듈**:
+  - `resources/parking.py`: 차량 입·출차, 이동 API
+  - `resources/ros_plan_publisher.py`: 로봇 플랜 브리지
+  - `resources/simulation.py`: 퍼즐 시뮬레이션 API
+  - `algo/manual_plans.py`: 입·출차 플랜
+  - `algo/planner.py`: 입차/출차 알고리즘 모듈
+- **실행**:  
+  ```bash
+  gunicorn -k eventlet -w 1 -b 0.0.0.0:8000 app:app
+  ```
 
-<!-- no toc -->
 ### 🧪 기타
+- **서버**: Ubuntu 22.04 LTS on AWS EC2
+- **Reverse Proxy**: Nginx (80 정적파일, 8000 API/WebSocket 직접 연결)
+- **배포**: systemd 서비스 등록
+- **보안**: UFW 방화벽 (80, 8000 오픈)
 
-<!-- no toc -->
-### 🌐 사용된 외부 API
+---
+### 🌐 사용된 내/외부 API
+> 본 프로젝트는 외부 공공 API, OAuth 등은 사용하지 않음.  
+> **프로젝트 자체 API** 및 **소켓 이벤트**는 아래와 같음:
 
-| API 이름                | 설명                                 | 환경변수 키           |
-|-------------------------|--------------------------------------|------------------------|
-| @@@ API | @@@ 정보 제공 | `@@@_API_KEY`      |
-| @@@ API | @@@ 정보 조회 | `@@@_API_KEY`      |
-| @@@ API | @@@ 정보 제공 | `@@@_API_KEY`      |
-| @@@ API | @@@ 정보 조회 | `@@@_API_KEY`      |
+| API/이벤트       | 설명                            | 경로/이벤트명            |
+|------------------|---------------------------------|--------------------------|
+| REST API         | 차량 입차                       | `POST /parking/detect`   |
+| REST API         | 차량 출차                       | `POST /parking/exit`     |
+| REST API         | 차량 이동                       | `POST /parking/move`     |
+| REST API         | 로봇 위치 보고                  | `POST /robot/position`   |
+| REST API         | 주차 현황 조회                  | `GET /parking/api/spots` |
+| Socket.IO Event  | 플랜 생성 알림                  | `plan_created`           |
+| Socket.IO Event  | 로봇 상태 갱신                  | `robot_plan`             |
+| Socket.IO Event  | DB/차량 상태 변경 알림          | `state_changed`          |
 
-<!-- no toc -->
 ### ⚙️ 로컬 실행 방법
 
-<!-- no toc -->
 #### 🔹 Frontend 
 ```bash
+cd frontend
+npm install
+npm run dev   # http://localhost:5173
 ```
-<!-- no toc -->
+
 #### 🔹 Backend
 ```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py   # http://localhost:8000
 ```
-<!-- no toc -->
+
 ### 📁 프로젝트 구조
 <details>
 <summary>프로젝트 구조 트리</summary>
 
 <pre>
-project/
-├── back/                       
+## 📁 웹 (Backend + Frontend) 폴더 구조
+├── backend/
+│   ├── app.py
+│   ├── models.py
+│   ├── resources/
+│   │   ├── parking.py
+│   │   ├── ros_plan_publisher.py
+│   │   └── simulation.py
+│   ├── algo/
+│   │   ├── planner.py
+│   │   └── manual_plans.py
+│   ├── requirements.txt
+│   └── ...
 │
-├── front/                    
+├── frontend/
+│   ├── vite.config.js
+│   ├── package.json
+│   ├── src/
+│   │   ├── main.js
+│   │   ├── stores/
+│   │   │   └── parkingStore.js
+│   │   └── components/
+│   │       ├── MainSubsection.vue
+│   │       ├── SelectedCarBox.vue
+│   │       └── ParkingGrid.vue
+│   └── dist/ (빌드 결과물)
 │
-├── .env.example                # 환경 변수 예시 파일
-└── README.md                   # 프로젝트 설명 문서
+└── smart_parking.sql   # DB 덤프 파일 (최신본)
 </pre>
 
 </details>
 <br>
 
-## 디자인 목업 및 데이터 베이스 모델링(ERD)
-<!-- no toc -->
-### 🎨 디자인 목업
-
-<!-- no toc -->
+## 데이터 베이스 모델링(ERD)
 ### 📊 ERD
 
-<!-- no toc -->
-### API 명세서
+[이공칠모빌리티 ERD](https://dbdiagram.io/d/이공칠모빌리티-ERD-688828c6cca18e685c25fbf3)
 
-<details>
-<summary>기능1 명세서</summary>
+![A207_ERD](<Docs/readmeimg/이공칠모빌리티 ERD.png>)
 
-</details>
-
-<br>
-
-<details>
-<summary>기능2 명세서</summary>
-
-</details>
-
-<br>
-
-<details>
-<summary>기능3 명세서</summary>
-
-</details>
-
-<br>
-
-<details>
-<summary>기능4 명세서</summary>
-
-</details>
-
-<br>
-
-<details>
-<summary>기능5 명세서</summary>
-
-</details>
 
 ## AI 및 알고리즘에 대한 기술적 설명
 
@@ -185,7 +206,6 @@ project/
     - 주기적 최적화 (Defragmentation)
 
         시스템 유휴 시간(예: 심야)을 이용해 로봇이 스스로 주차장을 공간 재배치. Hot Zone에 예측보다 오래 머무는 차량을 Cold Zone으로 재배치하고, 흩어진 빈 공간들을 통합하여 다음 운영을 대비.
-
 
 
 ## 서비스 대표 기능들에 대한 설명
