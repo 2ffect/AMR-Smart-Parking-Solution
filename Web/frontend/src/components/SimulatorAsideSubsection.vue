@@ -10,10 +10,10 @@
       </div>
 
       <div class="stats">
-        <div class="stat stat--moves">
+        <!-- <div class="stat stat--moves">
           <span class="label">이동 횟수</span>
           <strong class="value">{{ moveCount }}</strong>
-        </div>
+        </div> -->
         <div class="stat stat--steps">
           <span class="label">전체 단계</span>
           <strong class="value">{{ planTotal }}</strong>
@@ -22,10 +22,10 @@
           <span class="label">현재 단계</span>
           <strong class="value">{{ planCurrentDisplay }}</strong>
         </div>
-        <div class="stat stat--exited">
+        <!-- <div class="stat stat--exited">
           <span class="label">출차 완료</span>
           <strong class="value">{{ exitedCarsCount }}대</strong>
-        </div>
+        </div> -->
       </div>
     </div>
 
