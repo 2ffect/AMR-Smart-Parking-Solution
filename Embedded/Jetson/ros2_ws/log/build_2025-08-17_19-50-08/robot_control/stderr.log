@@ -1,0 +1,5 @@
+  File "/home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot_control/ec2_bridge.py", line 72
+    self.sio.connect(self.server,
+                    ^
+SyntaxError: '(' was never closed
+

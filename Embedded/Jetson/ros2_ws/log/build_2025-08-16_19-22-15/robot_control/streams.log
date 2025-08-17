@@ -1,0 +1,39 @@
+[2.136s] Invoking command in '/home/jetson-a207/ros2_ws/build/robot_control': PYTHONPATH=/home/jetson-a207/ros2_ws/build/robot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/jetson-a207/ros2_ws/build/robot_control/build
+[3.038s] running develop
+[3.592s] Removing /home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot-control.egg-link (link to .)
+[3.715s] Invoked command in '/home/jetson-a207/ros2_ws/build/robot_control' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/robot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/jetson-a207/ros2_ws/build/robot_control/build
+[3.721s] Invoking command in '/home/jetson-a207/ros2_ws/src/robot_control': PYTHONPATH=/home/jetson-a207/ros2_ws/build/robot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_control build --build-base /home/jetson-a207/ros2_ws/build/robot_control/build install --record /home/jetson-a207/ros2_ws/build/robot_control/install.log --single-version-externally-managed install_data --force
+[4.429s] running egg_info
+[4.431s] writing ../../build/robot_control/robot_control.egg-info/PKG-INFO
+[4.432s] writing dependency_links to ../../build/robot_control/robot_control.egg-info/dependency_links.txt
+[4.433s] writing entry points to ../../build/robot_control/robot_control.egg-info/entry_points.txt
+[4.433s] writing requirements to ../../build/robot_control/robot_control.egg-info/requires.txt
+[4.433s] writing top-level names to ../../build/robot_control/robot_control.egg-info/top_level.txt
+[4.442s] reading manifest file '../../build/robot_control/robot_control.egg-info/SOURCES.txt'
+[4.444s] writing manifest file '../../build/robot_control/robot_control.egg-info/SOURCES.txt'
+[4.445s] running build
+[4.445s] running build_py
+[4.447s] copying robot_control/ec2_bridge.py -> /home/jetson-a207/ros2_ws/build/robot_control/build/lib/robot_control
+[4.448s] running install
+[4.449s] running install_lib
+[4.451s] creating /home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot_control
+[4.451s] copying /home/jetson-a207/ros2_ws/build/robot_control/build/lib/robot_control/ec2_bridge.py -> /home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot_control
+[4.452s] copying /home/jetson-a207/ros2_ws/build/robot_control/build/lib/robot_control/task_coordinator.py -> /home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot_control
+[4.453s] copying /home/jetson-a207/ros2_ws/build/robot_control/build/lib/robot_control/__init__.py -> /home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot_control
+[4.455s] byte-compiling /home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot_control/ec2_bridge.py to ec2_bridge.cpython-310.pyc
+[4.457s] Sorry: IndentationError: expected an indented block after function definition on line 93 (ec2_bridge.py, line 94)
+[4.458s] byte-compiling /home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot_control/task_coordinator.py to task_coordinator.cpython-310.pyc
+[4.462s] byte-compiling /home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot_control/__init__.py to __init__.cpython-310.pyc
+[4.463s] running install_data
+[4.463s] copying resource/robot_control -> /home/jetson-a207/ros2_ws/install/robot_control/share/ament_index/resource_index/packages
+[4.466s] copying package.xml -> /home/jetson-a207/ros2_ws/install/robot_control/share/robot_control
+[4.467s] copying launch/task_coordinator.launch.py -> /home/jetson-a207/ros2_ws/install/robot_control/share/robot_control/launch
+[4.469s] copying launch/ec2_bridge.launch.py -> /home/jetson-a207/ros2_ws/install/robot_control/share/robot_control/launch
+[4.470s] copying config/grid_map.yaml -> /home/jetson-a207/ros2_ws/install/robot_control/share/robot_control/config
+[4.472s] running install_egg_info
+[4.477s] Copying ../../build/robot_control/robot_control.egg-info to /home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages/robot_control-0.0.1-py3.10.egg-info
+[4.483s] running install_scripts
+[4.537s] Installing ec2_bridge script to /home/jetson-a207/ros2_ws/install/robot_control/lib/robot_control
+[4.538s] Installing task_coordinator script to /home/jetson-a207/ros2_ws/install/robot_control/lib/robot_control
+[4.539s] writing list of installed files to '/home/jetson-a207/ros2_ws/build/robot_control/install.log'
+[4.649s] Invoked command in '/home/jetson-a207/ros2_ws/src/robot_control' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/robot_control/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/robot_control/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_control build --build-base /home/jetson-a207/ros2_ws/build/robot_control/build install --record /home/jetson-a207/ros2_ws/build/robot_control/install.log --single-version-externally-managed install_data --force

@@ -1,0 +1,122 @@
+[1.758s] Invoking command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake /home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver
+[2.100s] -- The C compiler identification is GNU 11.4.0
+[2.590s] -- The CXX compiler identification is GNU 11.4.0
+[2.620s] -- Detecting C compiler ABI info
+[3.092s] -- Detecting C compiler ABI info - done
+[3.110s] -- Check for working C compiler: /usr/bin/cc - skipped
+[3.111s] -- Detecting C compile features
+[3.112s] -- Detecting C compile features - done
+[3.123s] -- Detecting CXX compiler ABI info
+[3.412s] -- Detecting CXX compiler ABI info - done
+[3.479s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[3.481s] -- Detecting CXX compile features
+[3.482s] -- Detecting CXX compile features - done
+[3.502s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[4.250s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[4.558s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[4.648s] -- Found rclcpp: 16.0.14 (/opt/ros/humble/share/rclcpp/cmake)
+[4.783s] -- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[4.799s] -- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[4.832s] -- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[4.889s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[4.977s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[5.165s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[5.179s] -- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[5.719s] -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[5.817s] -- Found FastRTPS: /opt/ros/humble/include  
+[6.026s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[6.054s] -- Looking for pthread.h
+[6.422s] -- Looking for pthread.h - found
+[6.423s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[6.817s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[6.825s] -- Found Threads: TRUE  
+[7.012s] -- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+[7.096s] -- Found visualization_msgs: 4.9.0 (/opt/ros/humble/share/visualization_msgs/cmake)
+[7.183s] -- Found std_srvs: 4.9.0 (/opt/ros/humble/share/std_srvs/cmake)
+[7.279s] -- Found ament_lint_auto: 0.12.14 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[7.740s] -- Added test 'copyright' to check source files copyright and LICENSE
+[7.785s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[7.787s] -- Configured cppcheck include dirs: /home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver/src
+[7.787s] -- Configured cppcheck exclude dirs and/or files: 
+[7.810s] -- Added test 'cpplint' to check C / C++ code against the Google style
+[7.810s] -- Configured cpplint exclude dirs and/or files: 
+[7.822s] -- Added test 'flake8' to check Python code syntax and style conventions
+[7.832s] -- Added test 'lint_cmake' to check CMake code style
+[7.837s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[7.852s] -- Added test 'uncrustify' to check C / C++ code style
+[7.853s] -- Configured uncrustify additional arguments: 
+[7.861s] -- Added test 'xmllint' to check XML markup files
+[7.911s] -- Configuring done
+[8.014s] -- Generating done
+[8.042s] -- Build files have been written to: /home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver
+[8.103s] Invoked command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake /home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver
+[8.112s] Invoking command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver -- -j6 -l6
+[8.471s] [ 25%] [32mBuilding CXX object CMakeFiles/ydlidar_ros2_driver_node.dir/src/ydlidar_ros2_driver_node.cpp.o[0m
+[8.489s] [ 50%] [32mBuilding CXX object CMakeFiles/ydlidar_ros2_driver_client.dir/src/ydlidar_ros2_driver_client.cpp.o[0m
+[42.870s] [01m[K/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver/src/ydlidar_ros2_driver_node.cpp:[m[K In lambda function:
+[42.870s] [01m[K/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver/src/ydlidar_ros2_driver_node.cpp:191:54:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Krequest_header[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+[42.871s]   191 |     [&laser]([01;35m[Kconst std::shared_ptr<rmw_request_id_t> request_header[m[K,
+[42.871s]       |              [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[42.871s] [01m[K/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver/src/ydlidar_ros2_driver_node.cpp:192:56:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kreq[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+[42.872s]   192 |   [01;35m[Kconst std::shared_ptr<std_srvs::srv::Empty::Request> req[m[K,
+[42.872s]       |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~[m[K
+[42.872s] [01m[K/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver/src/ydlidar_ros2_driver_node.cpp:193:51:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kresponse[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+[42.872s]   193 |   [01;35m[Kstd::shared_ptr<std_srvs::srv::Empty::Response> response[m[K) -> bool
+[42.873s]       |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~[m[K
+[43.285s] [01m[K/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver/src/ydlidar_ros2_driver_node.cpp:[m[K In lambda function:
+[43.285s] [01m[K/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver/src/ydlidar_ros2_driver_node.cpp:201:54:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Krequest_header[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+[43.286s]   201 |     [&laser]([01;35m[Kconst std::shared_ptr<rmw_request_id_t> request_header[m[K,
+[43.286s]       |              [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[43.286s] [01m[K/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver/src/ydlidar_ros2_driver_node.cpp:202:56:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kreq[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+[43.286s]   202 |   [01;35m[Kconst std::shared_ptr<std_srvs::srv::Empty::Request> req[m[K,
+[43.287s]       |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~[m[K
+[43.288s] [01m[K/home/jetson-a207/ros2_ws/src/ydlidar_ros2_driver/src/ydlidar_ros2_driver_node.cpp:203:51:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kresponse[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+[43.288s]   203 |   [01;35m[Kstd::shared_ptr<std_srvs::srv::Empty::Response> response[m[K) -> bool
+[43.288s]       |   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~[m[K
+[88.614s] [ 75%] [32m[1mLinking CXX executable ydlidar_ros2_driver_node[0m
+[95.382s] [ 75%] Built target ydlidar_ros2_driver_node
+[114.644s] [100%] [32m[1mLinking CXX executable ydlidar_ros2_driver_client[0m
+[117.796s] [100%] Built target ydlidar_ros2_driver_client
+[117.859s] Invoked command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver -- -j6 -l6
+[117.913s] Invoking command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver
+[117.989s] -- Install configuration: ""
+[117.993s] -- Execute custom install script
+[117.995s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/lib/ydlidar_ros2_driver/ydlidar_ros2_driver_node
+[118.070s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/lib/ydlidar_ros2_driver/ydlidar_ros2_driver_client
+[118.160s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/launch/ydlidar.py
+[118.225s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/launch/ydlidar_launch.py
+[118.271s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/launch/ydlidar_launch_view.py
+[118.322s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/G1.yaml
+[118.359s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/G2.yaml
+[118.445s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/G4.yaml
+[118.510s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/G6.yaml
+[118.541s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/GS2.yaml
+[118.572s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/GS5.yaml
+[118.607s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/TEA.yaml
+[118.639s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/TG.yaml
+[118.685s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/Tmini-Plus-SH.yaml
+[118.727s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/Tmini.yaml
+[118.763s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/X2.yaml
+[118.807s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/X3.yaml
+[118.837s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/X4-Pro.yaml
+[118.876s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/X4.yaml
+[118.924s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/sdm15.yaml
+[118.993s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/params/ydlidar.yaml
+[119.042s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/startup/initenv.sh
+[119.135s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/config/ydlidar.rviz
+[119.230s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ament_index/resource_index/package_run_dependencies/ydlidar_ros2_driver
+[119.316s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ament_index/resource_index/parent_prefix_path/ydlidar_ros2_driver
+[119.394s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/environment/ament_prefix_path.sh
+[119.446s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/environment/ament_prefix_path.dsv
+[119.552s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/environment/path.sh
+[119.612s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/environment/path.dsv
+[119.642s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/local_setup.bash
+[119.681s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/local_setup.sh
+[119.730s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/local_setup.zsh
+[119.798s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/local_setup.dsv
+[119.846s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.dsv
+[119.876s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ament_index/resource_index/packages/ydlidar_ros2_driver
+[119.908s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/cmake/ydlidar_ros2_driverConfig.cmake
+[119.957s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/cmake/ydlidar_ros2_driverConfig-version.cmake
+[119.990s] -- Symlinking: /home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver/share/ydlidar_ros2_driver/package.xml
+[120.038s] Invoked command in '/home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake --install /home/jetson-a207/ros2_ws/build/ydlidar_ros2_driver

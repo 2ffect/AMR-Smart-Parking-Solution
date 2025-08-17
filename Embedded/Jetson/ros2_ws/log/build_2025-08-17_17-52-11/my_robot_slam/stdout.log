@@ -1,0 +1,58 @@
+running develop
+Removing /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my-robot-slam.egg-link (link to .)
+running egg_info
+writing ../../build/my_robot_slam/my_robot_slam.egg-info/PKG-INFO
+writing dependency_links to ../../build/my_robot_slam/my_robot_slam.egg-info/dependency_links.txt
+writing entry points to ../../build/my_robot_slam/my_robot_slam.egg-info/entry_points.txt
+writing requirements to ../../build/my_robot_slam/my_robot_slam.egg-info/requires.txt
+writing top-level names to ../../build/my_robot_slam/my_robot_slam.egg-info/top_level.txt
+reading manifest file '../../build/my_robot_slam/my_robot_slam.egg-info/SOURCES.txt'
+writing manifest file '../../build/my_robot_slam/my_robot_slam.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/jetson-a207/ros2_ws/build/my_robot_slam/build
+creating /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib
+creating /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+copying my_robot_slam/grid_based_position_reporter.py -> /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+copying my_robot_slam/simple_laser_filter.py -> /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+copying my_robot_slam/__init__.py -> /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam
+running install
+running install_lib
+creating /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+copying /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam/grid_based_position_reporter.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+copying /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam/simple_laser_filter.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+copying /home/jetson-a207/ros2_ws/build/my_robot_slam/build/lib/my_robot_slam/__init__.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam
+byte-compiling /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam/grid_based_position_reporter.py to grid_based_position_reporter.cpython-310.pyc
+byte-compiling /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam/simple_laser_filter.py to simple_laser_filter.cpython-310.pyc
+byte-compiling /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam/__init__.py to __init__.cpython-310.pyc
+running install_data
+copying resource/my_robot_slam -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index/packages
+copying package.xml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam
+copying launch/slam.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+copying launch/view_map.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+copying launch/web_reporter.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+copying launch/slam_with_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+copying launch/imu_rf2o_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+copying launch/localization.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+copying config/laser_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+copying config/ekf.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+copying config/imu_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+copying config/robot_slam.lua -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+copying maps/map_final.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/my_home.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/my_map5.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/map_final.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/sub_map.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/sub_map.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/my_home.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/new_map2.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/new_map2.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/my_map5.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/my_home2.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+copying maps/my_home2.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+running install_egg_info
+Copying ../../build/my_robot_slam/my_robot_slam.egg-info to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my_robot_slam-0.0.0-py3.10.egg-info
+running install_scripts
+Installing grid_reporter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+Installing simple_laser_filter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+writing list of installed files to '/home/jetson-a207/ros2_ws/build/my_robot_slam/install.log'

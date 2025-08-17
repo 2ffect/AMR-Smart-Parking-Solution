@@ -1,0 +1,16 @@
+[2.077s] Invoking command in '/home/jetson-a207/ros2_ws/build/my_robot': CMAKE_PREFIX_PATH=/home/jetson-a207/ros2_ws/install/mpu9250driver:/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver:/home/jetson-a207/ros2_ws/install/web_video_server:/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry:/home/jetson-a207/install/my_robot_slam PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot/build --no-deps symlink_data
+[2.947s] running develop
+[3.505s] running egg_info
+[3.505s] writing my_robot.egg-info/PKG-INFO
+[3.507s] writing dependency_links to my_robot.egg-info/dependency_links.txt
+[3.507s] writing entry points to my_robot.egg-info/entry_points.txt
+[3.507s] writing requirements to my_robot.egg-info/requires.txt
+[3.507s] writing top-level names to my_robot.egg-info/top_level.txt
+[3.514s] reading manifest file 'my_robot.egg-info/SOURCES.txt'
+[3.516s] writing manifest file 'my_robot.egg-info/SOURCES.txt'
+[3.521s] running build_ext
+[3.521s] Creating /home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my-robot.egg-link (link to .)
+[3.524s] 
+[3.525s] Installed /home/jetson-a207/ros2_ws/build/my_robot
+[3.525s] running symlink_data
+[3.662s] Invoked command in '/home/jetson-a207/ros2_ws/build/my_robot' returned '0': CMAKE_PREFIX_PATH=/home/jetson-a207/ros2_ws/install/mpu9250driver:/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver:/home/jetson-a207/ros2_ws/install/web_video_server:/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry:/home/jetson-a207/install/my_robot_slam PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot/build --no-deps symlink_data

@@ -1,0 +1,4 @@
+[console_scripts]
+ec2_bridge = robot_control.ec2_bridge:main
+task_coordinator = robot_control.task_coordinator:main
+

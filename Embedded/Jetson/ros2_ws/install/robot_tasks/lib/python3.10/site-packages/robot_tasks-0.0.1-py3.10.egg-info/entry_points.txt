@@ -1,0 +1,3 @@
+[console_scripts]
+task_coordinator = robot_tasks.task_coordinator_2:main
+

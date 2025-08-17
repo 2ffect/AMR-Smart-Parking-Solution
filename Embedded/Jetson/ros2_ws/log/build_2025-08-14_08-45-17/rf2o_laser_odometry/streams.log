@@ -1,0 +1,3 @@
+[0.902s] Invoking command in '/home/jetson-a207/ros2_ws/build/rf2o_laser_odometry': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/jetson-a207/ros2_ws/install/robot_tasks:/home/jetson-a207/ros2_ws/install/robot_control:/home/jetson-a207/ros2_ws/install/my_robot_navigation:/home/jetson-a207/ros2_ws/install/my_robot_slam:/home/jetson-a207/ros2_ws/install/my_robot:/opt/ros/humble /usr/bin/cmake --build /home/jetson-a207/ros2_ws/build/rf2o_laser_odometry -- -j6 -l6
+[2.580s] [100%] Built target rf2o_laser_odometry_node
+[2.580s] [100%] Built target rf2o_laser_odometry

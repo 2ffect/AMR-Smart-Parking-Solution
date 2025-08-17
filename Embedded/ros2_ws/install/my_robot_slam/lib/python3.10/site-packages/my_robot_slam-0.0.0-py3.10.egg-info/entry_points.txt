@@ -1,3 +1,0 @@
-[console_scripts]
-simple_laser_filter = my_robot_slam.simple_laser_filter:main
-

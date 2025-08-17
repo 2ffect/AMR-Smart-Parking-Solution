@@ -1,0 +1,51 @@
+[3.723s] Invoking command in '/home/jetson-a207/ros2_ws/build/my_robot_slam': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot_slam/build --no-deps symlink_data
+[6.372s] running develop
+[6.374s] running egg_info
+[6.375s] creating my_robot_slam.egg-info
+[6.376s] writing my_robot_slam.egg-info/PKG-INFO
+[6.377s] writing dependency_links to my_robot_slam.egg-info/dependency_links.txt
+[6.378s] writing entry points to my_robot_slam.egg-info/entry_points.txt
+[6.378s] writing requirements to my_robot_slam.egg-info/requires.txt
+[6.378s] writing top-level names to my_robot_slam.egg-info/top_level.txt
+[6.379s] writing manifest file 'my_robot_slam.egg-info/SOURCES.txt'
+[6.380s] reading manifest file 'my_robot_slam.egg-info/SOURCES.txt'
+[6.380s] writing manifest file 'my_robot_slam.egg-info/SOURCES.txt'
+[6.380s] running build_ext
+[6.381s] Creating /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages/my-robot-slam.egg-link (link to .)
+[6.381s] Installing grid_reporter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+[6.381s] Installing simple_laser_filter script to /home/jetson-a207/ros2_ws/install/my_robot_slam/lib/my_robot_slam
+[6.381s] 
+[6.382s] Installed /home/jetson-a207/ros2_ws/build/my_robot_slam
+[6.382s] running symlink_data
+[6.382s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index
+[6.382s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index
+[6.383s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index/packages
+[6.388s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/resource/my_robot_slam -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/ament_index/resource_index/packages
+[6.390s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/package.xml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam
+[6.391s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[6.393s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/slam.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[6.394s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/view_map.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[6.394s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/web_reporter.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[6.395s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/slam_with_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[6.396s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/imu_rf2o_fusion.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[6.397s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/launch/localization.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/launch
+[6.406s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[6.407s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/config/laser_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[6.407s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/config/ekf.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[6.407s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/config/imu_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[6.407s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/config/robot_slam.lua -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/config
+[6.410s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.424s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/map_final.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.424s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_home.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.424s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_map5.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.424s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/map_final.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.424s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/sub_map.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.425s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/sub_map.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.425s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_home.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.425s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/new_map2.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.425s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/new_map2.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.425s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_map5.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.425s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_home2.pgm -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.426s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot_slam/maps/my_home2.yaml -> /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/maps
+[6.426s] creating /home/jetson-a207/ros2_ws/install/my_robot_slam/share/my_robot_slam/rviz
+[6.455s] Invoked command in '/home/jetson-a207/ros2_ws/build/my_robot_slam' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot_slam/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot_slam/build --no-deps symlink_data

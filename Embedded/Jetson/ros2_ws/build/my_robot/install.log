@@ -1,0 +1,14 @@
+/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my_robot/__init__.py
+/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my_robot/__pycache__/__init__.cpython-310.pyc
+/home/jetson-a207/ros2_ws/install/my_robot/share/ament_index/resource_index/packages/my_robot
+/home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/package.xml
+/home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/launch/robot_bringup.launch.py
+/home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/config/imu_filter.yaml
+/home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/urdf/robot.urdf
+/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my_robot-0.0.0-py3.10.egg-info/top_level.txt
+/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my_robot-0.0.0-py3.10.egg-info/requires.txt
+/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my_robot-0.0.0-py3.10.egg-info/SOURCES.txt
+/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my_robot-0.0.0-py3.10.egg-info/entry_points.txt
+/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my_robot-0.0.0-py3.10.egg-info/PKG-INFO
+/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my_robot-0.0.0-py3.10.egg-info/zip-safe
+/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my_robot-0.0.0-py3.10.egg-info/dependency_links.txt

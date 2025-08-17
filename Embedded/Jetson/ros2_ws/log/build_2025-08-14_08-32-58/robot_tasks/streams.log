@@ -1,0 +1,24 @@
+[3.963s] Invoking command in '/home/jetson-a207/ros2_ws/build/robot_tasks': PYTHONPATH=/home/jetson-a207/ros2_ws/build/robot_tasks/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/robot_tasks/build --no-deps symlink_data
+[4.843s] running develop
+[5.440s] running egg_info
+[5.441s] creating robot_tasks.egg-info
+[5.441s] writing robot_tasks.egg-info/PKG-INFO
+[5.442s] writing dependency_links to robot_tasks.egg-info/dependency_links.txt
+[5.443s] writing entry points to robot_tasks.egg-info/entry_points.txt
+[5.443s] writing requirements to robot_tasks.egg-info/requires.txt
+[5.444s] writing top-level names to robot_tasks.egg-info/top_level.txt
+[5.444s] writing manifest file 'robot_tasks.egg-info/SOURCES.txt'
+[5.451s] reading manifest file 'robot_tasks.egg-info/SOURCES.txt'
+[5.452s] writing manifest file 'robot_tasks.egg-info/SOURCES.txt'
+[5.459s] running build_ext
+[5.459s] Creating /home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages/robot-tasks.egg-link (link to .)
+[5.464s] Installing task_coordinator script to /home/jetson-a207/ros2_ws/install/robot_tasks/lib/robot_tasks
+[5.465s] 
+[5.465s] Installed /home/jetson-a207/ros2_ws/build/robot_tasks
+[5.465s] running symlink_data
+[5.465s] creating /home/jetson-a207/ros2_ws/install/robot_tasks/share/ament_index
+[5.465s] creating /home/jetson-a207/ros2_ws/install/robot_tasks/share/ament_index/resource_index
+[5.466s] creating /home/jetson-a207/ros2_ws/install/robot_tasks/share/ament_index/resource_index/packages
+[5.466s] symbolically linking /home/jetson-a207/ros2_ws/build/robot_tasks/resource/robot_tasks -> /home/jetson-a207/ros2_ws/install/robot_tasks/share/ament_index/resource_index/packages
+[5.467s] symbolically linking /home/jetson-a207/ros2_ws/build/robot_tasks/package.xml -> /home/jetson-a207/ros2_ws/install/robot_tasks/share/robot_tasks
+[5.671s] Invoked command in '/home/jetson-a207/ros2_ws/build/robot_tasks' returned '0': PYTHONPATH=/home/jetson-a207/ros2_ws/build/robot_tasks/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/robot_tasks/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/robot_tasks/build --no-deps symlink_data

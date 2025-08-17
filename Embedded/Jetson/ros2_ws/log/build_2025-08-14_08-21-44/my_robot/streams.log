@@ -1,0 +1,29 @@
+[15.634s] Invoking command in '/home/jetson-a207/ros2_ws/build/my_robot': CMAKE_PREFIX_PATH=/home/jetson-a207/ros2_ws/install/mpu9250driver:/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver:/home/jetson-a207/ros2_ws/install/web_video_server:/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry:/home/jetson-a207/install/my_robot_slam PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot/build --no-deps symlink_data
+[21.046s] running develop
+[22.251s] running egg_info
+[22.251s] creating my_robot.egg-info
+[22.252s] writing my_robot.egg-info/PKG-INFO
+[22.258s] writing dependency_links to my_robot.egg-info/dependency_links.txt
+[22.258s] writing entry points to my_robot.egg-info/entry_points.txt
+[22.258s] writing requirements to my_robot.egg-info/requires.txt
+[22.259s] writing top-level names to my_robot.egg-info/top_level.txt
+[22.260s] writing manifest file 'my_robot.egg-info/SOURCES.txt'
+[22.276s] reading manifest file 'my_robot.egg-info/SOURCES.txt'
+[22.277s] writing manifest file 'my_robot.egg-info/SOURCES.txt'
+[22.286s] running build_ext
+[22.286s] Creating /home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages/my-robot.egg-link (link to .)
+[22.288s] 
+[22.289s] Installed /home/jetson-a207/ros2_ws/build/my_robot
+[22.289s] running symlink_data
+[22.289s] creating /home/jetson-a207/ros2_ws/install/my_robot/share/ament_index
+[22.289s] creating /home/jetson-a207/ros2_ws/install/my_robot/share/ament_index/resource_index
+[22.289s] creating /home/jetson-a207/ros2_ws/install/my_robot/share/ament_index/resource_index/packages
+[22.290s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot/resource/my_robot -> /home/jetson-a207/ros2_ws/install/my_robot/share/ament_index/resource_index/packages
+[22.290s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot/package.xml -> /home/jetson-a207/ros2_ws/install/my_robot/share/my_robot
+[22.290s] creating /home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/launch
+[22.290s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot/launch/robot_bringup.launch.py -> /home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/launch
+[22.291s] creating /home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/config
+[22.291s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot/config/imu_filter.yaml -> /home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/config
+[22.291s] creating /home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/urdf
+[22.291s] symbolically linking /home/jetson-a207/ros2_ws/build/my_robot/urdf/robot.urdf -> /home/jetson-a207/ros2_ws/install/my_robot/share/my_robot/urdf
+[22.495s] Invoked command in '/home/jetson-a207/ros2_ws/build/my_robot' returned '0': CMAKE_PREFIX_PATH=/home/jetson-a207/ros2_ws/install/mpu9250driver:/home/jetson-a207/ros2_ws/install/ydlidar_ros2_driver:/home/jetson-a207/ros2_ws/install/web_video_server:/home/jetson-a207/ros2_ws/install/rf2o_laser_odometry:/home/jetson-a207/install/my_robot_slam PYTHONPATH=/home/jetson-a207/ros2_ws/build/my_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jetson-a207/ros2_ws/install/my_robot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jetson-a207/ros2_ws/build/my_robot/build --no-deps symlink_data
