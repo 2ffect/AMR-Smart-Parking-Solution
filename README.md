@@ -2,21 +2,21 @@
 
 
 <!-- no toc -->
-# <img src="./readmeimg/이공칠모빌리티_로고2.png" alt="logo" width="100" style="vertical-align: middle;" /> <span style="font-size: 2.5rem; vertical-align: middle;">AMR 기반 차세대 스마트 주차 시스템</span>
+# <img src="./readmeimg/이공칠모빌리티_로고2.png" alt="logo" width="100" style="vertical-align: middle;" /> <span style="font-size: 2.5rem; vertical-align: middle;">AMR 기반 스마트 주차장</span>
 
 
-본 프로젝트는 **무인 운반 로봇**을 활용해 차량을 자동으로 입출차 및 주차를 수행함으로써 공간 활용도를 극대화하고 주차 효율과 안전성을 동시에 향상시키는 시스템입니다. <br>
-알고리즘을 바탕으로 사람의 개입 없이 정밀하게 차량을 배치해 주차 시간을 단축하고 사용자 편의성을 높입니다. <br>
-궁극적으로 장소 특성에 맞는 주차장 알고리즘과 무인 운반 로봇을 통해 주차난 해결과 스마트시티 인프라 확장을 동시에 실현하고자 합니다.
+본 프로젝트는 무인운반 로봇을 활용해 차량을 자동으로 주차·이송함으로써 공간 활용도를 극대화하고 주차 효율과 안전성을 동시에 향상시키는 시스템입니다. <br>
+사람 개입 없이 정밀하게 차량을 배치하며, 주차 시간 단축과 사용자 편의성을 높입니다. <br>
+이를 통해 도심 주차난 해결과 스마트시티 인프라 확장을 동시에 실현하고자 합니다.
 
 ---
 <!-- no toc -->
 ### 목차
 1. [팀원 정보 및 업무 분담 내역](#팀원-정보-및-업무-분담-내역)
 2. [AMR 기반 스마트 주차장 프로젝트 개요](#프로젝트-개요)
-3. [프로젝트 기술 스택 정보](#프로젝트-기술-정보)
+3. [프로젝트 기술 정보](#프로젝트-기술-정보)
 4. [디자인 목업 및 데이터 베이스 모델링(ERD)](#디자인-목업-및-데이터-베이스-모델링erd)
-5. [자율 주차 알고리즘에 대한 기술적 설명](#ai-및-알고리즘에-대한-기술적-설명)
+5. [@@@ 알고리즘에 대한 기술적 설명](#ai-및-알고리즘에-대한-기술적-설명)
 6. [서비스 대표 기능들에 대한 설명](#서비스-대표-기능들에-대한-설명)
 7. [기타](#기타)
 
@@ -33,7 +33,7 @@
 | 백민재 (팀원) | **Embedded** / **H/W 제어 및 설계** |
 | 김서현 (팀원) | **Algorithm** / **FullStack** |
 | 강무엽 (팀원) | **Embedded** / **H/W 제어 및 설계** |
-<!-- | 구동우 (기술고문) | **대기업 S계열사 0년차 개발자** | -->
+
 
 <br>
 
@@ -41,21 +41,21 @@
 ### 🤔 문제 정의 (The Problem)
 도심의 인구 밀집과 차량 증가는 만성적인 주차 문제로 이어지고 있습니다. 이로 인해 우리는 매일 심각한 사회적 비용을 치르고 있습니다.
 
-- ⏰ **시간 낭비**: 주차 공간을 찾기 위해 평균 10분 이상의 불필요한 시간이 소요됩니다.
+- ⏰ 시간 낭비: 주차 공간을 찾기 위해 평균 10분 이상의 불필요한 시간이 소요됩니다.
 
-- 📉 **공간 비효율**: 기존 주차 시스템은 제한된 공간을 비효율적으로 사용하여 수용 능력이 한계에 도달했습니다.
+- 📉 공간 비효율: 기존 주차 시스템은 제한된 공간을 비효율적으로 사용하여 수용 능력이 한계에 도달했습니다.
 
-- 💥 **안전 문제**: 주차 중 발생하는 접촉 사고, '문콕' 등으로 인한 사회적 비용이 연간 3조 원에 달합니다.
+- 💥 안전 문제: 주차 중 발생하는 접촉 사고, '문콕' 등으로 인한 사회적 비용이 연간 3조 원에 달합니다.
 
-- 😩 **사용자 스트레스**: 비좁은 주차 공간, 사고 위험 등은 운전자에게 높은 스트레스 요인으로 작용합니다.
+- 😩 사용자 스트레스: 비좁은 주차 공간, 사고 위험 등은 운전자에게 높은 스트레스 요인으로 작용합니다.
 
 기존의 수동 및 기계식 주차 시스템은 이러한 문제들을 근본적으로 해결하기 어렵습니다.
 
 ### 💡 우리의 해결책 (The Solution)
-본 프로젝트는 AMR(Autonomous Mobile Robot) 기술을 통해 위 문제들을 해결하는 차세대 스마트 주차 시스템을 제안합니다. <br>AMR은 차량을 스스로 운반하고 최적의 위치에 배치하여, 사람의 개입 없이 완벽한 자동 주차를 구현합니다.
+본 프로젝트는 AMR(Autonomous Mobile Robot) 기술을 통해 위 문제들을 해결하는 차세대 스마트 주차 시스템을 제안합니다. AMR은 차량을 스스로 운반하고 최적의 위치에 배치하여, 사람의 개입 없이 완벽한 자동 주차를 구현합니다.
 
 #### 핵심 목표
-1. **완전 자동화**: 입차부터 출차까지 사람의 개입이 없는 주차 프로세스를 구축합니다.
+1. **완전 자동화**: 입차부터 출차까지 사람의 개입이 없는(unmanned) 주차 프로세스를 구축합니다.
 
 2. **공간 효율 극대화**: 정밀 제어 및 배치 알고리즘을 통해 동일 면적 대비 주차 가능 대수를 획기적으로 늘립니다.
 
@@ -99,7 +99,7 @@
   ```bash
   gunicorn -k eventlet -w 1 -b 0.0.0.0:8000 app:app
   ```
-
+<!-- no toc -->
 ### 🧪 기타
 - **서버**: Ubuntu 22.04 LTS on AWS EC2
 - **Reverse Proxy**: Nginx (80 정적파일, 8000 API/WebSocket 직접 연결)
@@ -122,8 +122,11 @@
 |   | 로봇 상태 갱신                  | `robot_plan`             |
 |   | DB/차량 상태 변경 알림          | `state_changed`          |
 
-### ⚙️ 로컬 실행 방법
+| API 이름                | 설명                                 | 환경변수 키           |
+|-------------------------|--------------------------------------|
 
+<!-- no toc -->
+### ⚙️ 로컬 실행 방법
 #### 🔹 Frontend 
 ```bash
 cd frontend
@@ -140,121 +143,342 @@ pip install -r requirements.txt
 python app.py   # http://localhost:8000
 ```
 
+<!-- no toc -->
 ### 📁 프로젝트 구조
 <details>
 <summary>프로젝트 구조 트리</summary>
+<pre>
+```
+Web/
+├── algorithm/
+│   ├── venv/
+│   ├── hardware_client.py
+│   ├── test_server.py
+│   ├── README.md
+│   ├── parking_server.py
+│   ├── requirements.txt
+│   ├── testt.py
+│   └── algorithm.py
+├── backend/
+│   ├── flask-server/
+│   │   ├── algo/
+│   │   │   ├── __init__.py
+│   │   │   ├── maual_plans.py
+│   │   │   └── planner.py
+│   │   ├── resources/
+│   │   │   ├── __init__.py
+│   │   │   ├── ec2_robot.py
+│   │   │   ├── ros_plan_publisher.py
+│   │   │   ├── parking.py
+│   │   │   └── simulation.py
+│   │   ├── app.py
+│   │   ├── models.py
+│   │   └── .gitignore
+│   ├── requirements.txt
+│   └── .gitignore
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Frame.vue
+│   │   │   ├── SimulatorMainSubsection.vue
+│   │   │   ├── SimulatorAsideSubsection.vue
+│   │   │   ├── AsideSubsection.vue
+│   │   │   ├── ClockBox.vue
+│   │   │   ├── SelectedCarBox.vue
+│   │   │   └── MainSubsection.vue
+│   │   ├── views/
+│   │   │   ├── HomeView.vue
+│   │   │   └── AboutView.vue
+│   │   ├── router/
+│   │   │   └── index.js
+│   │   ├── stores/
+│   │   │   ├── parkingStore.js
+│   │   │   └── LogStore.js
+│   │   ├── App.vue
+│   │   └── main.js
+│   ├── public/
+│   ├── node_modules/
+│   ├── dist/
+│   ├── .vscode/
+│   ├── eslint.config.js
+│   ├── desktop.ini
+│   ├── .gitattributes
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── .gitignore
+│   ├── .prettierrc.json
+│   ├── .editorconfig
+│   ├── vite.config.js
+│   ├── index.html
+│   ├── jsconfig.json
+│   └── README.md
+├── entry_test.py
+├── exit_test.py
+├── robot_test.py
+├── web.md
+├── package-lock.json
+├── move_test.py
+└── test_post.py
+```
+</pre>
 
 <pre>
-## 📁 웹 (Backend + Frontend) 폴더 구조
-├── backend/
-│   ├── app.py
-│   ├── models.py
-│   ├── resources/
-│   │   ├── parking.py
-│   │   ├── ros_plan_publisher.py
-│   │   └── simulation.py
-│   ├── algo/
-│   │   ├── planner.py
-│   │   └── manual_plans.py
-│   ├── requirements.txt
-│   └── ...
+## 📁 임베디드 폴더 구조
+
+```
+src/
+├── my_robot/                          # 로봇 기본 설정 및 URDF 모델
+│   ├── config/
+│   │   ├── ekf.yaml                   # 확장 칼만 필터 설정
+│   │   └── imu_filter.yaml            # IMU 필터 설정
+│   ├── launch/
+│   │   └── robot_bringup.launch.py    # 로봇 구동 런치 파일
+│   ├── my_robot/
+│   │   └── __init__.py
+│   ├── urdf/
+│   │   └── robot.urdf                 # 로봇 3D 모델
+│   ├── package.xml
+│   ├── setup.py
+│   └── setup.cfg
 │
-├── frontend/
-│   ├── vite.config.js
-│   ├── package.json
-│   ├── src/
-│   │   ├── main.js
-│   │   ├── stores/
-│   │   │   └── parkingStore.js
-│   │   └── components/
-│   │       ├── MainSubsection.vue
-│   │       ├── SelectedCarBox.vue
-│   │       └── ParkingGrid.vue
-│   └── dist/ (빌드 결과물)
+├── my_robot_slam/                     # SLAM, 위치 추정, 웹 기반 지도 뷰어
+│   ├── config/
+│   │   ├── ekf.yaml                   # 위치 추정 설정
+│   │   ├── imu_filter.yaml            # IMU 필터 설정
+│   │   ├── laser_filter.yaml          # 라이다 필터 설정
+│   │   └── robot_slam.lua             # SLAM 설정
+│   ├── include/
+│   │   └── my_robot_slam/
+│   ├── launch/
+│   │   ├── imu_rf2o_fusion.launch.py # IMU+RF2O 융합
+│   │   ├── localization.launch.py     # 위치 추정
+│   │   ├── slam_with_fusion.launch.py # 융합 SLAM
+│   │   ├── slam.launch.py             # 기본 SLAM
+│   │   ├── view_map.launch.py         # 지도 뷰어
+│   │   └── web_reporter.launch.py     # 웹 리포터
+│   ├── maps/                          # SLAM 지도 데이터
+│   │   ├── map_final.pgm
+│   │   ├── map_final.yaml
+│   │   ├── my_home.pgm
+│   │   ├── my_home.yaml
+│   │   ├── my_home2.pgm
+│   │   ├── my_home2.yaml
+│   │   ├── my_map5.pgm
+│   │   ├── my_map5.yaml
+│   │   ├── new_map2.pgm
+│   │   ├── new_map2.yaml
+│   │   ├── sub_map.pgm
+│   │   └── sub_map.yaml
+│   ├── my_robot_slam/
+│   │   ├── __init__.py
+│   │   ├── grid_based_position_reporter.py  # 그리드 기반 위치 보고
+│   │   └── simple_laser_filter.py           # 라이다 데이터 필터링
+│   ├── package.xml
+│   ├── setup.py
+│   └── setup.cfg
 │
-└── smart_parking.sql   # DB 덤프 파일 (최신본)
+├── my_robot_navigation/               # 내비게이션 스택 및 경로 계획
+│   ├── config/
+│   │   ├── mecanum_localization.lua   # 매커넘 휠 로컬라이제이션
+│   │   └── nav2_params.yaml           # Nav2 파라미터
+│   ├── launch/
+│   │   └── navigation.launch.py       # 내비게이션 런치
+│   ├── my_robot_navigation/
+│   │   └── __init__.py
+│   ├── package.xml
+│   ├── setup.py
+│   └── setup.cfg
+│
+├── robot_control/                      # EC2 서버 연동 및 작업 계획 실행
+│   ├── config/
+│   │   └── grid_map.yaml              # 그리드 맵 설정
+│   ├── launch/
+│   │   ├── ec2_bridge.launch.py       # EC2 브리지 런치
+│   │   └── task_coordinator.launch.py # 작업 조정기 런치
+│   ├── robot_control/
+│   │   ├── __init__.py
+│   │   ├── ec2_bridge.py              # EC2 서버와 Socket.IO 통신
+│   │   └── task_coordinator.py        # 작업 조정 및 실행
+│   ├── package.xml
+│   ├── setup.py
+│   └── setup.cfg
+│
+├── robot_tasks/                        # 그리드 기반 이동 및 리프트 제어
+│   ├── config/
+│   │   └── grid_points.yaml           # 그리드 포인트 좌표
+│   ├── launch/
+│   │   └── task_coordinator.launch.py # 작업 조정기 런치
+│   ├── robot_tasks/
+│   │   ├── __init__.py
+│   │   ├── task_coordinator.py        # 그리드 이동 및 서보 제어
+│   │   └── task_coordinator_2.py      # 향상된 작업 조정
+│   ├── package.xml
+│   ├── setup.py
+│   └── setup.cfg
+│
+├── rf2o_laser_odometry/               # 레이저 스캔 기반 2D 오도메트리
+│   ├── CMakeLists.txt
+│   ├── include/
+│   │   └── rf2o_laser_odometry/
+│   │       ├── CLaserOdometry2D.hpp
+│   │       └── CLaserOdometry2DNode.hpp
+│   ├── launch/
+│   │   └── rf2o_laser_odometry.launch.py
+│   ├── LICENSE
+│   ├── package.xml
+│   ├── README.md
+│   └── src/
+│       ├── CLaserOdometry2D.cpp
+│       └── CLaserOdometry2DNode.cpp
+│
+├── ros2_mpu9250_driver/               # MPU9250 IMU 센서 드라이버
+│   ├── CMakeLists.txt
+│   ├── include/
+│   │   └── mpu9250driver/
+│   │       └── mpu9250driver.h
+│   ├── launch/
+│   │   └── mpu9250driver_launch.py
+│   ├── lib/
+│   │   ├── CMakeLists.txt
+│   │   ├── i2c/                       # I2C 통신 인터페이스
+│   │   │   ├── CMakeLists.txt
+│   │   │   ├── include/
+│   │   │   │   ├── i2c_comm_interface/
+│   │   │   │   │   └── I2cCommunicator.h
+│   │   │   │   └── linux_i2c_communicator/
+│   │   │   │       └── LinuxI2cCommunicator.h
+│   │   │   └── src/
+│   │   │       └── LinuxI2cCommunicator.cpp
+│   │   └── mpu9250sensor/             # MPU9250 센서 처리
+│   │       ├── CMakeLists.txt
+│   │       ├── include/
+│   │       │   └── mpu9250sensor/
+│   │       │       └── mpu9250sensor.h
+│   │       └── src/
+│   │           └── mpu9250sensor.cpp
+│   ├── LICENSE.md
+│   ├── package.xml
+│   ├── params/
+│   │   └── mpu9250.yaml               # MPU9250 파라미터
+│   ├── README.md
+│   └── src/
+│       └── mpu9250driver.cpp
+│
+└── ydlidar_ros2_driver/               # YDLidar 라이다 센서 드라이버
+    ├── CMakeLists.txt
+    ├── config/
+    │   └── ydlidar.rviz               # RViz 설정
+    ├── details.md
+    ├── images/                         # 문서 이미지
+    │   ├── cmake_error.png
+    │   ├── EAI.png
+    │   ├── finished.png
+    │   ├── rviz.png
+    │   ├── view.png
+    │   └── YDLidar.jpg
+    ├── launch/
+    │   ├── ydlidar_launch_view.py     # 라이다 뷰어 런치
+    │   ├── ydlidar_launch.py          # 기본 라이다 런치
+    │   └── ydlidar.py
+    ├── LICENSE.txt
+    ├── package.xml
+    ├── params/                         # 다양한 라이다 모델 설정
+    │   ├── G1.yaml
+    │   ├── G2.yaml
+    │   ├── G4.yaml
+    │   ├── G6.yaml
+    │   ├── GS2.yaml
+    │   ├── GS5.yaml
+    │   ├── sdm15.yaml
+    │   ├── TEA.yaml
+    │   ├── TG.yaml
+    │   ├── Tmini-Plus-SH.yaml
+    │   ├── Tmini.yaml
+    │   ├── X2.yaml
+    │   ├── X3.yaml
+    │   ├── X4-Pro.yaml
+    │   ├── X4.yaml
+    │   └── ydlidar.yaml
+    ├── README.md
+    ├── src/
+    │   ├── ydlidar_ros2_driver_client.cpp
+    │   └── ydlidar_ros2_driver_node.cpp
+    └── startup/
+        └── initenv.sh
+```
 </pre>
 
 </details>
 <br>
 
-## 데이터 베이스 모델링(ERD)
+<!-- no toc -->
 ### 📊 ERD
+Car(차량)
 
-[이공칠모빌리티 ERD](https://dbdiagram.io/d/이공칠모빌리티-ERD-688828c6cca18e685c25fbf3)
+id, car_number, in_time, out_time, spot_id(FK)
 
-![A207_ERD](<Docs/readmeimg/이공칠모빌리티 ERD.png>)
+Spot(주차구역)
 
+id, spot_code, is_occupied
 
-## 자율 주차 알고리즘에 대한 기술적 설명
+Plan(입·출차 시나리오)
 
-
-1. **A\* 알고리즘**: 3*3 소규모, 고밀도 환경에서의 목표 차량 입/출차
-    <br>각 상태(노드)를 다음 평가 함수 f(n)으로 평가하여, 가장 유망한 경로를 우선적으로 탐색
-    
-    $f(n)=g(n)+h(n)$
-    
-    - $g(n)$ (실제 비용): 시작점부터 현재까지 이동한 실제 거리(로봇의 움직임 횟수).
-    - $h(n)$ (휴리스틱 추정치): 현재 위치에서 목표까지의 예상 거리. **맨해튼 거리(Manhattan Distance)**를 사용하여 계산하며, 이는 알고리즘이 최적해를 찾는 것을 보장.
-
-2. **Dynamic Zoning**: N * N, N * M의 확장된 환경에서의 목표 차량 입/출차
-    <br>그리드의 크기가 5 * 5 이상으로 확장되면 개별 차량의 경로 탐색이 아닌 **시스템 전체의 처리 용량과 공간 효율 관리** 가 주요 쟁점이 됨.
-    <br>=> 모든 공간을 동일하게 취급하면 장기 주차 차량이 입구 근처를 막아 전체 시스템의 회전율을 떨어뜨리는 비효율 발생
-
-    이를 해결하기 위해 **'Hot/Cold'** 개념을 도입한 Dynamic Zoning 전략 사용.
-    
-    - Hot Zone (단기/신속 구역)
-
-        **목표**: 시간 효율(빠른 접근성) 극대화.
-
-        **위치**: 입/출구와 인접한 구역.
-
-        **운영 방식**: 입출차가 잦은 단기 주차 차량을 위해 의도적으로 약간의 여유 공간 유지. <br>차량을 배치할 때 다른 차의 이동을 최소화하는 방향과 위치를 우선적으로 고려.
-
-    - Cold Zone (장기/고밀도 구역)
-
-        **목표**: 공간 효율(높은 밀도) 극대화.
-
-        **위치**: 주차장 안쪽 깊숙한 곳.
-
-        **운영 방식**: 출차 빈도가 낮은 장기 주차 차량을 대상으로, '테트리스'처럼 빈틈없이 빽빽하게 배치하여 주차장의 총 수용 능력을 최대치로 끌어올림. <br>이 구역에서 차량을 출차시킬 때는 A* 알고리즘이 경로를 계산.
-
-    - 주기적 최적화 (Defragmentation)
-
-        시스템 유휴 시간(예: 심야)을 이용해 로봇이 스스로 주차장을 공간 재배치. <br>Hot Zone에 예측보다 오래 머무는 차량을 Cold Zone으로 재배치하고, 흩어진 빈 공간들을 통합하여 다음 운영을 대비.
-
-
+id, plan_key, steps(json), created_at
+<!-- no toc -->
 ## 서비스 대표 기능들에 대한 설명
 
-### 1. 1번 기능
+### 1. 차량 입차 시뮬레이션
 <details>
 <summary> 1번 기능 화면 보기</summary>
 
+- 사용자가 차량 입차를 요청하면, 로봇이 **지정된 주차 구역까지 자율적으로 이동**하여 차량을 정밀하게 배치합니다.  
+- 매커넘 휠 기반 전방향 주행으로 좁은 공간에서도 안전하게 주차할 수 있습니다.  
+- EC2 서버에서 전달받은 주차 계획(Plan)을 그대로 실행합니다.  
+
+![Entrance](./readmeimg/Entrance.gif)
+
 </details>
 
-### 2. 2번 기능
+---
+
+### 2. 자율 이송 및 차량 이동
 <details>
 <summary> 2번 기능 화면 보기 </summary>
 
+- 로봇은 주차 구역에서 출차 구역까지 차량을 **자율적으로 이송**합니다.  
+- SLAM + Nav2 기반 경로 탐색을 활용하여 안정적이고 효율적인 주행을 수행합니다.  
+- 장애물 회피 및 경로 보정 기능이 포함되어 있습니다.  
+
+![Automobile](./readmeimg/Automobile.gif)
+
 </details>
 
-### 3. 3번 기능
+---
+
+### 3. SLAM 기반 실시간 맵핑
 <details>
 <summary> 3번 기능 화면 보기 </summary>
 
+- YDLidar 센서를 활용해 **주차장 환경을 실시간으로 맵핑**합니다.  
+- 생성된 지도는 EC2 서버와 동기화되며, 웹 UI에서 시각화됩니다.  
+- 노이즈 제거 및 라이다 데이터 필터링을 통해 정밀한 맵 작성이 가능합니다.  
+
+![Map_creation](./readmeimg/Map_creation.gif)
+
 </details>
 
-### 4. 4번 기능
+---
+
+### 4. 제자리 회전 및 정밀 위치 제어
 <details>
 <summary> 4번 기능 화면 보기 </summary>
 
+- 매커넘 휠 기반의 **제자리 회전(Self Turn)** 기능을 통해 좁은 공간에서도 방향 전환이 가능합니다.  
+- TF 좌표계와 Nav2 Planner를 기반으로 정밀한 위치 제어를 수행합니다.  
+- 주차장 레이아웃에 맞춰 정확히 방향을 잡고 동작합니다.  
+
+![Selfturn](./readmeimg/Selfturn.gif)
+
 </details>
 
-## 기타
-### [영상 포트폴리오 바로가기](https://youtu.be/ZQRm2jzi67E)
-### Known Error
-
-### Unknown Error
-
-### 향후 계획
 
