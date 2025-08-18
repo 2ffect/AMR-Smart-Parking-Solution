@@ -1,0 +1,7 @@
+*.pem
+*.swp
+venv-lpr/
+.lgd-nfy0
+log/
+install/
+build/

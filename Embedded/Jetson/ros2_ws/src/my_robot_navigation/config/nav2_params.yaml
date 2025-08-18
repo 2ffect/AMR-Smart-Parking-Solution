@@ -1,0 +1,271 @@
+# Nav2 params for Cartographer (pure localization) + mecanum base
+# - No AMCL, no map_server (Cartographer publishes /map via occupancy_grid_node)
+# - TF chain: Cartographer publishes map->odom (+ optionally odom->base_link)
+# - Global frame: map, Local frame: odom, Base frame: base_link
+# - LiDAR topic: /scan_filtered (set below)
+
+# ---------- Common ----------
+#use_sim_time: false
+
+#default_namespace: ""
+# (Nav2 nodes read their own ros__parameters sections)
+
+# ---------- Planner Server ----------
+planner_server:
+  ros__parameters:
+    use_sim_time: false
+    planner_plugins: ["GridBased"]
+
+    # Smac 2D planner (robust on grid costmaps). You can switch to Navfn if you prefer.
+    GridBased:
+      plugin: "nav2_smac_planner/SmacPlanner2D"
+      tolerance: 0.5                  # how close goal must be to be considered reached (m)
+      downsample_costmap: false
+      allow_unknown: true
+      maximum_planning_time: 1.0
+      motion_model_for_search: MOORE   # 8-connected
+      cost_travel_multiplier: 2.0
+      use_astar: true
+      smooth_path: true
+
+# ---------- Controller Server (DWB) ----------
+controller_server:
+  ros__parameters:
+    use_sim_time: false
+    controller_frequency: 20.0
+
+    # Progress & goal checkers (friendlier tolerances)
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.10
+      movement_time_allowance: 10.0
+    goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.05
+      yaw_goal_tolerance: 0.05
+      stateful: True
+
+    # DWB local planner with holonomic (mecanum) velocities
+    FollowPath:
+      plugin: "dwb_core::DWBLocalPlanner"
+      debug_trajectory_details: false
+
+      # Velocity limits (tune to your robot)
+      max_vel_x: 0.30
+      min_vel_x: -0.20
+      max_vel_y: 0.30         # enable lateral motion for mecanum
+      min_vel_y: -0.30
+      max_vel_theta: 1.0
+      min_speed_xy: 0.0
+      max_speed_xy: 0.35
+      min_speed_theta: 0.0
+
+      # Accelerations / decelerations
+      acc_lim_x: 2.5
+      acc_lim_y: 2.5
+      acc_lim_theta: 3.2
+      decel_lim_x: -2.5
+      decel_lim_y: -2.5
+      decel_lim_theta: -3.2
+
+      # Sampling & simulation
+      vx_samples: 20
+      vy_samples: 20
+      vtheta_samples: 40
+      sim_time: 1.2
+      linear_granularity: 0.02
+      angular_granularity: 0.025
+
+      # Tolerances
+      xy_goal_tolerance: 0.05
+      yaw_goal_tolerance: 0.05
+      transform_tolerance: 0.3
+
+      # Critics (weights are sane starting points)
+      critics: [
+        "RotateToGoal",
+        "Oscillation",
+        "ObstacleFootprint",
+        "GoalAlign",
+        "PathAlign",
+        "PathDist",
+        "GoalDist"
+      ]
+      PathAlign.scale: 32.0
+      GoalAlign.scale: 24.0
+      PathDist.scale: 32.0
+      GoalDist.scale: 24.0
+      ObstacleFootprint.scale: 10.0
+      RotateToGoal.scale: 32.0
+
+# ---------- Smoother Server ----------
+smoother_server:
+  ros__parameters:
+    use_sim_time: false
+    smoother_plugins: ["SimpleSmoother"]
+    SimpleSmoother:
+      plugin: "nav2_smoother::SimpleSmoother"
+      tolerance: 1.0e-10
+      do_refinement: true
+
+# ---------- Behavior Server ----------
+behavior_server:
+  ros__parameters:
+    use_sim_time: false
+    global_frame: map
+    robot_base_frame: base_link
+    transform_tolerance: 0.3
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugin: "goal_checker"
+    cycle_frequency: 10.0
+
+# ---------- BT Navigator ----------
+bt_navigator:
+  ros__parameters:
+    use_sim_time: false
+    global_frame: map
+    robot_base_frame: base_link
+    odom_frame: odom
+    transform_tolerance: 0.3
+    default_bt_xml_filename: /opt/ros/humble/share/nav2_bt_navigator/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml
+    plugin_lib_names:
+      - nav2_compute_path_to_pose_action_bt_node
+      - nav2_compute_path_through_poses_action_bt_node
+      - nav2_follow_path_action_bt_node
+      - nav2_back_up_action_bt_node
+      - nav2_spin_action_bt_node
+      - nav2_wait_action_bt_node
+      - nav2_clear_costmap_service_bt_node
+      - nav2_is_stuck_condition_bt_node
+      - nav2_goal_reached_condition_bt_node
+      - nav2_goal_updated_condition_bt_node
+      - nav2_globally_updated_goal_condition_bt_node
+      - nav2_is_path_valid_condition_bt_node
+      - nav2_initial_pose_received_condition_bt_node
+      - nav2_reinitialize_global_localization_service_bt_node
+      - nav2_rate_controller_bt_node
+      - nav2_distance_controller_bt_node
+      - nav2_speed_controller_bt_node
+      - nav2_truncate_path_action_bt_node
+      - nav2_goal_updater_node_bt_node
+      - nav2_recovery_node_bt_node
+      - nav2_pipeline_sequence_bt_node
+      - nav2_round_robin_node_bt_node
+      - nav2_transform_available_condition_bt_node
+      - nav2_time_expired_condition_bt_node
+      - nav2_distance_traveled_condition_bt_node
+      - nav2_single_trigger_bt_node
+      - nav2_is_battery_low_condition_bt_node
+      - nav2_remove_passed_goals_action_bt_node
+
+# ---------- Waypoint Follower ----------
+waypoint_follower:
+  ros__parameters:
+    use_sim_time: false
+    loop_rate: 20
+    stop_on_failure: false
+
+# ---------- Velocity Smoother ----------
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: false
+    smoothing_frequency: 20.0
+    scale_velocities: false
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.30, 0.30, 1.0]   # [vx, vy, vtheta]
+    min_velocity: [-0.20, -0.30, -1.0]
+    max_accel:    [2.5, 2.5, 3.2]
+    max_decel:    [-2.5, -2.5, -3.2]
+
+# ---------- Costmaps ----------
+# If you know your robot footprint, prefer a polygon over robot_radius
+# footprint: [[0.18,0.21],[0.18,-0.21],[-0.18,-0.21],[-0.18,0.21]]
+# robot_radius: 0.21
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: false
+      global_frame: odom
+      robot_base_frame: base_link
+      update_frequency: 10.0
+      publish_frequency: 5.0
+      transform_tolerance: 0.3
+      rolling_window: true
+      width: 3
+      height: 3
+      resolution: 0.03
+      footprint_clearing_enabled: true
+      plugins: ["obstacle_layer", "inflation_layer"]
+
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        observation_sources: scan
+        scan:
+          topic: /scan_filtered
+          data_type: LaserScan
+          clearing: true
+          marking: true
+          obstacle_max_range: 3.5
+          raytrace_max_range: 5.0
+          expected_update_rate: 0.0
+          inf_is_valid: false
+
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.5
+        cost_scaling_factor: 5.0
+
+  local_costmap_client:
+    ros__parameters:
+      use_sim_time: false
+
+  local_costmap_rclcpp_node:
+    ros__parameters:
+      use_sim_time: false
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: false
+      global_frame: map
+      robot_base_frame: base_link
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      transform_tolerance: 0.3
+      rolling_window: false
+      resolution: 0.05
+      footprint_clearing_enabled: true
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: true
+        subscribe_to_updates: false
+
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        observation_sources: scan
+        scan:
+          topic: /scan_filtered
+          data_type: LaserScan
+          clearing: true
+          marking: true
+          obstacle_max_range: 3.5
+          raytrace_max_range: 5.0
+          expected_update_rate: 0.0
+          inf_is_valid: false
+
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.5
+        cost_scaling_factor: 5.0
+
+  global_costmap_client:
+    ros__parameters:
+      use_sim_time: false
+
+  global_costmap_rclcpp_node:
+    ros__parameters:
+      use_sim_time: false
+

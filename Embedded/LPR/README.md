@@ -11,13 +11,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-3. Open port to ec2 server
-``` shell
-ssh -L 3306:localhost:3306 -i I13A207T.pem ubuntu@i13a207.p.ssafy.io -N &
-```
-Or add above line to ~/.bashrc
-
-4. Run program
+3. Run program
 ``` shell
 python3 main.py
 ```
