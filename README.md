@@ -2,7 +2,7 @@
 
 
 <!-- no toc -->
-# <img src="./readmeimg/logo.png" alt="logo" width="100" style="vertical-align: middle;" /> <span style="font-size: 2.5rem; vertical-align: middle;">AMR 기반 차세대 스마트 주차 시스템</span>
+# <img src="./readmeimg/이공칠모빌리티_로고2.png" alt="logo" width="100" style="vertical-align: middle;" /> <span style="font-size: 2.5rem; vertical-align: middle;">AMR 기반 차세대 스마트 주차 시스템</span>
 
 
 본 프로젝트는 **무인 운반 로봇**을 활용해 차량을 자동으로 입출차 및 주차를 수행함으로써 공간 활용도를 극대화하고 주차 효율과 안전성을 동시에 향상시키는 시스템입니다. <br>
