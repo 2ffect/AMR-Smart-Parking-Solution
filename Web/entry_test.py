@@ -349,7 +349,7 @@ from typing import Dict, List, Tuple
 BASE_URL   = os.getenv("BASE_URL", "http://i13a207.p.ssafy.io:8000")
 TIMEOUT_S  = float(os.getenv("TIMEOUT_S", "5"))
 
-CAR_NUMBER = os.getenv("CAR_NUMBER", "123가4567")    # DB 포맷 맞춰 공백 없이
+CAR_NUMBER = os.getenv("CAR_NUMBER", "108보 2003")    # DB 포맷 맞춰 공백 없이
 PLAN_KEY   = os.getenv("PLAN_KEY",  "entry_line1")
 ROUTE_RAW  = os.getenv("ROUTE", '["ENTRY","A1","A2","B2"]')  # 사람친화 코드 시퀀스
 

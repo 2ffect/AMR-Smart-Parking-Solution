@@ -102,7 +102,7 @@ const exitCar = async () => {
   try {
     const { data } = await axios.post(`${API_BASE_URL}/parking/exit`, {
       car_number: carView.value.car_number,
-      plan_key: "exit_b2_with_reloc_c2_to_c3",
+      plan_key: "exit_line1",
     })
     if (data.success) {
       store.selectCar(null)

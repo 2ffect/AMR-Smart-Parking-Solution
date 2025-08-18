@@ -80,7 +80,7 @@
   </section>
 </template>
 
-<script setup>
+<!-- <script setup>
 import { onMounted, onUnmounted, ref, computed } from 'vue'
 import { useParkingStore } from '@/stores/parkingStore'
 import SelectedCarBox from './SelectedCarBox.vue'
@@ -330,7 +330,292 @@ const robotAt = (code) => {
   const s = spotByCode.value[code]
   return !!(s && (s.robot_present || s.robot)) || store.robotSpotCode === code
 }
+</script> -->
+<script setup>
+import { onMounted, onUnmounted, ref, computed } from 'vue'
+import { useParkingStore } from '@/stores/parkingStore'
+import SelectedCarBox from './SelectedCarBox.vue'
+import { io } from 'socket.io-client'
+import axios from 'axios'
+
+const store = useParkingStore()
+const socket = io('http://i13a207.p.ssafy.io:8000', { transports: ['websocket'] })
+const API_BASE_URL = 'http://i13a207.p.ssafy.io:8000'
+
+/* ─────────────────────────────────────────────
+   로봇 위치 적용 헬퍼 (화면 렌더 트리거)
+   ───────────────────────────────────────────── */
+const applyRobotCode = (code) => {
+  const c = code ?? null
+  if (typeof store.setRobotByCode === 'function') store.setRobotByCode(c)
+  if (Array.isArray(store.spots)) {
+    for (const s of store.spots) {
+      if (!s) continue
+      s.robot = false
+      s.robot_present = false
+    }
+    if (c) {
+      const hit = store.spots.find(s => s?.spot_code === c)
+      if (hit) {
+        hit.robot = true
+        hit.robot_present = true
+      }
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────
+   배너 UI
+   ───────────────────────────────────────────── */
+const alertMessage = ref('')
+const showAlert = ref(false)
+let alertTimer = null
+
+const showBanner = (msg, { sticky = false, timeoutMs = 10000 } = {}) => {
+  alertMessage.value = msg
+  showAlert.value = true
+  if (alertTimer) { clearTimeout(alertTimer); alertTimer = null }
+  if (!sticky) alertTimer = setTimeout(() => hideBanner(), timeoutMs)
+}
+const hideBanner = () => {
+  showAlert.value = false
+  alertMessage.value = ''
+  if (alertTimer) { clearTimeout(alertTimer); alertTimer = null }
+}
+
+/* ─────────────────────────────────────────────
+   2초 간격 플랜 플레이어 + 커밋(백엔드 확정)
+   ───────────────────────────────────────────── */
+const STEP_MS = 3000
+let planRunId = 0
+let isRunning = false
+
+const sleep = (ms) => new Promise(res => setTimeout(res, ms))
+
+const cancelPlan = () => { planRunId++; isRunning = false }
+
+/** robot_plan payload → spot_code 시퀀스로 평탄화 */
+const flattenPlanToCodes = (plan) => {
+  if (!plan || !plan.mode) return []
+  const extract = (arr) => (Array.isArray(arr) ? arr.map(p => p?.spot_code).filter(Boolean) : [])
+  const mode = String(plan.mode).toLowerCase()
+  if (mode === 'entry') {
+    // {"path":[{x,y,spot_code}...]}
+    return extract(plan.path)
+  } else if (mode === 'exit') {
+    // {"approach":[...], "exit":[...], "return":[...]}
+    return [...extract(plan.approach), ...extract(plan.exit), ...extract(plan.return)]
+  } else if (mode === 'move') {
+    // {"approach":[...], "move":[...], "return":[...]?}
+    return [...extract(plan.approach), ...extract(plan.move), ...extract(plan.return)]
+  }
+  return []
+}
+
+/** 시퀀스를 2초 간격으로 재생하면서 각 칸마다 DB 커밋 트리거 */
+async function playPlan(seqCodes) {
+  const myId = ++planRunId
+  isRunning = true
+  const seq = (seqCodes || []).filter(Boolean)
+  for (let i = 0; i < seq.length; i++) {
+    if (myId !== planRunId) break
+    const code = seq[i]
+
+    // 1) 화면 먼저 반영
+    applyRobotCode(code)
+
+    // 2) DB 커밋 트리거 (spot_code 기준, 백엔드가 상태머신/커밋/브로드캐스트 실행)
+    try {
+      await axios.post(`${API_BASE_URL}/robot/mark-spot`, { spot_code: code }, { timeout: 5000 })
+    } catch (_e) {
+      // 네트워크 일시 오류시 다음 스텝 진행 (백엔드 재시도 경로: 다음 스텝 성공/커밋시 정합성 확보)
+    }
+
+    // 3) 다음 스텝까지 대기
+    if (i < seq.length - 1) await sleep(STEP_MS)
+  }
+  if (myId === planRunId) isRunning = false
+}
+
+/* ─────────────────────────────────────────────
+   소켓 바인딩
+   ───────────────────────────────────────────── */
+onMounted(async () => {
+  // 플랜 기반 렌더링이므로 실시간 위치 이벤트는 무시
+  socket.on('robot_position', () => { /* ignore live pos; we drive by plan */ })
+
+  socket.emit('request_update')
+
+  await Promise.all([
+    store.fetchCars(),
+    store.fetchSpots(),
+    store.fetchLogs(),
+    store.fetchRobot?.(),
+  ])
+
+  // 서버에 저장된 로봇 마킹이 있으면 1회 반영
+  const firstRobot = (store.spots || []).find(s => s?.robot || s?.robot_present)
+  if (firstRobot && typeof store.setRobotByCode === 'function') {
+    store.setRobotByCode(firstRobot.spot_code)
+    applyRobotCode(firstRobot.spot_code)
+  }
+
+  // 플랜 수신 시: 시퀀스로 변환하고 2초 간격 재생(+커밋)
+  socket.on('robot_plan', (plan) => {
+    const seq = flattenPlanToCodes(plan)
+    cancelPlan()
+    if (seq.length) playPlan(seq)
+
+    const mode = String(plan?.mode || '').toLowerCase()
+    if (mode === 'entry' && plan?.car_number) {
+      showBanner(`차량 ${plan.car_number} 입차 경로 재생`, { sticky: false, timeoutMs: 4000 })
+    } else if (mode === 'exit' && plan?.car_number) {
+      showBanner(`차량 ${plan.car_number} 출차 경로 재생`, { sticky: true })
+    } else if (mode === 'move' && plan?.car_number) {
+      showBanner(`차량 ${plan.car_number} 이동 경로 재생`, { sticky: true })
+    }
+  })
+
+  // 계획 알림: UI 상태만
+  socket.on('plan_created', (p) => {
+    if (!p?.car_number) return
+    if (p.mode === 'entry' && p.spot_code) {
+      store.startMovingCar({ car_number: p.car_number, target: p.spot_code, mode: 'entry' })
+    } else if (p.mode === 'exit') {
+      store.startMovingCar({ car_number: p.car_number, target: p.target_code || 'EXIT', mode: 'exit' })
+    } else if (p.mode === 'move') {
+      store.startMovingCar({ car_number: p.car_number, target: p.target_code, mode: 'move' })
+    }
+  })
+
+  // 커밋 이벤트 수신 시: 재생 종료 + 최종 보정
+  socket.on('entry_committed', async (p) => {
+    cancelPlan()
+    if (store.movingCar && p?.car_number === store.movingCar.car_number) store.finishMovingCar()
+    if (p?.spot_code) applyRobotCode(p.spot_code)
+    hideBanner()
+    await store.fetchCars(); await store.fetchSpots(); await store.fetchLogs(); await store.fetchRobot?.()
+    if (store.selectedCar?.car_number === p?.car_number) {
+      const fresh = store.cars.find(x => x.car_number === p.car_number)
+      if (fresh) store.selectCar(fresh)
+    }
+  })
+  socket.on('move_committed', async (p) => {
+    cancelPlan()
+    if (store.movingCar && p?.car_number === store.movingCar.car_number) store.finishMovingCar()
+    store.setCarryHasCar(false)
+    if (p?.target_code) applyRobotCode(p.target_code)
+    await store.fetchCars(); await store.fetchSpots(); await store.fetchLogs()
+  })
+  socket.on('exit_committed', async (p) => {
+    cancelPlan()
+    if (store.movingCar && p?.car_number === store.movingCar.car_number) store.finishMovingCar()
+    store.setCarryHasCar(false)
+    if (p?.car_number) showBanner(`차량 ${p.car_number} 출차 완료, 로봇 복귀중`, { sticky: true })
+    applyRobotCode('EXIT')
+    await store.fetchCars(); await store.fetchSpots(); await store.fetchLogs()
+  })
+  socket.on('return_committed', async () => {
+    cancelPlan()
+    hideBanner()
+    applyRobotCode('ENTRY')
+    await store.fetchSpots(); await store.fetchRobot?.()
+  })
+
+  // 기타 동기화
+  socket.on('new_car_detected', async (car) => {
+    if (store.movingCar && store.movingCar.car_number === car?.car_number) return
+    await store.fetchCars(); await store.fetchSpots(); await store.fetchLogs()
+    const normalized =
+      store.cars.find(c => c.car_number === car.car_number) || {
+        car_number: car.car_number,
+        entry_date: car.entry_date || '',
+        entry_time: car.entry_time || '',
+        spot_code:  car.spot,
+        spot_id:    store.spots.find(s => s.spot_code === car.spot)?.id,
+        spot:       car.spot,
+      }
+    store.selectCar(normalized)
+    showBanner(`차량 ${normalized.car_number} 자동 입차 감지 (${normalized.spot_code || normalized.spot || '미지정'})`, { sticky: false, timeoutMs: 10000 })
+  })
+
+  socket.on('state_changed', async () => {
+    await store.fetchCars()
+    await store.fetchSpots()
+    await store.fetchLogs()
+    await store.fetchRobot?.()
+  })
+
+  socket.on('update_spots', (payload) => {
+    if (payload?.spots) {
+      if (typeof store.setSpots === 'function') store.setSpots(payload.spots)
+      else store.spots = payload.spots
+    }
+  })
+  socket.on('update_cars', (payload) => {
+    if (payload?.cars) {
+      if (typeof store.setCars === 'function') store.setCars(payload.cars)
+      else store.cars = payload.cars
+    }
+  })
+  socket.on('update_logs', (logs) => {
+    if (typeof store.setLogs === 'function') store.setLogs(logs)
+    else store.logs = logs
+  })
+
+  socket.on('connect_error', (err) => console.error('[SocketIO] 연결 오류', err))
+})
+
+onUnmounted(() => {
+  cancelPlan()
+  hideBanner()
+})
+
+/* ─────────────────────────────────────────────
+   렌더링용 계산 프로퍼티/헬퍼
+   ───────────────────────────────────────────── */
+const layoutRows = [
+  ['ENTRY', 'A1', 'A2', 'A3'],
+  ['BLANK', 'B1', 'B2', 'B3'],
+  ['EXIT',  'C1', 'C2', 'C3'],
+]
+
+const spotByCode = computed(() => {
+  const map = {}
+  for (const s of (store.spots ?? [])) {
+    if (!s) continue
+    s.robot_present = s.robot_present ?? s.robot ?? false
+    map[s.spot_code] = s
+  }
+  return map
+})
+
+const orderedItems = computed(() =>
+  layoutRows.flat().map(code => {
+    if (code === 'BLANK') return { kind: 'blank', key: 'blank-' + Math.random() }
+    if (code === 'ENTRY') return { kind: 'entry', code: 'ENTRY' }
+    if (code === 'EXIT')  return { kind: 'exit',  code: 'EXIT' }
+    return { kind: 'spot', code, spot: spotByCode.value[code] }
+  })
+)
+
+const handleCellClick = (item) => {
+  if (item.kind !== 'spot') return
+  const s = item.spot
+  if (!s) return
+  s.occupied && s.car ? store.selectCar(s.car) : store.selectCar(null)
+}
+
+const isRobotAt = (item) => {
+  const s = item.spot
+  return !!(s && (s.robot_present || s.robot)) || store.robotSpotCode === item.code
+}
+const robotAt = (code) => {
+  const s = spotByCode.value[code]
+  return !!(s && (s.robot_present || s.robot)) || store.robotSpotCode === code
+}
 </script>
+
 
 <style scoped>
 .main { display: flex; flex-direction: column; gap: 16px; }
