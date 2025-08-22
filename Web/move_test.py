@@ -1,9 +1,9 @@
-# move_test.py  (이동 키 기반 호출 + 선택적 부드러운 좌표 주행 + 웨이포인트 커밋)
+# move_test.py
 import os, time, json, sys, requests
 from typing import Dict, List, Tuple
 
 # ===== 설정 =====
-BASE_URL    = os.getenv("BASE_URL", "http://i13a207.p.ssafy.io:8000")
+BASE_URL    = os.getenv("BASE_URL", "http://localhost:8000")
 TIMEOUT_S   = float(os.getenv("TIMEOUT_S", "5"))
 CAR_NUMBER  = os.getenv("CAR_NUMBER", "14바3100")
 PLAN_KEY    = os.getenv("PLAN_KEY",  "move_c3_to_c2")   # 예: move_c2_to_c3 / move_c3_to_c2

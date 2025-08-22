@@ -5,7 +5,6 @@ from datetime import datetime
 from flask import Blueprint, request, jsonify, current_app
 
 from models import Car, ParkingSpot, CarLog, db
-
 from algo.planner import (
     build_entry_steps_hardcoded,
     build_exit_steps_hardcoded,

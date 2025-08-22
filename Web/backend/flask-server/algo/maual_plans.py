@@ -38,7 +38,7 @@ MANUAL_EXIT_PLANS = {
         "from_spot": "C2",
         "approach_codes": ["B2","C2"],
         "exit_codes": ["C2", "C1", "EXIT"],
-        "return_to_entry_codes": ["EXIT", "C1", "C2", "B2"],
+        "return_to_entry_codes": ["EXIT"],
     },
 }
 

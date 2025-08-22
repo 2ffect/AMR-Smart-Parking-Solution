@@ -1,3 +1,4 @@
+# resources/ros_plan_publisher.py
 # -*- coding: utf-8 -*-
 """
 ros_plan_publisher.py - 한글 로그 + 서버 내장 초기화(init_ros_plan) 지원
@@ -146,6 +147,27 @@ def on_plan_created(data):
         n = 0
     print(f"[ros_plan_publisher] plan_created 수신 (총 {n} 단계) → 전송")
 
+# @_sio.on("robot_plan")
+# def on_robot_plan(data):
+#     try:
+#         std = normalize_robot_plan_to_steps(data or {})
+#         if not std:
+#             print("[ros_plan_publisher] robot_plan 변환 불가 → 건너뜀")
+#             return
+
+#         payload = {"mode": data.get("mode"), "car_number": data.get("car_number"), **std}
+#         ph = _hash(payload)
+#         global _last_plan_hash
+#         with _lock:
+#             if _last_plan_hash and _last_plan_hash == ph:
+#                 return
+#             _last_plan_hash = ph
+
+#         _sio.emit("plan_created", payload)
+#         print(f"[ros_plan_publisher] robot_plan 변환 완료 → plan_created 재전송 ({len(std['steps'])} 단계) | 모드 = {data.get('mode')}")
+#     except Exception as e:
+#         print(f"[ros_plan_publisher] 변환/전송 중 오류: {e}")
+
 @_sio.on("robot_plan")
 def on_robot_plan(data):
     try:
@@ -154,7 +176,22 @@ def on_robot_plan(data):
             print("[ros_plan_publisher] robot_plan 변환 불가 → 건너뜀")
             return
 
-        payload = {"mode": data.get("mode"), "car_number": data.get("car_number"), **std}
+        # ROS 예약어 변환
+        mode = (data.get("mode") or "").lower()
+        if mode == "entry":
+            ros_mode = "first"
+        elif mode == "exit":
+            ros_mode = "second"
+        else:
+            ros_mode = mode  # move 같은 경우 그대로 둠
+
+        payload = {
+            "mode": mode,               # 원본 모드
+            "ros_plan_type": ros_mode,  # ROS 예약어 (first/second)
+            "car_number": data.get("car_number"),
+            **std
+        }
+
         ph = _hash(payload)
         global _last_plan_hash
         with _lock:
@@ -162,10 +199,13 @@ def on_robot_plan(data):
                 return
             _last_plan_hash = ph
 
+        # plan_created 로 재전송
         _sio.emit("plan_created", payload)
-        print(f"[ros_plan_publisher] robot_plan 변환 완료 → plan_created 재전송 ({len(std['steps'])} 단계) | 모드 = {data.get('mode')}")
+        print(f"[ros_plan_publisher] robot_plan 변환 완료 → plan_created 재전송 "
+              f"({len(std['steps'])} 단계) | 모드 = {mode}, ROS 예약어 = {ros_mode}")
     except Exception as e:
         print(f"[ros_plan_publisher] 변환/전송 중 오류: {e}")
+
 
 # ───────── 실행/초기화 ─────────
 def _try_connect(transports: List[str]) -> bool:

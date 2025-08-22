@@ -1,4 +1,4 @@
-# flask-server/models.py
+# models.py
 # DB 모델
 
 from flask_sqlalchemy import SQLAlchemy

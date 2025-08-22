@@ -1,0 +1,24 @@
+# Python 캐시/빌드 파일
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Node.js 패키지
+node_modules/
+
+# 환경 파일
+.env
+*.env
+
+# 로그 파일
+*.log
+
+# IDE / 에디터 설정
+.vscode/
+.idea/
+.DS_Store
+
+# 빌드 산출물
+dist/
+build/
